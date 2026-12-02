@@ -835,10 +835,10 @@ export const TOPIC_VISUAL_CONFIG: Record<TopicVisualId, TopicVisualConfig> = {
     ],
   },
   'g-circles': {
-    axiomVisuals: ['inscribed-angle', 'circle-sector', 'chord-tangent'],
-    stepVisuals: ['inscribed-angle', 'circle-sector', 'circle-sector', 'chord-tangent'],
+    axiomVisuals: ['inscribed-angle', 'arc-length', 'sector-area'],
+    stepVisuals: ['inscribed-angle', 'arc-length', 'sector-area', 'chord-tangent'],
     misconceptionPlot: 'inscribed-vs-central',
-    applicationVisual: 'circle-sector',
+    applicationVisual: 'sector-area',
     applicationTag: 'Orbital Sweep & Radar Arc',
     extraQuestions: [
       {
@@ -879,7 +879,7 @@ export const TOPIC_VISUAL_CONFIG: Record<TopicVisualId, TopicVisualConfig> = {
         tolerance: 0.1,
         unitLabel: 'km²',
         hint: 'Use the radian sector area formula A = ½ r² θ.',
-        visualKind: 'circle-sector',
+        visualKind: 'sector-area',
         solutionSteps: [
           { label: 'Square the Radius', tex: 'r^2 = 10^2 = 100', note: 'Full disk area would be 100π.' },
           { label: 'Apply Sector Formula', tex: 'A = \\tfrac{1}{2}(100)(1.8) = 50(1.8) = 90\\text{ km}^2', note: 'Exact coverage area.' },

@@ -23,7 +23,7 @@ import { COURSES, CURRICULUM_NODES } from '../data/curriculumGraph';
 import { EXTENDED_TOPIC_SPECS } from '../data/lessons/extendedLessonSpecs';
 import { TOPIC_VISUAL_CONFIG } from '../data/lessons/topicVisualMappings';
 import { CONSULTED_DATE, CourseId, VERIFIED_STANDARDS } from '../data/standards';
-import { EquationMiniVisual } from '../visuals/equations/EquationMiniVisual';
+import { EquationMiniVisual, EquationVisualKind } from '../visuals/equations/EquationMiniVisual';
 import {
   ApplicationVisual,
   DerivationStepVisual,
@@ -1500,6 +1500,28 @@ export function TopicLessonPage() {
   const nextNode = courseNodes[(currentIdx + 1) % courseNodes.length];
   const stepProgressPct = Math.round(((safeStep + 1) / Math.max(1, stepCount)) * 100);
 
+  const layer2Cards: {
+    label: string;
+    tex: string;
+    note: string;
+    visualKind: EquationVisualKind;
+  }[] = [
+    ...spec.axioms.map((ax, idx) => ({
+      ...ax,
+      visualKind: visualConfig.axiomVisuals[idx] ?? visualConfig.axiomVisuals[0],
+    })),
+    ...(topicId === 'g-circles'
+      ? [
+          {
+            label: 'Tangent-Chord Perpendicular',
+            tex: 'OT \\perp \\ell \\implies 90^\\circ, \\quad \\theta = \\tfrac{1}{2}\\cdot\\text{arc} = 55^\\circ',
+            note: 'Radius meets tangent at 90°',
+            visualKind: 'chord-tangent' as EquationVisualKind,
+          },
+        ]
+      : []),
+  ];
+
   return (
     <AtlasShell activeCourse={spec.courseId}>
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1591,8 +1613,8 @@ export function TopicLessonPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {spec.axioms.map((ax, idx) => (
+          <div className={`grid grid-cols-1 ${layer2Cards.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-5`}>
+            {layer2Cards.map((ax, idx) => (
               <div key={ax.label} className="instrument-frame p-4 sm:p-5 flex flex-col justify-between gap-3.5">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -1609,7 +1631,7 @@ export function TopicLessonPage() {
 
                   <div aria-label={`${ax.label} visual diagram`}>
                     <EquationMiniVisual
-                      kind={visualConfig.axiomVisuals[idx] ?? visualConfig.axiomVisuals[0]}
+                      kind={ax.visualKind}
                       accent={course.accent}
                     />
                   </div>
