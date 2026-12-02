@@ -306,6 +306,8 @@ export function LessonNextBridge({
     () => courseNodes.filter((n) => completedIds.includes(n.id)).length,
     [courseNodes, completedIds]
   );
+  const courseProgressPct =
+    courseNodes.length > 0 ? Math.round((masteredCount / courseNodes.length) * 100) : 0;
 
   const handleToggle = () => {
     const updated = toggleNodeCompleted(nodeId);
@@ -324,8 +326,8 @@ export function LessonNextBridge({
       }}
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        {/* Story Connection & Unlock Preview */}
-        <div className="space-y-2.5 max-w-2xl">
+        {/* Story Connection, Unified Mastery Seal & Course Progress Scale */}
+        <div className="space-y-3 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <span
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-data text-micro uppercase tracking-[0.14em] border"
@@ -338,30 +340,64 @@ export function LessonNextBridge({
               <Trophy className="w-3.5 h-3.5" />
               <span>
                 {isCrossCourseJump && nextCourse
-                  ? `${course.title} Complete · ${nextCourse.title} Unlocked!`
-                  : `Step ${guidance.stepNumber} of 9 Complete · ${masteredCount} / ${courseNodes.length} Mastered`}
+                  ? `${course.title} · ${masteredCount} / ${courseNodes.length} Mastered · ${nextCourse.title} Unlocked`
+                  : `Step ${guidance.stepNumber} of ${courseNodes.length} · ${masteredCount} / ${courseNodes.length} in ${course.title}`}
               </span>
             </span>
+
+            {isMastered && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono-data text-micro border border-[#45E6A6]/45 bg-[#45E6A6]/12 text-[#45E6A6]">
+                <CheckCircle2 className="w-3 h-3" />
+                Lesson Seal Earned
+              </span>
+            )}
           </div>
 
-          <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC] leading-tight">
-            {currentNode
-              ? `What You Unlock After ${currentNode.title}`
-              : 'Your Next Mathematical Milestone'}
-          </h3>
+          <div
+            role="progressbar"
+            aria-label={`${course.title} mastery progress`}
+            aria-valuenow={masteredCount}
+            aria-valuemin={0}
+            aria-valuemax={courseNodes.length}
+            className="h-1.5 w-full max-w-md rounded-full bg-[#060609] border border-[#F4C46C]/18 overflow-hidden"
+          >
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{
+                width: `${courseProgressPct}%`,
+                background: isMastered
+                  ? 'linear-gradient(90deg, var(--viz-ok), var(--viz-given))'
+                  : `linear-gradient(90deg, ${course.accent}, var(--gold-starlight))`,
+              }}
+            />
+          </div>
 
-          <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
-            {guidance.nextTip}
-          </p>
+          <div className="space-y-1.5">
+            <h3 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC] leading-tight">
+              {currentNode
+                ? `What You Unlock After ${currentNode.title}`
+                : 'Your Next Mathematical Milestone'}
+            </h3>
+
+            <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+              {guidance.nextTip}
+            </p>
+
+            {nextNode && nextCourse && (
+              <p className="font-mono-data text-micro text-[var(--gold-starlight)]">
+                Up Next: {nextNode.code} · {nextNode.title} ({nextCourse.title})
+              </p>
+            )}
+          </div>
         </div>
 
-        {/* Mastery Toggle + Next Lesson CTA */}
-        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
+        {/* Unified Mastery Toggle + Primary/Secondary CTAs */}
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={handleToggle}
             aria-pressed={isMastered}
-            className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs font-mono-data font-semibold border transition-all ${
+            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-mono-data font-semibold border transition-all ${
               isMastered
                 ? 'bg-[#45E6A6]/18 text-[#45E6A6] border-[#45E6A6]/65 shadow-[0_0_24px_-6px_rgba(69,230,166,0.65)] hover:bg-[#45E6A6]/25'
                 : 'bg-[#0B0C12] text-[#FFE29E] border-[#F4C46C]/45 hover:border-[#FFE29E] hover:bg-[#F4C46C]/12'
@@ -374,25 +410,31 @@ export function LessonNextBridge({
           </button>
 
           {nextNode && nextCourse ? (
-            <Link
-              to={nextNode.route}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_26px_-6px_rgba(244,196,108,0.65)]"
-              style={{
-                background: `linear-gradient(135deg, ${nextCourse.accent}, #FFE29E)`,
-              }}
-            >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                {isCrossCourseJump
-                  ? `Start ${nextCourse.title} Step 1: ${nextNode.title}`
-                  : `Next: Step ${guidance.stepNumber + 1} · ${nextNode.title}`}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </Link>
+            <>
+              <Link
+                to="/frontier"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[color-mix(in_srgb,var(--gold-champagne)_35%,transparent)] bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[color-mix(in_srgb,var(--gold-starlight)_65%,transparent)] transition-colors"
+              >
+                <Orbit className="w-3.5 h-3.5 text-[var(--gold-champagne)] shrink-0" />
+                <span>String 3D Bridge</span>
+              </Link>
+              <Link
+                to={nextNode.route}
+                aria-label={`Next Visual Lesson: ${nextNode.code} ${nextNode.title}`}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_26px_-6px_rgba(244,196,108,0.65)]"
+                style={{
+                  background: `linear-gradient(135deg, ${nextCourse.accent}, #FFE29E)`,
+                }}
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>Next Visual Lesson</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </Link>
+            </>
           ) : (
             <Link
               to="/frontier"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_26px_-6px_rgba(244,196,108,0.7)]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_26px_-6px_rgba(244,196,108,0.7)]"
               style={{
                 background: 'linear-gradient(135deg, #F4C46C, #FFE29E)',
               }}

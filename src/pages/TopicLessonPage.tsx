@@ -3,15 +3,14 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertTriangle,
-  ArrowRight,
   BookOpen,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   Orbit,
   Pause,
   Play,
-  Sparkles,
 } from 'lucide-react';
 import { AtlasShell } from '../components/AtlasShell';
 import { CourseJourneySidebar } from '../components/CourseJourneySidebar';
@@ -550,17 +549,17 @@ const BASE_TOPIC_SPECS: Record<string, TopicLessonSpec> = {
     ],
     steps: [
       {
-        title: 'Step 1 · Measure Central Angle 2θ at Center O',
+        title: 'Step 1 · Measure central angle',
         tex: '\\angle AOB = 120^\\circ',
         note: 'Subtends minor arc AB of 120°.',
       },
       {
-        title: 'Step 2 · Place Vertex P Anywhere on Major Arc',
+        title: 'Step 2 · Place vertex P',
         tex: '\\triangle AOP \\text{ and } \\triangle BOP \\text{ are isosceles } (OA = OB = OP = R)',
         note: 'Exterior angle of isosceles triangle equals twice its base angle.',
       },
       {
-        title: 'Step 3 · Halve Central Measure',
+        title: 'Step 3 · Divide angle by two',
         tex: '\\angle APB = \\tfrac{1}{2}(120^\\circ) = 60^\\circ',
         note: 'Remains locked at 60° as P slides along the arc.',
       },
@@ -1495,9 +1494,6 @@ export function TopicLessonPage() {
   const safeStep = Math.min(stepIdx, spec.steps.length - 1);
   const mergedQuestions = [...spec.questions, ...(visualConfig.extraQuestions ?? [])];
 
-  const courseNodes = CURRICULUM_NODES.filter((n) => n.courseId === spec.courseId);
-  const currentIdx = courseNodes.findIndex((n) => n.id === topicId);
-  const nextNode = courseNodes[(currentIdx + 1) % courseNodes.length];
   const stepProgressPct = Math.round(((safeStep + 1) / Math.max(1, stepCount)) * 100);
 
   const layer2Cards: {
@@ -1716,9 +1712,26 @@ export function TopicLessonPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="order-1 lg:order-2 lg:col-span-6 lg:sticky lg:top-24">
+              <DerivationStepVisual
+                topicId={topicId}
+                visualKinds={visualConfig.stepVisuals}
+                stepIndex={safeStep}
+                totalSteps={spec.steps.length}
+                stepTitle={spec.steps[safeStep].title}
+                accent={course.accent}
+              />
+            </div>
+
+            <div className="order-2 lg:order-1 lg:col-span-6 space-y-3">
+              <div
+                className={
+                  spec.steps.length <= 3
+                    ? 'flex flex-wrap gap-2'
+                    : 'grid grid-cols-2 sm:grid-cols-4 gap-2'
+                }
+              >
                 {spec.steps.map((st, idx) => (
                   <button
                     key={st.title}
@@ -1727,7 +1740,9 @@ export function TopicLessonPage() {
                       setAutoPlaySteps(false);
                       setStepIdx(idx);
                     }}
-                    className={`p-3 rounded-xl text-left border transition-all ${
+                    className={`${
+                      spec.steps.length <= 3 ? 'flex-1 min-w-fit ' : ''
+                    }p-3 rounded-xl text-left border transition-all ${
                       safeStep === idx
                         ? 'bg-[color-mix(in_srgb,var(--gold-champagne)_10%,transparent)] text-ink-1'
                         : 'bg-[var(--bg-surface)] border-[color-mix(in_srgb,var(--gold-champagne)_15%,transparent)] text-ink-2 hover:text-ink-1 hover:border-[color-mix(in_srgb,var(--gold-champagne)_35%,transparent)]'
@@ -1744,7 +1759,11 @@ export function TopicLessonPage() {
                     >
                       STEP 0{idx + 1}
                     </span>
-                    <span className="text-xs font-medium line-clamp-2">
+                    <span
+                      className={`text-xs font-medium block ${
+                        topicId === 'g-circles' ? 'whitespace-nowrap' : 'truncate'
+                      }`}
+                    >
                       {st.title.replace(/^Step \d+ · /, '')}
                     </span>
                   </button>
@@ -1760,27 +1779,17 @@ export function TopicLessonPage() {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="instrument-panel p-5 space-y-2.5"
                 >
-                  <p className="font-mono-data text-xs" style={{ color: course.accent }}>
+                  <p className="font-mono-data text-xs truncate" style={{ color: course.accent }}>
                     {spec.steps[safeStep].title}
                   </p>
                   <div className="overflow-x-auto py-1">
                     <MathTex tex={spec.steps[safeStep].tex} displayMode className="text-ink-1" />
                   </div>
-                  <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-2 leading-relaxed line-clamp-2">
                     {spec.steps[safeStep].note}
                   </p>
                 </motion.div>
               </AnimatePresence>
-            </div>
-
-            <div className="lg:col-span-5">
-              <DerivationStepVisual
-                visualKinds={visualConfig.stepVisuals}
-                stepIndex={safeStep}
-                totalSteps={spec.steps.length}
-                stepTitle={spec.steps[safeStep].title}
-                accent={course.accent}
-              />
             </div>
           </div>
         </section>
@@ -1925,35 +1934,48 @@ export function TopicLessonPage() {
             })}
           </div>
 
-          {nextNode && (
-            <div className="pt-4 border-t hairline-rule flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-ink-2">
-                <span className="font-mono-data text-micro uppercase text-ink-3 block">
-                  Continue {course.title} Sequence
+          {topicId === 'g-circles' && (
+            <div className="pt-3 border-t hairline-rule space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif-editorial text-xl text-ink-1">
+                  What You Can Now Do
+                </h3>
+                <span className="font-mono-data text-micro uppercase tracking-wider text-viz-ok">
+                  Circle Mastery Checklist
                 </span>
-                <strong className="text-ink-1 font-serif-editorial text-lg">
-                  {nextNode.code} · {nextNode.title}
-                </strong>
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Link
-                  to="/frontier"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[color-mix(in_srgb,var(--gold-champagne)_35%,transparent)] bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[color-mix(in_srgb,var(--gold-starlight)_65%,transparent)] transition-colors"
-                >
-                  <Orbit className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
-                  String 3D Bridge
-                </Link>
-                <Link
-                  to={nextNode.route}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[var(--bg-void)] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(244,196,108,0.6)]"
-                  style={{
-                    background: `linear-gradient(135deg, ${course.accent}, var(--gold-starlight))`,
-                  }}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Next Visual Lesson
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {[
+                  {
+                    title: 'Arc length s = rθ',
+                    detail: 'Compute circumference fractions using s = rθ_rad or (θ/360°)·2πr.',
+                  },
+                  {
+                    title: 'Sector area A = ½r²θ',
+                    detail: 'Measure circular wedge area accurately from radius and central angle.',
+                  },
+                  {
+                    title: 'Inscribed angle θ = ½(2θ)',
+                    detail: 'Verify inscribed invariance along any major arc, including Thales 90°.',
+                  },
+                  {
+                    title: 'Tangent-radius 90°',
+                    detail: 'Apply OT ⊥ tangent right-triangle properties to secant and chord lengths.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="instrument-panel p-3.5 flex items-start gap-2.5 border-[color-mix(in_srgb,var(--viz-ok)_25%,transparent)]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-viz-ok shrink-0 mt-0.5" />
+                    <div className="space-y-0.5 min-w-0">
+                      <p className="font-mono-data text-xs font-semibold text-ink-1">
+                        {item.title}
+                      </p>
+                      <p className="text-micro text-ink-2 leading-snug">{item.detail}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}

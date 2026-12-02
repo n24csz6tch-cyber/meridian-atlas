@@ -133,18 +133,18 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
     p2Default: 4.0,
   },
   'g-circles': {
-    badge: 'Inscribed Angle Invariance & Sweeping Sector',
+    badge: 'Inscribed Angle Invariance & Thales Semicircle Lab',
     accent: COURSES.geometry.accent,
-    p1Label: 'Central Arc 2θ (deg)',
+    p1Label: 'Central Angle 2θ',
     p1Min: 40,
-    p1Max: 200,
-    p1Step: 5,
+    p1Max: 260,
+    p1Step: 1,
     p1Default: 110,
-    p2Label: 'Radius R',
-    p2Min: 2.0,
-    p2Max: 5.0,
-    p2Step: 0.25,
-    p2Default: 3.5,
+    p2Label: 'Vertex P Position',
+    p2Min: -90,
+    p2Max: 90,
+    p2Step: 1,
+    p2Default: 26,
   },
   'a2-complex': {
     badge: 'Complex Argand Plane & Euler Phase Rotation',
@@ -536,6 +536,44 @@ function drawAxesWithTicks(
   ctx.textAlign = 'left';
 }
 
+function clampCircleVertexOffset(centralDeg: number, offsetDeg: number): number {
+  const limit = Math.min(90, Math.max(12, Math.floor(180 - centralDeg * 0.5 - 10)));
+  return Math.max(-limit, Math.min(limit, offsetDeg));
+}
+
+function drawCirclePillBadge(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  borderColor: string,
+  textColor: string
+): { x: number; y: number; w: number; h: number } {
+  ctx.save();
+  ctx.font = '600 11.5px "JetBrains Mono", monospace';
+  const metrics = ctx.measureText(text);
+  const w = Math.ceil(metrics.width + 18);
+  const h = 26;
+  const r = 7;
+
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = 'rgba(5, 5, 8, 0.88)';
+  ctx.fill();
+  ctx.strokeStyle = borderColor;
+  ctx.globalAlpha = 0.58;
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = textColor;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x + w * 0.5, y + h * 0.5 + 0.5);
+  ctx.restore();
+  return { x, y, w, h };
+}
+
 function glowStroke(
   ctx: CanvasRenderingContext2D,
   color: string,
@@ -559,24 +597,51 @@ function glowStroke(
 export function TopicVisualCanvas({
   topicId,
   compact = false,
-  heightClass = 'h-[340px] sm:h-[390px]',
+  heightClass,
 }: TopicVisualCanvasProps) {
   const meta = TOPIC_META[topicId];
+  const isCircles = topicId === 'g-circles';
+  const resolvedHeightClass =
+    heightClass ?? (isCircles ? 'h-[360px] sm:h-[420px]' : 'h-[340px] sm:h-[390px]');
+
   const [p1, setP1] = useState(meta.p1Default);
   const [p2, setP2] = useState(meta.p2Default);
+  const [p1Draft, setP1Draft] = useState(String(meta.p1Default));
+  const [p2Draft, setP2Draft] = useState(String(meta.p2Default));
   const [playing, setPlaying] = useState(true);
+  const [draggingP, setDraggingP] = useState(false);
 
   useEffect(() => {
     const m = TOPIC_META[topicId];
     setP1(m.p1Default);
     setP2(m.p2Default);
+    setP1Draft(String(m.p1Default));
+    setP2Draft(String(m.p2Default));
+    setDraggingP(false);
   }, [topicId]);
+
+  useEffect(() => {
+    setP1Draft(String(Math.round(p1)));
+  }, [p1]);
+
+  useEffect(() => {
+    setP2Draft(String(Math.round(p2)));
+  }, [p2]);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sizeRef = useRef({ width: 720, height: 360, dpr: 1 });
   const visibleRef = useRef(true);
   const timeRef = useRef(0);
+  const isDraggingPRef = useRef(false);
+  const circleGeomRef = useRef({
+    cx: 360,
+    cy: 190,
+    r: 120,
+    px: 250,
+    py: 190,
+    geomLimit: 90,
+  });
   const stateRef = useRef({ topicId, p1, p2, playing });
   stateRef.current = { topicId, p1, p2, playing };
 
@@ -1037,51 +1102,379 @@ export function TopicVisualCanvas({
     }
 
     // -------------------------------------------------------------------------
-    // 7. G-CIRCLES: INSCRIBED ANGLE INVARIANCE & SECTOR AREA
+    // 7. G-CIRCLES: INSCRIBED ANGLE INVARIANCE & THALES SEMICIRCLE LAB
     // -------------------------------------------------------------------------
     if (id === 'g-circles') {
-      const rPx = Math.min(width, height) * 0.32;
-      const centralRad = (v1 * Math.PI) / 180;
+      const cs = containerRef.current ? getComputedStyle(containerRef.current) : null;
+      const readToken = (name: string, fallback: string) =>
+        cs?.getPropertyValue(name).trim() || fallback;
+      const vizFocus = readToken('--viz-focus', '#F4C46C');
+      const vizGiven = readToken('--viz-given', '#46D6E8');
+      const vizOk = readToken('--viz-ok', '#45E6A6');
+      const vizStructure = readToken('--viz-structure', 'rgba(247, 244, 236, 0.35)');
+      const ink1 = readToken('--ink-1', '#F7F4EC');
+      const bgVoid = readToken('--bg-void', '#050508');
+
+      const cCx = width * 0.5;
+      const cCy = height * 0.465;
+      const rPx = Math.min(width, height) * 0.34;
+      const centralDeg = Math.max(40, Math.min(260, v1));
+      const centralRad = (centralDeg * Math.PI) / 180;
       const a1 = -centralRad * 0.5;
       const a2 = centralRad * 0.5;
+      const pOffsetDeg = clampCircleVertexOffset(centralDeg, v2);
+      const pAng = Math.PI + (pOffsetDeg * Math.PI) / 180;
+      const isThales = Math.abs(centralDeg - 180) < 0.5;
 
-      ctx.fillStyle = 'rgba(70, 214, 232, 0.16)';
+      const ax = cCx + rPx * Math.cos(a1);
+      const ay = cCy + rPx * Math.sin(a1);
+      const bx = cCx + rPx * Math.cos(a2);
+      const by = cCy + rPx * Math.sin(a2);
+      const px = cCx + rPx * Math.cos(pAng);
+      const py = cCy + rPx * Math.sin(pAng);
+
+      const geomLimit = Math.min(90, Math.max(12, Math.floor(180 - centralDeg * 0.5 - 10)));
+      circleGeomRef.current = { cx: cCx, cy: cCy, r: rPx, px, py, geomLimit };
+
+      // Faint structural crosshairs & base circle
+      ctx.save();
+      ctx.strokeStyle = vizStructure;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 5]);
       ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, rPx, a1, a2);
+      ctx.moveTo(cCx - rPx - 14, cCy);
+      ctx.lineTo(cCx + rPx + 14, cCy);
+      ctx.moveTo(cCx, cCy - rPx - 12);
+      ctx.lineTo(cCx, cCy + rPx + 12);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cCx, cCy, rPx, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Central sector wedge & central arc 2θ in --viz-focus gold
+      const rCentArc = Math.min(40, rPx * 0.29);
+      ctx.save();
+      ctx.fillStyle = vizFocus;
+      ctx.globalAlpha = 0.11;
+      ctx.beginPath();
+      ctx.moveTo(cCx, cCy);
+      ctx.arc(cCx, cCy, rPx, a1, a2);
       ctx.closePath();
       ctx.fill();
 
-      glowStroke(ctx, '#46D6E8', 2.2, 12, () => {
-        ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+      ctx.globalAlpha = 0.28;
+      ctx.beginPath();
+      ctx.moveTo(cCx, cCy);
+      ctx.arc(cCx, cCy, rCentArc, a1, a2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = vizFocus;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(cCx, cCy, rCentArc, a1, a2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Intercepted arc AB + radii OA, OB in --viz-focus gold
+      glowStroke(ctx, vizFocus, 4.2, 14, () => {
+        ctx.arc(cCx, cCy, rPx, a1, a2);
       });
-
-      const ax = cx + rPx * Math.cos(a1);
-      const ay = cy + rPx * Math.sin(a1);
-      const bx = cx + rPx * Math.cos(a2);
-      const by = cy + rPx * Math.sin(a2);
-
-      const pAng = Math.PI + (u - 0.5) * 1.4;
-      const px = cx + rPx * Math.cos(pAng);
-      const py = cy + rPx * Math.sin(pAng);
-
-      glowStroke(ctx, '#F4C46C', 2, 10, () => {
+      glowStroke(ctx, vizFocus, 2.2, 8, () => {
         ctx.moveTo(ax, ay);
-        ctx.lineTo(cx, cy);
+        ctx.lineTo(cCx, cCy);
         ctx.lineTo(bx, by);
       });
 
-      glowStroke(ctx, '#45E6A6', 2.2, 10, () => {
+      // 5–6 fading ghost vertex positions & chord fans showing invariance
+      const ghostFracs = [-0.86, -0.52, -0.17, 0.17, 0.52, 0.86];
+      ghostFracs.forEach((frac, idx) => {
+        const gOffsetDeg = frac * geomLimit;
+        if (Math.abs(gOffsetDeg - pOffsetDeg) < 8) return;
+        const gAng = Math.PI + (gOffsetDeg * Math.PI) / 180;
+        const gx = cCx + rPx * Math.cos(gAng);
+        const gy = cCy + rPx * Math.sin(gAng);
+        const pulse = stateRef.current.playing ? 0.5 + 0.5 * Math.sin(t * 2.0 - idx * 0.85) : 0.45;
+
+        ctx.save();
+        ctx.strokeStyle = vizGiven;
+        ctx.globalAlpha = 0.11 + 0.1 * pulse;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(gx, gy);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const gAngA = Math.atan2(ay - gy, ax - gx);
+        const gAngB = Math.atan2(by - gy, bx - gx);
+        const gDelta = Math.atan2(Math.sin(gAngB - gAngA), Math.cos(gAngB - gAngA));
+        ctx.globalAlpha = 0.16 + 0.1 * pulse;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 20, gAngA, gAngA + gDelta, gDelta < 0);
+        ctx.stroke();
+
+        ctx.fillStyle = vizGiven;
+        ctx.globalAlpha = 0.38 + 0.32 * pulse;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Active inscribed angle chords PA, PB in --viz-given cyan
+      glowStroke(ctx, vizGiven, 2.8, 12, () => {
         ctx.moveTo(ax, ay);
         ctx.lineTo(px, py);
         ctx.lineTo(bx, by);
       });
 
-      ctx.fillStyle = '#45E6A6';
-      ctx.font = '600 11px "JetBrains Mono", monospace';
-      ctx.fillText(`Inscribed θ = ${(v1 * 0.5).toFixed(1)}°`, px - 45, py - 12);
-      ctx.fillStyle = '#FFE29E';
-      ctx.fillText(`Central 2θ = ${v1.toFixed(0)}°`, cx + 10, cy + 4);
+      // Inscribed angle arc & wedge at P in --viz-given cyan (or RightAngleMark 90° for Thales)
+      const angPA = Math.atan2(ay - py, ax - px);
+      const angPB = Math.atan2(by - py, bx - px);
+      const inscrDelta = Math.atan2(Math.sin(angPB - angPA), Math.cos(angPB - angPA));
+      const rInscrArc = isThales ? Math.min(46, rPx * 0.32) : Math.min(36, rPx * 0.27);
+
+      ctx.save();
+      ctx.fillStyle = vizGiven;
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.arc(px, py, rInscrArc, angPA, angPA + inscrDelta, inscrDelta < 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = vizGiven;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(px, py, rInscrArc, angPA, angPA + inscrDelta, inscrDelta < 0);
+      ctx.stroke();
+      ctx.restore();
+
+      if (isThales) {
+        const lenPA = Math.hypot(ax - px, ay - py) || 1;
+        const lenPB = Math.hypot(bx - px, by - py) || 1;
+        const u1x = (ax - px) / lenPA;
+        const u1y = (ay - py) / lenPA;
+        const u2x = (bx - px) / lenPB;
+        const u2y = (by - py) / lenPB;
+        const sq = 14;
+        const m1x = px + sq * u1x;
+        const m1y = py + sq * u1y;
+        const m2x = px + sq * (u1x + u2x);
+        const m2y = py + sq * (u1y + u2y);
+        const m3x = px + sq * u2x;
+        const m3y = py + sq * u2y;
+
+        ctx.save();
+        ctx.fillStyle = vizOk;
+        ctx.globalAlpha = 0.24;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(m1x, m1y);
+        ctx.lineTo(m2x, m2y);
+        ctx.lineTo(m3x, m3y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = vizOk;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(m1x, m1y);
+        ctx.lineTo(m2x, m2y);
+        ctx.lineTo(m3x, m3y);
+        ctx.stroke();
+
+        const bxSum = u1x + u2x;
+        const bySum = u1y + u2y;
+        const bLen = Math.hypot(bxSum, bySum) || 1;
+        const labelR = Math.min(31, rInscrArc - 13);
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = vizOk;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('90°', px + (bxSum / bLen) * labelR, py + (bySum / bLen) * labelR);
+        ctx.restore();
+      }
+
+      // Explicit × ½ relationship indicator between central arc and inscribed arc
+      const centMidX = cCx + rCentArc * 0.9;
+      const centMidY = cCy;
+      const inscrMidAng = angPA + inscrDelta * 0.5;
+      const inscrMidX = px + rInscrArc * Math.cos(inscrMidAng);
+      const inscrMidY = py + rInscrArc * Math.sin(inscrMidAng);
+      const midBridgeX = (centMidX + inscrMidX) * 0.5;
+      const midBridgeY = (centMidY + inscrMidY) * 0.5;
+      const ctrlY = midBridgeY + (py <= cCy ? -22 : 22);
+      const badgeX = 0.25 * centMidX + 0.5 * midBridgeX + 0.25 * inscrMidX;
+      const badgeY = 0.25 * centMidY + 0.5 * ctrlY + 0.25 * inscrMidY;
+
+      ctx.save();
+      ctx.strokeStyle = vizFocus;
+      ctx.globalAlpha = 0.62;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(centMidX, centMidY);
+      ctx.quadraticCurveTo(midBridgeX, ctrlY, inscrMidX, inscrMidY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      drawCirclePillBadge(ctx, '× ½', badgeX - 22, badgeY - 13, vizFocus, vizFocus);
+
+      // Luminous vertex ring halo on P + vertex dots O, A, B
+      const haloPulse = stateRef.current.playing ? Math.sin(t * 3.2) * 2.2 : 0;
+      ctx.save();
+      ctx.fillStyle = vizGiven;
+      ctx.globalAlpha = 0.18;
+      ctx.beginPath();
+      ctx.arc(px, py, 17 + haloPulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = 0.72;
+      ctx.strokeStyle = vizGiven;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.arc(px, py, 12.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = vizGiven;
+      ctx.strokeStyle = bgVoid;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      for (const [vx, vy, vr] of [
+        [ax, ay, 5],
+        [bx, by, 5],
+        [cCx, cCy, 4.5],
+      ] as [number, number, number][]) {
+        ctx.fillStyle = vizFocus;
+        ctx.strokeStyle = bgVoid;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(vx, vy, vr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Radial point labels outside geometry (P offset tangentially away from leader & halo ring)
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = vizFocus;
+      ctx.fillText('A', cCx + (rPx + 15) * Math.cos(a1), cCy + (rPx + 15) * Math.sin(a1));
+      ctx.fillText('B', cCx + (rPx + 15) * Math.cos(a2), cCy + (rPx + 15) * Math.sin(a2));
+      ctx.fillStyle = ink1;
+      ctx.fillText('O', cCx - 14, cCy + 14);
+      ctx.fillStyle = vizGiven;
+      const pLabelAng = pAng + (pOffsetDeg >= 0 ? -0.17 : 0.17);
+      ctx.fillText('P', cCx + (rPx + 22) * Math.cos(pLabelAng), cCy + (rPx + 22) * Math.sin(pLabelAng));
+      ctx.restore();
+
+      // External pill badges Central 2θ & Inscribed θ positioned OUTSIDE chords/radii
+      const inscrLabel = `Inscribed θ = ${(centralDeg * 0.5).toFixed(1)}°`;
+      const centralLabel = `Central 2θ = ${centralDeg.toFixed(0)}°`;
+
+      ctx.save();
+      ctx.font = '600 11.5px "JetBrains Mono", monospace';
+      const inscrW = Math.ceil(ctx.measureText(inscrLabel).width + 18);
+      const centralW = Math.ceil(ctx.measureText(centralLabel).width + 18);
+      ctx.restore();
+
+      const sideMargin = cCx - rPx;
+      const pOuterX = px + 13 * Math.cos(pAng);
+      const pOuterY = py + 13 * Math.sin(pAng);
+      const centSectorX = cCx + rCentArc * 0.95;
+      const centSectorY = cCy;
+
+      if (sideMargin >= Math.max(inscrW, centralW) + 22) {
+        const inscrX = 12;
+        const inscrY = Math.max(14, Math.min(height - 86, py - 13));
+        const inscrBox = drawCirclePillBadge(ctx, inscrLabel, inscrX, inscrY, vizGiven, vizGiven);
+
+        const centralX = width - centralW - 12;
+        const centralY = Math.max(14, Math.min(height - 86, cCy - 13));
+        const centralBox = drawCirclePillBadge(
+          ctx,
+          centralLabel,
+          centralX,
+          centralY,
+          vizFocus,
+          vizFocus
+        );
+
+        const gutterL = cCx - rPx - 10;
+        const gutterR = cCx + rPx + 10;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+
+        ctx.strokeStyle = vizGiven;
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        ctx.moveTo(inscrBox.x + inscrBox.w, inscrBox.y + inscrBox.h * 0.5);
+        ctx.lineTo(gutterL, inscrBox.y + inscrBox.h * 0.5);
+        ctx.lineTo(pOuterX, pOuterY);
+        ctx.stroke();
+
+        ctx.strokeStyle = vizFocus;
+        ctx.beginPath();
+        ctx.moveTo(centralBox.x, centralBox.y + centralBox.h * 0.5);
+        ctx.lineTo(gutterR, cCy);
+        ctx.lineTo(centSectorX, centSectorY);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        const inscrBox = drawCirclePillBadge(ctx, inscrLabel, 10, 8, vizGiven, vizGiven);
+        const centralBox = drawCirclePillBadge(
+          ctx,
+          centralLabel,
+          Math.max(inscrBox.x + inscrBox.w + 8, width - centralW - 10),
+          8,
+          vizFocus,
+          vizFocus
+        );
+
+        const gutterL = Math.max(10, cCx - rPx - 10);
+        const gutterR = Math.min(width - 10, cCx + rPx + 10);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+
+        ctx.strokeStyle = vizGiven;
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        ctx.moveTo(inscrBox.x + inscrBox.w * 0.5, inscrBox.y + inscrBox.h);
+        ctx.lineTo(gutterL, pOuterY);
+        ctx.lineTo(pOuterX, pOuterY);
+        ctx.stroke();
+
+        ctx.strokeStyle = vizFocus;
+        ctx.beginPath();
+        ctx.moveTo(centralBox.x + centralBox.w * 0.5, centralBox.y + centralBox.h);
+        ctx.lineTo(gutterR, cCy);
+        ctx.lineTo(centSectorX, centSectorY);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -1843,8 +2236,8 @@ export function TopicVisualCanvas({
 
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
-      const width = Math.max(240, Math.floor(rect.width));
-      const height = Math.max(200, Math.floor(rect.height));
+      const width = Math.max(240, container.clientWidth || Math.round(rect.width));
+      const height = Math.max(200, container.clientHeight || Math.round(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -1954,6 +2347,29 @@ export function TopicVisualCanvas({
     }
   })();
 
+  const applyCirclesCentralAngle = (nextAngle: number) => {
+    const clampedAngle = Math.max(meta.p1Min, Math.min(meta.p1Max, Math.round(nextAngle)));
+    setP1(clampedAngle);
+    setP2((prev) => clampCircleVertexOffset(clampedAngle, prev));
+  };
+
+  const updatePFromPointer = (clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const lx = clientX - rect.left;
+    const ly = clientY - rect.top;
+    const { cx, cy } = circleGeomRef.current;
+    const rawDeg = (Math.atan2(-(ly - cy), -(lx - cx)) * 180) / Math.PI;
+    const clamped = Math.round(clampCircleVertexOffset(stateRef.current.p1, rawDeg));
+    setP2(clamped);
+  };
+
+  const effectivePOffset = isCircles ? clampCircleVertexOffset(p1, p2) : p2;
+  const inscribedDeg = p1 * 0.5;
+  const isThalesMode = isCircles && Math.abs(p1 - 180) < 0.5;
+  const interceptedRad = (p1 * Math.PI) / 180;
+
   return (
     <div className="instrument-frame fiducial-frame overflow-hidden bg-[#0B0C12] border border-[rgba(244,196,108,0.17)]">
       <div className="px-4 py-2.5 border-b border-[rgba(244,196,108,0.17)] bg-[#0B0C12]/95 flex flex-wrap items-center justify-between gap-2">
@@ -1991,14 +2407,291 @@ export function TopicVisualCanvas({
         </div>
       </div>
 
-      <div ref={containerRef} className={`relative w-full ${heightClass} bg-[#05060A]`}>
-        <canvas ref={canvasRef} className="block w-full h-full" />
-        <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded-lg px-3 py-1.5 text-xs border border-[rgba(244,196,108,0.24)]">
-          <MathTex tex={formulaTex} className="text-[#F7F4EC]" />
+      <div className={isCircles && !compact ? 'grid grid-cols-1 lg:grid-cols-12' : ''}>
+        <div
+          ref={containerRef}
+          className={`relative w-full ${resolvedHeightClass} bg-[#05060A] ${
+            isCircles && !compact ? 'lg:col-span-8' : ''
+          }`}
+        >
+          <canvas
+            ref={canvasRef}
+            onPointerDown={(e) => {
+              if (!isCircles) return;
+              isDraggingPRef.current = true;
+              setDraggingP(true);
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId);
+              } catch {
+                // Ignore synthetic pointer capture errors
+              }
+              updatePFromPointer(e.clientX, e.clientY);
+            }}
+            onPointerMove={(e) => {
+              if (!isCircles || !isDraggingPRef.current) return;
+              updatePFromPointer(e.clientX, e.clientY);
+            }}
+            onPointerUp={(e) => {
+              if (!isCircles) return;
+              isDraggingPRef.current = false;
+              setDraggingP(false);
+              try {
+                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture(e.pointerId);
+                }
+              } catch {
+                // Ignore synthetic pointer capture errors
+              }
+            }}
+            onPointerCancel={() => {
+              isDraggingPRef.current = false;
+              setDraggingP(false);
+            }}
+            style={isCircles ? { touchAction: 'none' } : undefined}
+            data-central-angle={isCircles ? p1.toFixed(0) : undefined}
+            data-inscribed-angle={isCircles ? inscribedDeg.toFixed(1) : undefined}
+            data-p-offset={isCircles ? effectivePOffset.toFixed(0) : undefined}
+            className={`block w-full h-full ${
+              isCircles ? (draggingP ? 'cursor-grabbing' : 'cursor-grab') : ''
+            }`}
+          />
+          <div
+            className={`pointer-events-none absolute bottom-2.5 obsidian-glass rounded-lg px-3 py-1.5 border border-[rgba(244,196,108,0.24)] ${
+              isCircles
+                ? 'left-1/2 -translate-x-1/2 max-w-[calc(100%-24px)] text-[13px] sm:text-[14px]'
+                : 'left-3 text-xs'
+            }`}
+          >
+            <MathTex tex={formulaTex} className="text-[#F7F4EC] whitespace-nowrap" />
+          </div>
         </div>
+
+        {isCircles && !compact && (
+          <aside
+            aria-label="Live circle telemetry readouts"
+            className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[rgba(244,196,108,0.17)] bg-[#080A10]/95 p-4 flex flex-col justify-between gap-3"
+          >
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-3">
+                  Live Telemetry
+                </span>
+                <span className="font-mono-data text-micro text-viz-given">
+                  Drag P on Arc
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
+                <div className="instrument-panel px-3 py-2 flex items-center justify-between gap-2">
+                  <span className="font-mono-data text-micro text-ink-2">Central 2θ</span>
+                  <span className="font-mono-data text-sm font-semibold text-viz-focus">
+                    {p1.toFixed(0)}°
+                  </span>
+                </div>
+
+                <div className="instrument-panel px-3 py-2 flex items-center justify-between gap-2 border-[color-mix(in_srgb,var(--viz-given)_35%,transparent)]">
+                  <span className="font-mono-data text-micro text-ink-2">Inscribed θ</span>
+                  <span className="font-mono-data text-sm font-semibold text-viz-given">
+                    {inscribedDeg.toFixed(1)}°
+                  </span>
+                </div>
+
+                <div className="instrument-panel px-3 py-2 flex items-center justify-between gap-2">
+                  <span className="font-mono-data text-micro text-ink-2">Intercepted Arc</span>
+                  <span className="font-mono-data text-xs font-semibold text-ink-1">
+                    {p1.toFixed(0)}° ({interceptedRad.toFixed(2)} rad)
+                  </span>
+                </div>
+
+                <div className="instrument-panel px-3 py-2 flex items-center justify-between gap-2">
+                  <span className="font-mono-data text-micro text-ink-2">Invariance Ratio ½</span>
+                  <span className="font-mono-data text-xs font-semibold text-viz-focus">
+                    θ / 2θ = 0.500
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className={`instrument-panel px-3 py-2.5 space-y-1 border ${
+                isThalesMode
+                  ? 'border-[color-mix(in_srgb,var(--viz-ok)_55%,transparent)] bg-[color-mix(in_srgb,var(--viz-ok)_10%,transparent)]'
+                  : 'border-[var(--border-hairline)]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-data text-micro text-ink-2">Thales Mode</span>
+                <span
+                  className={`font-mono-data text-micro font-semibold px-2 py-0.5 rounded-full ${
+                    isThalesMode
+                      ? 'bg-[color-mix(in_srgb,var(--viz-ok)_20%,transparent)] text-viz-ok'
+                      : 'bg-[var(--bg-surface)] text-ink-3'
+                  }`}
+                >
+                  {isThalesMode ? 'ACTIVE · 90.0°' : 'Standby'}
+                </span>
+              </div>
+              <p className="text-micro text-ink-2 leading-snug">
+                {isThalesMode
+                  ? 'Diameter AB subtends a locked 90.0° right angle anywhere along the semicircle.'
+                  : `P at ${effectivePOffset >= 0 ? '+' : ''}${effectivePOffset.toFixed(0)}° · Set 2θ = 180° for Thales 90°.`}
+              </p>
+            </div>
+          </aside>
+        )}
       </div>
 
-      {!compact && (
+      {!compact && isCircles && (
+        <div className="border-t border-[rgba(244,196,108,0.17)] bg-[#0B0C12]/95 px-4 py-3 space-y-3">
+          {/* Presets bar */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono-data text-micro uppercase tracking-[0.12em] text-ink-3 mr-1">
+              Presets:
+            </span>
+            {[
+              { label: '40°', value: 40 },
+              { label: '90°', value: 90 },
+              { label: '110° (Default)', value: 110 },
+              { label: '180° (Thales → 90°)', value: 180 },
+            ].map((preset) => {
+              const active = Math.round(p1) === preset.value;
+              return (
+                <button
+                  key={preset.value}
+                  type="button"
+                  onClick={() => applyCirclesCentralAngle(preset.value)}
+                  className={`px-3 py-1 rounded-full font-mono-data text-micro border transition-colors ${
+                    active
+                      ? 'border-[var(--viz-focus)] bg-[color-mix(in_srgb,var(--viz-focus)_18%,transparent)] text-[var(--viz-focus)] font-semibold'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Upgraded parameter sliders with min/max/ticks/unit + two-way numeric inputs */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="instrument-panel p-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="gcircles-p1-slider" className="font-mono-data text-micro text-ink-2">
+                  {meta.p1Label}
+                </label>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    aria-label="Central Angle 2θ numeric input"
+                    min={meta.p1Min}
+                    max={meta.p1Max}
+                    step={meta.p1Step}
+                    value={p1Draft}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setP1Draft(raw);
+                      const num = Number(raw);
+                      if (raw.trim() !== '' && Number.isFinite(num) && num >= meta.p1Min && num <= meta.p1Max) {
+                        applyCirclesCentralAngle(num);
+                      }
+                    }}
+                    onBlur={() => {
+                      const num = Number(p1Draft);
+                      if (!Number.isFinite(num) || p1Draft.trim() === '') {
+                        setP1Draft(String(Math.round(p1)));
+                      } else {
+                        const clamped = Math.max(meta.p1Min, Math.min(meta.p1Max, Math.round(num)));
+                        applyCirclesCentralAngle(clamped);
+                        setP1Draft(String(clamped));
+                      }
+                    }}
+                    className="w-16 px-2 py-1 rounded-md bg-[#05060A] border border-[var(--border-hairline)] font-mono-data text-xs text-right text-viz-focus focus:border-[var(--viz-focus)] focus:outline-none"
+                  />
+                  <span className="font-mono-data text-micro text-ink-3">°</span>
+                </div>
+              </div>
+              <input
+                id="gcircles-p1-slider"
+                type="range"
+                min={meta.p1Min}
+                max={meta.p1Max}
+                step={meta.p1Step}
+                value={p1}
+                onChange={(e) => applyCirclesCentralAngle(Number(e.target.value))}
+                className="meridian-slider"
+                style={{ ['--slider-accent' as string]: 'var(--viz-focus)' }}
+              />
+              <div className="flex items-center justify-between font-mono-data text-micro text-ink-3">
+                <span>40°</span>
+                <span>110°</span>
+                <span>180°</span>
+                <span>260°</span>
+              </div>
+            </div>
+
+            <div className="instrument-panel p-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="gcircles-p2-slider" className="font-mono-data text-micro text-ink-2">
+                  {meta.p2Label}
+                </label>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    aria-label="Vertex P Position numeric input"
+                    min={meta.p2Min}
+                    max={meta.p2Max}
+                    step={meta.p2Step}
+                    value={p2Draft}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setP2Draft(raw);
+                      const num = Number(raw);
+                      if (raw.trim() !== '' && Number.isFinite(num) && num >= meta.p2Min && num <= meta.p2Max) {
+                        setP2(clampCircleVertexOffset(p1, Math.round(num)));
+                      }
+                    }}
+                    onBlur={() => {
+                      const num = Number(p2Draft);
+                      if (!Number.isFinite(num) || p2Draft.trim() === '') {
+                        setP2Draft(String(Math.round(effectivePOffset)));
+                      } else {
+                        const clamped = clampCircleVertexOffset(
+                          p1,
+                          Math.max(meta.p2Min, Math.min(meta.p2Max, Math.round(num)))
+                        );
+                        setP2(clamped);
+                        setP2Draft(String(clamped));
+                      }
+                    }}
+                    className="w-16 px-2 py-1 rounded-md bg-[#05060A] border border-[var(--border-hairline)] font-mono-data text-xs text-right text-viz-given focus:border-[var(--viz-given)] focus:outline-none"
+                  />
+                  <span className="font-mono-data text-micro text-ink-3">°</span>
+                </div>
+              </div>
+              <input
+                id="gcircles-p2-slider"
+                type="range"
+                min={meta.p2Min}
+                max={meta.p2Max}
+                step={meta.p2Step}
+                value={effectivePOffset}
+                onChange={(e) => setP2(clampCircleVertexOffset(p1, Number(e.target.value)))}
+                className="meridian-slider"
+                style={{ ['--slider-accent' as string]: 'var(--viz-given)' }}
+              />
+              <div className="flex items-center justify-between font-mono-data text-micro text-ink-3">
+                <span>−90°</span>
+                <span>−45°</span>
+                <span>0°</span>
+                <span>+45°</span>
+                <span>+90°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {!compact && !isCircles && (
         <div className="px-4 py-3 border-t border-[rgba(244,196,108,0.17)] bg-[#0B0C12]/95 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <label className="space-y-1">
             <span className="flex justify-between font-mono-data text-micro text-ink-2">
