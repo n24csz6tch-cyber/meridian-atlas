@@ -572,6 +572,8 @@ const BASE_TOPIC_SPECS: Record<string, TopicLessonSpec> = {
         type: 'numeric',
         correctAnswer: 42,
         tolerance: 0.01,
+        unitLabel: '°',
+        visualKind: 'central-inscribed',
         hint: 'Divide the central angle by 2.',
         solutionSteps: [
           { label: 'Inscribed Angle Theorem', tex: '84^\\circ / 2 = 42^\\circ', note: 'Exact half measure.' },
@@ -1811,6 +1813,7 @@ export function TopicLessonPage() {
             questions={mergedQuestions}
             accentColor={course.accent}
             visualKinds={visualConfig.stepVisuals}
+            nodeId={topicId}
           />
         </section>
 
@@ -1836,11 +1839,11 @@ export function TopicLessonPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7 min-w-0">
               <MisconceptionVisual kind={visualConfig.misconceptionPlot} />
             </div>
 
-            <div className="lg:col-span-6 space-y-3">
+            <div className="lg:col-span-5 space-y-3 min-w-0">
               <div className="instrument-panel p-4 border-[color-mix(in_srgb,var(--viz-error)_40%,transparent)] bg-[color-mix(in_srgb,var(--viz-error)_5%,transparent)]">
                 <span className="font-mono-data text-micro text-viz-error uppercase block mb-1">
                   Common Fallacy (Fails Geometrically)
@@ -1867,7 +1870,7 @@ export function TopicLessonPage() {
         {/* LAYER 6: REAL-WORLD APPLICATION + SCHEMATIC */}
         <section id="layer-6" className="instrument-frame p-5 sm:p-7 space-y-5 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-7 space-y-3">
+            <div className="order-2 lg:order-1 lg:col-span-5 space-y-3 min-w-0">
               <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--gold-champagne)] block">
                 Layer 06 · Real-World Scientific &amp; Engineering Application
               </span>
@@ -1882,7 +1885,7 @@ export function TopicLessonPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="order-1 lg:order-2 lg:col-span-7 min-w-0">
               <ApplicationVisual
                 kind={visualConfig.applicationVisual}
                 accent={course.accent}

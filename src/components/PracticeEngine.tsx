@@ -17,8 +17,6 @@ import {
   RotateCcw,
   Sparkles,
   Trophy,
-  XCircle,
-  Zap,
 } from 'lucide-react';
 import { MathTex } from './MathTex';
 import { CURRICULUM_NODES } from '../data/curriculumGraph';
@@ -335,9 +333,9 @@ function AnimatedWorkedSolution({
 
       {/* Main Two-Column Worked Timeline + Live Geometric Companion */}
       <div
-        className={`grid grid-cols-1 ${resolvedVisual ? 'lg:grid-cols-12' : ''} gap-5 items-start`}
+        className={`grid grid-cols-1 ${resolvedVisual ? 'md:grid-cols-12 lg:grid-cols-1' : ''} gap-4 items-start`}
       >
-        <div className={`${resolvedVisual ? 'lg:col-span-7' : ''} relative pl-6 space-y-2.5`}>
+        <div className={`${resolvedVisual ? 'md:col-span-7 lg:col-span-1' : ''} relative pl-6 space-y-2.5 min-w-0`}>
           {/* Vertical Animated Derivation Rail */}
           <div className="absolute left-2 top-2 bottom-2 w-[2px] rounded-full bg-[#F4C46C]/14 overflow-hidden">
             <motion.div
@@ -413,7 +411,7 @@ function AnimatedWorkedSolution({
 
         {resolvedVisual && (
           <div
-            className="lg:col-span-5 space-y-2"
+            className="md:col-span-5 lg:col-span-1 space-y-2 min-w-0"
             aria-label={`Worked Visual Stage ${Math.min(visibleCount, totalStages)} of ${totalStages}`}
           >
             <div className="flex items-center justify-between px-1">
@@ -438,6 +436,55 @@ function AnimatedWorkedSolution({
         )}
       </div>
     </motion.div>
+  );
+}
+
+function ScoreRing({
+  solved,
+  total,
+  allVerified,
+  reducedMotion,
+}: {
+  solved: number;
+  total: number;
+  allVerified: boolean;
+  reducedMotion: boolean;
+}) {
+  const r = 18;
+  const circ = 2 * Math.PI * r;
+  const ratio = total > 0 ? Math.min(1, solved / total) : 0;
+  const tone = allVerified ? 'var(--viz-ok)' : 'var(--gold-champagne)';
+  return (
+    <span
+      className="relative inline-flex w-12 h-12 shrink-0"
+      role="img"
+      aria-label={`Score ring: ${solved} of ${total} checkpoints verified`}
+      data-testid="score-ring"
+    >
+      <svg viewBox="0 0 44 44" className="w-12 h-12 -rotate-90">
+        <circle cx={22} cy={22} r={r} fill="none" stroke="var(--gold-champagne)" strokeOpacity={0.18} strokeWidth={4} />
+        <circle
+          cx={22}
+          cy={22}
+          r={r}
+          fill="none"
+          stroke={tone}
+          strokeWidth={4}
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={circ * (1 - ratio)}
+          style={{
+            transition: reducedMotion ? undefined : 'stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        />
+      </svg>
+      <span
+        className="absolute inset-0 flex items-center justify-center font-mono-data text-xs font-semibold"
+        style={{ color: tone }}
+      >
+        {solved}/{total}
+      </span>
+    </span>
   );
 }
 
@@ -474,7 +521,8 @@ export function PracticeEngine({
 
   const resolvedNode = useMemo(() => {
     if (nodeId) {
-      return CURRICULUM_NODES.find((n) => n.id === nodeId);
+      const byId = CURRICULUM_NODES.find((n) => n.id === nodeId);
+      if (byId) return byId;
     }
     const normalized = pathname.replace(/\/+$/, '');
     if (!normalized) return undefined;
@@ -538,33 +586,52 @@ export function PracticeEngine({
       <div className="aurea-gold-frame p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0 flex-1">
-            <div className="flex items-center gap-2.5">
-              <span
-                className="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0"
-                style={{
-                  borderColor: allVerified ? 'rgba(69, 230, 166, 0.55)' : 'rgba(244, 196, 108, 0.45)',
-                  backgroundColor: allVerified ? 'rgba(69, 230, 166, 0.14)' : 'rgba(244, 196, 108, 0.12)',
-                  boxShadow: allVerified
-                    ? '0 0 18px -6px rgba(69, 230, 166, 0.65)'
-                    : '0 0 18px -6px rgba(244, 196, 108, 0.5)',
-                }}
-              >
-                {allVerified ? (
-                  <Trophy className="w-4 h-4 text-viz-ok" />
-                ) : (
-                  <Zap className="w-4 h-4 text-[var(--gold-starlight)]" />
-                )}
-              </span>
-              <div>
-                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]/85 block">
+            <div className="flex items-center gap-3">
+              <ScoreRing
+                solved={solvedCount}
+                total={questions.length}
+                allVerified={allVerified}
+                reducedMotion={!!reducedMotion}
+              />
+              <div className="space-y-1.5 min-w-0">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] block">
                   Mastery Terminal
                 </span>
-                <span className="font-mono-data text-xs sm:text-sm text-ink-1">
+                <span
+                  className="font-mono-data text-xs sm:text-sm text-ink-1 block"
+                  data-testid="practice-score-label"
+                >
                   <strong style={{ color: allVerified ? 'var(--viz-ok)' : 'var(--gold-starlight)' }}>
                     {solvedCount} / {questions.length}
                   </strong>{' '}
-                  solved · <span className="text-[#F4C46C]">{masteryPct}%</span>
+                  in This Lesson
                 </span>
+                <div className="flex items-center gap-1.5" role="list" aria-label="Checkpoint progress">
+                  {questions.map((pq, pIdx) => {
+                    const st = results[pq.id];
+                    return (
+                      <span
+                        key={pq.id}
+                        role="listitem"
+                        data-testid="progress-dot"
+                        aria-label={`Checkpoint ${pIdx + 1}: ${
+                          st === 'correct' ? 'verified' : st === 'incorrect' ? 're-check' : 'open'
+                        }`}
+                        className="w-2.5 h-2.5 rounded-full border-[1.5px] transition-colors duration-300"
+                        style={{
+                          backgroundColor: st === 'correct' ? 'var(--viz-ok)' : 'transparent',
+                          borderColor:
+                            st === 'correct'
+                              ? 'var(--viz-ok)'
+                              : st === 'incorrect'
+                                ? 'var(--viz-error)'
+                                : 'color-mix(in srgb, var(--gold-champagne) 45%, transparent)',
+                          borderStyle: st === 'incorrect' ? 'dashed' : 'solid',
+                        }}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
@@ -732,8 +799,8 @@ export function PracticeEngine({
         )}
       </AnimatePresence>
 
-      {/* Practice Cards */}
-      <div className="space-y-4">
+      {/* Practice Cards — diagram-first checkpoint grid (2 columns on desktop) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start" data-testid="practice-grid">
         {questions.map((q, idx) => {
           const status = results[q.id];
           const nudgeOpen = !!openNudges[q.id];
@@ -743,104 +810,142 @@ export function PracticeEngine({
             q.visualKind ??
             (visualKinds && visualKinds.length > 0 ? visualKinds[idx % visualKinds.length] : undefined);
           const nudge = buildStrategyNudge(q);
+          const okBorder = 'color-mix(in srgb, var(--viz-ok) 55%, transparent)';
+          const errBorder = 'color-mix(in srgb, var(--viz-error) 60%, transparent)';
 
           return (
             <motion.div
               key={q.id}
-              layout={!reducedMotion}
-              className="instrument-frame p-4 sm:p-5 space-y-4 transition-colors"
+              data-testid="checkpoint-card"
+              className="instrument-frame p-4 sm:p-5 space-y-3.5 transition-colors min-w-0"
               style={{
-                borderColor:
-                  status === 'correct'
-                    ? 'rgba(69, 230, 166, 0.52)'
-                    : status === 'incorrect'
-                      ? 'rgba(255, 133, 99, 0.52)'
-                      : undefined,
+                borderColor: status === 'correct' ? okBorder : status === 'incorrect' ? errBorder : undefined,
+                borderStyle: status === 'incorrect' ? 'dashed' : undefined,
                 boxShadow:
                   status === 'correct'
-                    ? '0 0 28px -14px rgba(69, 230, 166, 0.55)'
+                    ? '0 0 28px -14px color-mix(in srgb, var(--viz-ok) 60%, transparent)'
                     : status === 'incorrect'
-                      ? '0 0 28px -14px rgba(255, 133, 99, 0.45)'
+                      ? '0 0 28px -14px color-mix(in srgb, var(--viz-error) 50%, transparent)'
                       : undefined,
               }}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-2 min-w-0 flex-1">
-                  <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]/85 block">
-                    Checkpoint 0{idx + 1} · +25 XP
-                  </span>
-                  <p className="text-sm sm:text-base text-[#F7F4EC] leading-relaxed">{q.prompt}</p>
-                  {q.promptTex && (
-                    <div className="py-1 overflow-x-auto max-w-full">
-                      <MathTex tex={q.promptTex} displayMode className="text-[#F7F4EC]" />
-                    </div>
-                  )}
-                </div>
-                <AnimatePresence mode="popLayout" initial={false}>
-                  {status === 'correct' && (
-                    <motion.span
-                      key={`${q.id}-ok`}
-                      initial={reducedMotion ? false : { opacity: 0, scale: 0.82 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={reducedMotion ? undefined : { opacity: 0, scale: 0.85 }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono-data border border-[#45E6A6]/45 bg-[#45E6A6]/15 text-[#45E6A6]"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Verified
-                    </motion.span>
-                  )}
-                  {status === 'incorrect' && (
-                    <motion.span
-                      key={`${q.id}-err`}
-                      initial={reducedMotion ? false : { opacity: 0, scale: 0.82 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={reducedMotion ? undefined : { opacity: 0, scale: 0.85 }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono-data border border-[#FF8563]/45 bg-[#FF8563]/15 text-[#FF8563]"
-                    >
-                      <XCircle className="w-3.5 h-3.5" /> Re-check
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+              {/* Header row with fixed-size feedback slot (no height jump) */}
+              <div className="flex items-center justify-between gap-3 h-7">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
+                  Checkpoint 0{idx + 1} · +25 XP
+                </span>
+                <span className="shrink-0 w-[118px] h-7 flex items-center justify-end" aria-live="polite">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {status === 'correct' && (
+                      <motion.span
+                        key={`${q.id}-ok`}
+                        data-testid="feedback-ok"
+                        initial={reducedMotion ? false : { opacity: 0, scale: 0.82 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={reducedMotion ? undefined : { opacity: 0, scale: 0.85 }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+                        className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-xs font-mono-data border"
+                        style={{
+                          color: 'var(--viz-ok)',
+                          borderColor: okBorder,
+                          backgroundColor: 'color-mix(in srgb, var(--viz-ok) 14%, transparent)',
+                        }}
+                      >
+                        <span aria-hidden="true" className="font-bold">✓</span> Verified
+                      </motion.span>
+                    )}
+                    {status === 'incorrect' && (
+                      <motion.span
+                        key={`${q.id}-err`}
+                        data-testid="feedback-err"
+                        initial={reducedMotion ? false : { opacity: 0, scale: 0.82 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={reducedMotion ? undefined : { opacity: 0, scale: 0.85 }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+                        className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-xs font-mono-data border border-dashed"
+                        style={{
+                          color: 'var(--viz-error)',
+                          borderColor: errBorder,
+                          backgroundColor: 'color-mix(in srgb, var(--viz-error) 12%, transparent)',
+                        }}
+                      >
+                        <span aria-hidden="true" className="font-bold">✕</span> Re-check
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </span>
               </div>
 
+              <p className="text-sm sm:text-base text-ink-1 leading-relaxed">{q.prompt}</p>
+              {q.promptTex && (
+                <div className="overflow-x-auto max-w-full text-sm sm:text-base">
+                  <MathTex tex={q.promptTex} className="text-ink-1" />
+                </div>
+              )}
+
+              {/* Givens diagram — visible BEFORE solving */}
+              {resolvedVisual && (
+                <div aria-label={`Checkpoint ${idx + 1} givens diagram`} data-testid="checkpoint-diagram">
+                  <EquationMiniVisual
+                    kind={resolvedVisual}
+                    accent={accentColor}
+                    heightClass="h-[176px]"
+                    replayKey={`${q.id}-prompt`}
+                  />
+                </div>
+              )}
+
               {q.type === 'multiple-choice' && q.options && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="flex flex-wrap gap-2" role="group" aria-label={`Choices for checkpoint ${idx + 1}`}>
                   {q.options.map((opt) => {
                     const selected = answers[q.id] === opt.id;
-                    const isThisCorrect = status && opt.id === String(q.correctAnswer);
+                    const isThisCorrect = !!status && opt.id === String(q.correctAnswer);
+                    const chipTone =
+                      selected && status === 'correct'
+                        ? 'var(--viz-ok)'
+                        : selected && status === 'incorrect'
+                          ? 'var(--viz-error)'
+                          : isThisCorrect && solOpen
+                            ? 'var(--viz-ok)'
+                            : selected
+                              ? accentColor
+                              : undefined;
                     return (
                       <motion.button
                         key={opt.id}
                         type="button"
-                        whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+                        aria-pressed={selected}
+                        data-testid="choice-chip"
+                        whileTap={reducedMotion ? undefined : { scale: 0.95 }}
+                        whileHover={reducedMotion ? undefined : { y: -1 }}
                         onClick={() => {
                           setAnswers((prev) => ({ ...prev, [q.id]: opt.id }));
                           checkQuestion(q, opt.id);
                         }}
-                        className="text-left px-4 py-3 rounded-xl border text-sm transition-all flex items-center gap-3 hover:border-[#F4C46C]/42"
+                        className="inline-flex items-center gap-2 max-w-full min-w-0 pl-1.5 pr-3.5 py-1.5 rounded-full border text-sm transition-colors bg-[var(--bg-surface)] hover:border-[color-mix(in_srgb,var(--gold-champagne)_55%,transparent)]"
                         style={{
-                          backgroundColor: selected ? 'rgba(244, 196, 108, 0.1)' : '#0B0B12',
-                          borderColor:
-                            selected && status === 'correct'
-                              ? '#45E6A6'
-                              : selected && status === 'incorrect'
-                                ? '#FF8563'
-                                : isThisCorrect && solOpen
-                                  ? 'rgba(69, 230, 166, 0.55)'
-                                  : selected
-                                    ? accentColor
-                                    : 'rgba(244, 196, 108, 0.18)',
+                          borderColor: chipTone ?? 'color-mix(in srgb, var(--gold-champagne) 22%, transparent)',
+                          borderStyle: selected && status === 'incorrect' ? 'dashed' : 'solid',
+                          backgroundColor: selected
+                            ? 'color-mix(in srgb, var(--gold-champagne) 10%, var(--bg-surface))'
+                            : undefined,
+                          boxShadow: selected ? '0 0 16px -8px var(--gold-champagne)' : undefined,
                         }}
                       >
-                        <span className="font-mono-data text-xs text-[#F4C46C]/85 uppercase shrink-0">
-                          {opt.id}.
+                        <span
+                          className="w-6 h-6 rounded-full flex items-center justify-center font-mono-data text-xs uppercase shrink-0 border"
+                          style={{
+                            color: chipTone ?? 'var(--gold-champagne)',
+                            borderColor: chipTone ?? 'color-mix(in srgb, var(--gold-champagne) 35%, transparent)',
+                          }}
+                        >
+                          {selected && status === 'correct' ? '✓' : selected && status === 'incorrect' ? '✕' : opt.id}
                         </span>
                         <span className="min-w-0 overflow-x-auto max-w-full">
                           {opt.tex ? (
-                            <MathTex tex={opt.tex} className="text-[#F7F4EC]" />
+                            <MathTex tex={opt.tex} className="text-ink-1" />
                           ) : (
-                            <span className="text-[#F7F4EC]">{opt.label}</span>
+                            <span className="text-ink-1">{opt.label}</span>
                           )}
                         </span>
                       </motion.button>
@@ -855,29 +960,41 @@ export function PracticeEngine({
                     e.preventDefault();
                     checkQuestion(q);
                   }}
-                  className="flex flex-wrap items-center gap-2.5"
+                  className="flex flex-wrap items-stretch gap-2"
                 >
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div
+                    className="flex-1 min-w-[140px] flex items-center rounded-full border bg-[var(--bg-void)] transition-colors focus-within:border-[var(--gold-champagne)]"
+                    style={{
+                      borderColor:
+                        status === 'correct'
+                          ? okBorder
+                          : status === 'incorrect'
+                            ? errBorder
+                            : 'color-mix(in srgb, var(--gold-champagne) 28%, transparent)',
+                      borderStyle: status === 'incorrect' ? 'dashed' : 'solid',
+                    }}
+                  >
                     <input
                       type="text"
                       inputMode="decimal"
                       value={answers[q.id] ?? ''}
-                      onChange={(e) =>
-                        setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
-                      }
-                      placeholder="Enter numeric value"
-                      aria-label={`Answer for problem ${idx + 1}`}
-                      className="w-full sm:w-44 px-3.5 py-2 rounded-full bg-[#050508] border border-[#F4C46C]/28 font-mono-data text-sm text-[#F7F4EC] placeholder:text-[#727D94] focus:border-[#F4C46C]"
+                      onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
+                      placeholder="Your value"
+                      aria-label={`Answer for problem ${idx + 1}${q.unitLabel ? ` in ${q.unitLabel}` : ''}`}
+                      className="flex-1 min-w-0 w-full bg-transparent px-3.5 py-2 font-mono-data text-sm text-ink-1 placeholder:text-ink-3 outline-none focus:outline-none"
                     />
                     {q.unitLabel && (
-                      <span className="font-mono-data text-xs text-[#A8B2C6] shrink-0">
+                      <span
+                        data-testid="unit-pill"
+                        className="shrink-0 mr-1.5 px-2.5 py-0.5 rounded-full font-mono-data text-xs text-ink-1 bg-[var(--bg-panel)] border border-[color-mix(in_srgb,var(--gold-champagne)_28%,transparent)]"
+                      >
                         {q.unitLabel}
                       </span>
                     )}
                   </div>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-full text-xs font-semibold text-[#050508] transition-all hover:brightness-110 shadow-[0_0_20px_-6px_rgba(244,196,108,0.6)]"
+                    className="shrink-0 px-4 sm:px-5 py-2 rounded-full text-xs font-semibold text-[var(--bg-void)] transition-all hover:brightness-110 shadow-[0_0_20px_-6px_rgba(244,196,108,0.6)]"
                     style={{
                       background: `linear-gradient(135deg, ${accentColor}, var(--gold-starlight))`,
                     }}

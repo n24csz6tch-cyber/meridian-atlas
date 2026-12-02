@@ -35,6 +35,10 @@ type GeomKind =
   | 'sector-area'
   | 'circle-sector'
   | 'chord-tangent'
+  | 'central-inscribed'
+  | 'inscribed-arc'
+  | 'radar-sector'
+  | 'circle-coord'
   | 'prism-net'
   | 'pyramid-slant'
   | 'cylinder-unroll';
@@ -734,6 +738,148 @@ export const GEOM_VISUALS: Record<Extract<EquationVisualKind, GeomKind>, MiniVis
         { x: 428, y: 138, text: 'Arc 110°', tone: 'focus', fontSize: 22, anchor: 'start' },
         { x: 400, y: 236, text: '55° = ½·110°', tone: 'ok', fontSize: 22, anchor: 'start' },
         { x: cx - 18, y: cy - 8, text: 'O', tone: 'ink3', fontSize: 20, pill: false },
+      ],
+    };
+  })(),
+
+  // Prompt-safe checkpoint diagrams: show ONLY the givens, the unknown stays '?'
+  'central-inscribed': (() => {
+    const cx = 300;
+    const cy = 190;
+    const r = 96;
+    const [ax, ay] = ptOnCircle(cx, cy, r, 42);
+    const [bx, by] = ptOnCircle(cx, cy, r, -42);
+    const [px, py] = ptOnCircle(cx, cy, r, 180);
+    const [gx, gy] = ptOnCircle(cx, cy, 40, 18);
+    return {
+      badge: 'Central ∠AOB = 84° ⇒ Inscribed ∠APB = ?',
+      tag: 'Same Arc AB',
+      ariaLabel: 'Circle with central angle AOB of 84 degrees and inscribed angle APB on the same arc marked unknown',
+      circles: [{ cx, cy, r, tone: 'structure', strokeWidth: 2.6 }],
+      lines: [
+        { x1: cx, y1: cy, x2: ax, y2: ay, tone: 'focus', width: 3 },
+        { x1: cx, y1: cy, x2: bx, y2: by, tone: 'focus', width: 3 },
+      ],
+      curves: [
+        { d: arcPathD(cx, cy, r, -42, 42), tone: 'focus', width: 5 },
+        { d: polyD([[ax, ay], [px, py], [bx, by]], false), tone: 'given', width: 3.4 },
+      ],
+      arcs: [
+        { cx, cy, r: 40, startDeg: -42, endDeg: 42, tone: 'focus', fillOpacity: 0.3 },
+        { cx: px, cy: py, r: 50, startDeg: -21, endDeg: 21, tone: 'given', fillOpacity: 0.26 },
+      ],
+      dots: [
+        { x: cx, y: cy, tone: 'focus', r: 5.5 },
+        { x: ax, y: ay, tone: 'focus', r: 6 },
+        { x: bx, y: by, tone: 'focus', r: 6 },
+        { x: px, y: py, tone: 'given', r: 7 },
+      ],
+      guides: [
+        { x1: gx, y1: gy, x2: 418, y2: 152, tone: 'focus' },
+        { x1: px, y1: py, x2: 176, y2: 132, tone: 'given' },
+      ],
+      labels: [
+        { x: 424, y: 152, text: '∠AOB = 84°', tone: 'focus', fontSize: 22, anchor: 'start' },
+        { x: 172, y: 128, text: '∠APB = ?', tone: 'given', fontSize: 22, anchor: 'end' },
+        { x: ax + 14, y: ay - 14, text: 'A', tone: 'focus', fontSize: 20, anchor: 'start', pill: false },
+        { x: bx + 14, y: by + 14, text: 'B', tone: 'focus', fontSize: 20, anchor: 'start', pill: false },
+        { x: px - 12, y: py + 22, text: 'P', tone: 'given', fontSize: 20, anchor: 'end', pill: false },
+        { x: cx - 6, y: cy + 22, text: 'O', tone: 'ink3', fontSize: 20, anchor: 'end', pill: false },
+      ],
+    };
+  })(),
+
+  'inscribed-arc': (() => {
+    const cx = 300;
+    const cy = 190;
+    const r = 96;
+    const [ax, ay] = ptOnCircle(cx, cy, r, 55);
+    const [bx, by] = ptOnCircle(cx, cy, r, -55);
+    const [px, py] = ptOnCircle(cx, cy, r, 180);
+    return {
+      badge: 'Intercepted Arc AB = 110° ⇒ ∠APB = ?',
+      tag: 'Inscribed θ',
+      ariaLabel: 'Circle with highlighted 110 degree arc AB and inscribed angle at P marked unknown',
+      circles: [{ cx, cy, r, tone: 'structure', strokeWidth: 2.6 }],
+      curves: [
+        { d: arcPathD(cx, cy, r, -55, 55), tone: 'focus', width: 6 },
+        { d: polyD([[ax, ay], [px, py], [bx, by]], false), tone: 'given', width: 3.4 },
+      ],
+      arcs: [{ cx: px, cy: py, r: 52, startDeg: -27.5, endDeg: 27.5, tone: 'given', fillOpacity: 0.26 }],
+      dots: [
+        { x: cx, y: cy, tone: 'structure', r: 4.5 },
+        { x: ax, y: ay, tone: 'focus', r: 6 },
+        { x: bx, y: by, tone: 'focus', r: 6 },
+        { x: px, y: py, tone: 'given', r: 7 },
+      ],
+      guides: [
+        { x1: cx + r, y1: cy, x2: 428, y2: cy, tone: 'focus' },
+        { x1: px, y1: py, x2: 176, y2: 132, tone: 'given' },
+      ],
+      labels: [
+        { x: 434, y: cy, text: 'Arc 110°', tone: 'focus', fontSize: 22, anchor: 'start' },
+        { x: 172, y: 128, text: 'θ = ?', tone: 'given', fontSize: 22, anchor: 'end' },
+        { x: ax + 14, y: ay - 14, text: 'A', tone: 'focus', fontSize: 20, anchor: 'start', pill: false },
+        { x: bx + 14, y: by + 14, text: 'B', tone: 'focus', fontSize: 20, anchor: 'start', pill: false },
+        { x: px - 12, y: py + 22, text: 'P', tone: 'given', fontSize: 20, anchor: 'end', pill: false },
+      ],
+    };
+  })(),
+
+  'radar-sector': (() => {
+    const cx = 250;
+    const cy = 214;
+    const r = 120;
+    const thetaDeg = (1.8 * 180) / Math.PI; // 103.13°
+    const [ex, ey] = ptOnCircle(cx, cy, r, thetaDeg);
+    const [mx, my] = ptOnCircle(cx, cy, 76, thetaDeg / 2);
+    const [tx, ty] = ptOnCircle(cx, cy, 36, thetaDeg / 2);
+    return {
+      badge: 'Radar Sector: r = 10 km, θ = 1.8 rad ⇒ A = ?',
+      tag: 'A = ½r²θ',
+      ariaLabel: 'Radar sector wedge with radius 10 kilometres and central angle 1.8 radians, swept area unknown',
+      polarGrid: { cx, cy, radii: [60, 120] },
+      areas: [
+        { d: sectorWedgeD(cx, cy, r, 0, thetaDeg), tone: 'focus', fillOpacity: 0.26, strokeTone: 'focus', strokeWidth: 3.4 },
+      ],
+      arcs: [{ cx, cy, r: 36, startDeg: 0, endDeg: thetaDeg, tone: 'given', fillOpacity: 0.3 }],
+      dots: [
+        { x: cx, y: cy, tone: 'focus', r: 6 },
+        { x: cx + r, y: cy, tone: 'focus', r: 5.5 },
+        { x: ex, y: ey, tone: 'focus', r: 5.5 },
+      ],
+      guides: [
+        { x1: mx, y1: my, x2: 398, y2: 112, tone: 'focus' },
+        { x1: tx, y1: ty, x2: 398, y2: 176, tone: 'given' },
+      ],
+      labels: [
+        { x: 404, y: 112, text: 'A = ? km²', tone: 'focus', fontSize: 22, anchor: 'start' },
+        { x: 404, y: 176, text: 'θ = 1.8 rad', tone: 'given', fontSize: 22, anchor: 'start' },
+        { x: cx + r / 2, y: cy + 30, text: 'r = 10 km', tone: 'given', fontSize: 21 },
+      ],
+    };
+  })(),
+
+  'circle-coord': (() => {
+    const B = { xMin: -15, xMax: 23, yMin: -11, yMax: 5 };
+    const [ccx, ccy] = mapPt(4, -3, B.xMin, B.xMax, B.yMin, B.yMax);
+    const [rx, ry] = mapPt(11, -3, B.xMin, B.xMax, B.yMin, B.yMax);
+    const rPx = rx - ccx;
+    return {
+      badge: '(x − 4)² + (y + 3)² = 49',
+      tag: 'h + k + r = ?',
+      ariaLabel: 'Coordinate circle centred at (4, -3) with radius 7',
+      axes: { ...B, xLabel: 'x', yLabel: 'y' },
+      circles: [{ cx: ccx, cy: ccy, r: rPx, tone: 'focus', strokeWidth: 3, fillOpacity: 0.08 }],
+      curves: [{ d: segD(ccx, ccy, rx, ry), tone: 'ok', width: 3.6 }],
+      dots: [
+        { x: ccx, y: ccy, tone: 'given', r: 7, ring: true },
+        { x: rx, y: ry, tone: 'ok', r: 5.5 },
+      ],
+      guides: [{ x1: ccx, y1: ccy, x2: 470, y2: 104, tone: 'given' }],
+      labels: [
+        { x: 476, y: 104, text: 'C(4, −3)', tone: 'given', fontSize: 22, anchor: 'start' },
+        { x: (ccx + rx) / 2, y: ccy + 28, text: 'r = 7', tone: 'ok', fontSize: 21 },
       ],
     };
   })(),

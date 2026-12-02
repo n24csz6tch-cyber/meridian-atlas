@@ -850,7 +850,7 @@ export const TOPIC_VISUAL_CONFIG: Record<TopicVisualId, TopicVisualConfig> = {
         tolerance: 0.1,
         unitLabel: '°',
         hint: 'Inscribed angles equal half of the intercepted arc measure.',
-        visualKind: 'inscribed-angle',
+        visualKind: 'inscribed-arc',
         solutionSteps: [
           { label: 'Relate Arc to Central Angle', tex: '\\theta_{\\text{central}} = 110^\\circ', note: 'Arc measure matches the central angle.' },
           { label: 'Halve for Inscribed Angle', tex: '\\theta_{\\text{inscribed}} = \\dfrac{110^\\circ}{2} = 55^\\circ', note: 'Holds anywhere along the major arc.' },
@@ -879,7 +879,7 @@ export const TOPIC_VISUAL_CONFIG: Record<TopicVisualId, TopicVisualConfig> = {
         tolerance: 0.1,
         unitLabel: 'km²',
         hint: 'Use the radian sector area formula A = ½ r² θ.',
-        visualKind: 'sector-area',
+        visualKind: 'radar-sector',
         solutionSteps: [
           { label: 'Square the Radius', tex: 'r^2 = 10^2 = 100', note: 'Full disk area would be 100π.' },
           { label: 'Apply Sector Formula', tex: 'A = \\tfrac{1}{2}(100)(1.8) = 50(1.8) = 90\\text{ km}^2', note: 'Exact coverage area.' },
@@ -892,8 +892,9 @@ export const TOPIC_VISUAL_CONFIG: Record<TopicVisualId, TopicVisualConfig> = {
         type: 'numeric',
         correctAnswer: 8,
         tolerance: 0.01,
+        unitLabel: 'units',
         hint: 'Read h = 4, k = −3 carefully (watch the +3 sign!), and take r = √49.',
-        visualKind: 'chord-tangent',
+        visualKind: 'circle-coord',
         solutionSteps: [
           { label: 'Extract Center & Radius', tex: 'h = 4,\\quad k = -3,\\quad r = \\sqrt{49} = 7', note: '(y + 3) = (y − (−3)) shifts down 3.' },
           { label: 'Sum Values', tex: '4 + (-3) + 7 = 8', note: 'Exact total is 8.' },

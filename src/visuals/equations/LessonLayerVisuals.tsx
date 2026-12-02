@@ -1,6 +1,6 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 import { EquationMiniVisual, EquationVisualKind } from './EquationMiniVisual';
 
 interface DerivationStepVisualProps {
@@ -699,7 +699,7 @@ function PulseBeacon({ cx, cy, color }: { cx: number; cy: number; color: string 
     return (
       <g>
         <circle cx={cx} cy={cy} r={7} fill={color} fillOpacity={0.22} />
-        <circle cx={cx} cy={cy} r={3.8} fill={color} stroke="#06070B" strokeWidth={1.2} />
+        <circle cx={cx} cy={cy} r={3.8} fill={color} stroke="var(--bg-void)" strokeWidth={1.2} />
       </g>
     );
   }
@@ -714,7 +714,7 @@ function PulseBeacon({ cx, cy, color }: { cx: number; cy: number; color: string 
         transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformOrigin: `${cx}px ${cy}px` }}
       />
-      <circle cx={cx} cy={cy} r={3.8} fill={color} stroke="#06070B" strokeWidth={1.2} />
+      <circle cx={cx} cy={cy} r={3.8} fill={color} stroke="var(--bg-void)" strokeWidth={1.2} />
     </g>
   );
 }
@@ -723,7 +723,7 @@ function PulseBeacon({ cx, cy, color }: { cx: number; cy: number; color: string 
  * Dedicated Amber-Coral (FALSE) vs Jade (TRUE) geometric proof plot for Layer 5.
  * Visually proves WHY a classic student error fails rather than merely stating it in text.
  */
-export function MisconceptionVisual({
+function MisconceptionPlot({
   kind,
   falseLabel = 'Common Error (FALSE)',
   trueLabel = 'Verified Law (TRUE)',
@@ -735,12 +735,12 @@ export function MisconceptionVisual({
   const reducedMotion = useReducedMotion();
   const [localReplay, setLocalReplay] = useState(0);
 
-  const coral = '#FF8563';
-  const emerald = '#45E6A6';
-  const gold = '#F4C46C';
-  const starGold = '#FFE29E';
-  const cyan = '#46D6E8';
-  const axisStroke = 'rgba(244, 196, 108, 0.22)';
+  const coral = 'var(--viz-error)';
+  const emerald = 'var(--viz-ok)';
+  const gold = 'var(--viz-focus)';
+  const starGold = 'var(--viz-focus)';
+  const cyan = 'var(--viz-given)';
+  const axisStroke = 'var(--viz-structure)';
 
   const renderGraphic = () => {
     switch (kind) {
@@ -748,16 +748,16 @@ export function MisconceptionVisual({
         return (
           <g>
             {/* Left: False x² + 9 */}
-            <rect x={42} y={32} width={52} height={52} fill={`${coral}26`} stroke={coral} strokeWidth={1.6} />
-            <rect x={94} y={84} width={28} height={28} fill={`${coral}26`} stroke={coral} strokeWidth={1.6} />
+            <rect x={42} y={32} width={52} height={52} fill={coral} fillOpacity={0.15} stroke={coral} strokeWidth={1.6} />
+            <rect x={94} y={84} width={28} height={28} fill={coral} fillOpacity={0.15} stroke={coral} strokeWidth={1.6} />
             <rect x={94} y={32} width={28} height={52} fill="none" stroke={coral} strokeDasharray="3 3" opacity={0.55} />
             <rect x={42} y={84} width={52} height={28} fill="none" stroke={coral} strokeDasharray="3 3" opacity={0.55} />
             <text x={82} y={132} fill={coral} fontSize={9.5} textAnchor="middle" fontFamily="JetBrains Mono">Missing 6x wings!</text>
             {/* Right: True (x+3)² */}
-            <rect x={218} y={32} width={52} height={52} fill={`${emerald}26`} stroke={emerald} strokeWidth={1.6} />
-            <rect x={270} y={32} width={28} height={52} fill={`${gold}30`} stroke={gold} strokeWidth={1.5} />
-            <rect x={218} y={84} width={52} height={28} fill={`${gold}30`} stroke={gold} strokeWidth={1.5} />
-            <rect x={270} y={84} width={28} height={28} fill={`${emerald}32`} stroke={emerald} strokeWidth={1.6} />
+            <rect x={218} y={32} width={52} height={52} fill={emerald} fillOpacity={0.15} stroke={emerald} strokeWidth={1.6} />
+            <rect x={270} y={32} width={28} height={52} fill={gold} fillOpacity={0.19} stroke={gold} strokeWidth={1.5} />
+            <rect x={218} y={84} width={52} height={28} fill={gold} fillOpacity={0.19} stroke={gold} strokeWidth={1.5} />
+            <rect x={270} y={84} width={28} height={28} fill={emerald} fillOpacity={0.2} stroke={emerald} strokeWidth={1.6} />
             <PulseBeacon cx={270} cy={84} color={starGold} />
             <text x={244} y={62} fill={emerald} fontSize={10} textAnchor="middle" fontFamily="JetBrains Mono">x²</text>
             <text x={284} y={62} fill={starGold} fontSize={9} textAnchor="middle" fontFamily="JetBrains Mono">3x</text>
@@ -828,15 +828,15 @@ export function MisconceptionVisual({
       case 'scale-k-vs-k2':
         return (
           <g>
-            <rect x={46} y={66} width={36} height={36} fill={`${cyan}28`} stroke={cyan} strokeWidth={1.6} />
+            <rect x={46} y={66} width={36} height={36} fill={cyan} fillOpacity={0.16} stroke={cyan} strokeWidth={1.6} />
             <text x={64} y={88} fill={cyan} fontSize={9.5} textAnchor="middle" fontFamily="JetBrains Mono">1×1</text>
-            <rect x={128} y={48} width={72} height={36} fill={`${coral}22`} stroke={coral} strokeDasharray="4 3" strokeWidth={1.5} />
+            <rect x={128} y={48} width={72} height={36} fill={coral} fillOpacity={0.13} stroke={coral} strokeDasharray="4 3" strokeWidth={1.5} />
             <text x={164} y={102} fill={coral} fontSize={9} textAnchor="middle" fontFamily="JetBrains Mono">Trap: 2× Area</text>
             <g>
-              <rect x={242} y={32} width={36} height={36} fill={`${emerald}26`} stroke={emerald} />
-              <rect x={278} y={32} width={36} height={36} fill={`${emerald}26`} stroke={emerald} />
-              <rect x={242} y={68} width={36} height={36} fill={`${emerald}26`} stroke={emerald} />
-              <rect x={278} y={68} width={36} height={36} fill={`${emerald}26`} stroke={emerald} />
+              <rect x={242} y={32} width={36} height={36} fill={emerald} fillOpacity={0.15} stroke={emerald} />
+              <rect x={278} y={32} width={36} height={36} fill={emerald} fillOpacity={0.15} stroke={emerald} />
+              <rect x={242} y={68} width={36} height={36} fill={emerald} fillOpacity={0.15} stroke={emerald} />
+              <rect x={278} y={68} width={36} height={36} fill={emerald} fillOpacity={0.15} stroke={emerald} />
               <text x={278} y={124} fill={emerald} fontSize={9.5} textAnchor="middle" fontFamily="JetBrains Mono">TRUE: k² = 4× Area</text>
             </g>
           </g>
@@ -845,7 +845,7 @@ export function MisconceptionVisual({
       case 'pythag-hyp-vs-sum':
         return (
           <g>
-            <polygon points="62,118 220,118 220,38" fill={`${emerald}1A`} stroke={emerald} strokeWidth={2} />
+            <polygon points="62,118 220,118 220,38" fill={emerald} fillOpacity={0.1} stroke={emerald} strokeWidth={2} />
             <line x1={62} y1={118} x2={220} y2={118} stroke={coral} strokeWidth={2.2} strokeDasharray="4 3" />
             <line x1={220} y1={118} x2={220} y2={38} stroke={coral} strokeWidth={2.2} strokeDasharray="4 3" />
             <text x={126} y={68} fill={emerald} fontSize={10} fontFamily="JetBrains Mono">c = √(3²+4²) = 5</text>
@@ -856,7 +856,7 @@ export function MisconceptionVisual({
       case 'inscribed-vs-central':
         return (
           <g>
-            <circle cx={180} cy={78} r={54} fill="none" stroke="rgba(244,196,108,0.24)" />
+            <circle cx={180} cy={78} r={54} fill="none" stroke="var(--viz-structure)" />
             <line x1={180} y1={78} x2={228} y2={102} stroke={coral} strokeWidth={1.8} />
             <line x1={180} y1={78} x2={216} y2={38} stroke={coral} strokeWidth={1.8} />
             <line x1={128} y1={66} x2={228} y2={102} stroke={emerald} strokeWidth={1.8} />
@@ -873,7 +873,7 @@ export function MisconceptionVisual({
           <g>
             <line x1={24} y1={84} x2={336} y2={84} stroke={axisStroke} />
             <path d={plot((x) => 0.35 * (x * x * x - 4 * x), -2.6, 2.6, -3.5, 3.5)} fill="none" stroke={emerald} strokeWidth={2.2} />
-            <circle cx={180} cy={84} r={7} fill={`${coral}33`} stroke={coral} strokeWidth={2} />
+            <circle cx={180} cy={84} r={7} fill={coral} fillOpacity={0.2} stroke={coral} strokeWidth={2} />
             <PulseBeacon cx={104} cy={84} color={emerald} />
             <PulseBeacon cx={256} cy={84} color={emerald} />
             <text x={180} y={114} fill={coral} fontSize={9.5} textAnchor="middle" fontFamily="JetBrains Mono">Dividing by x erases x = 0!</text>
@@ -894,7 +894,7 @@ export function MisconceptionVisual({
       case 'cosines-missing-term':
         return (
           <g>
-            <polygon points="74,116 202,116 254,42" fill={`${emerald}1A`} stroke={emerald} strokeWidth={2} />
+            <polygon points="74,116 202,116 254,42" fill={emerald} fillOpacity={0.1} stroke={emerald} strokeWidth={2} />
             <polygon points="74,116 202,116 202,42" fill="none" stroke={coral} strokeDasharray="4 3" strokeWidth={1.6} />
             <text x={180} y={134} fill={emerald} fontSize={9} textAnchor="middle" fontFamily="JetBrains Mono">Obtuse C &gt; 90° → −2ab cos C ADDS length!</text>
           </g>
@@ -917,7 +917,7 @@ export function MisconceptionVisual({
           <g>
             <line x1={24} y1={124} x2={336} y2={124} stroke={axisStroke} />
             <path d={plot((x) => 0.7 * x + 1.2, -1, 4, 0, 4.5)} fill="none" stroke={emerald} strokeWidth={2.2} />
-            <circle cx={196} cy={68} r={5.5} fill="#06070B" stroke={emerald} strokeWidth={2.2} />
+            <circle cx={196} cy={68} r={5.5} fill="var(--bg-void)" stroke={emerald} strokeWidth={2.2} />
             <PulseBeacon cx={196} cy={108} color={coral} />
             <text x={208} y={68} fill={emerald} fontSize={9.5} fontFamily="JetBrains Mono">Limit L exists (open hole)</text>
             <text x={208} y={112} fill={coral} fontSize={9.5} fontFamily="JetBrains Mono">Point jump f(a) ≠ L</text>
@@ -954,8 +954,8 @@ export function MisconceptionVisual({
             <line x1={28} y1={52} x2={332} y2={52} stroke={cyan} strokeWidth={1.8} />
             <line x1={28} y1={108} x2={332} y2={108} stroke={cyan} strokeWidth={1.8} />
             <line x1={120} y1={18} x2={228} y2={140} stroke={gold} strokeWidth={2} />
-            <path d="M150,52 A20,20 0 0,1 163,66" fill={`${emerald}33`} stroke={emerald} strokeWidth={1.7} />
-            <path d="M198,108 A20,20 0 0,0 185,94" fill={`${coral}33`} stroke={coral} strokeWidth={1.7} />
+            <path d="M150,52 A20,20 0 0,1 163,66" fill={emerald} fillOpacity={0.2} stroke={emerald} strokeWidth={1.7} />
+            <path d="M198,108 A20,20 0 0,0 185,94" fill={coral} fillOpacity={0.2} stroke={coral} strokeWidth={1.7} />
             <text x={235} y={44} fill={emerald} fontSize={9} fontFamily="JetBrains Mono">Same-side interior:</text>
             <text x={235} y={58} fill={starGold} fontSize={9} fontFamily="JetBrains Mono">α + β = 180° (NOT α=β)</text>
           </g>
@@ -987,9 +987,9 @@ export function MisconceptionVisual({
       case 'dashed-boundary':
         return (
           <g>
-            <polygon points="36,118 320,38 320,18 36,18" fill={`${emerald}22`} />
+            <polygon points="36,118 320,38 320,18 36,18" fill={emerald} fillOpacity={0.13} />
             <line x1={36} y1={118} x2={320} y2={38} stroke={emerald} strokeWidth={2.2} strokeDasharray="6 4" />
-            <circle cx={180} cy={78} r={5.5} fill="#06070B" stroke={coral} strokeWidth={2} />
+            <circle cx={180} cy={78} r={5.5} fill="var(--bg-void)" stroke={coral} strokeWidth={2} />
             <text x={194} y={88} fill={coral} fontSize={9.5} fontFamily="JetBrains Mono">Strict &gt; excludes boundary line!</text>
           </g>
         );
@@ -1016,7 +1016,7 @@ export function MisconceptionVisual({
   };
 
   return (
-    <div className="rounded-xl bg-[#06070B] border border-[rgba(244,196,108,0.17)] overflow-hidden">
+    <div className="rounded-xl bg-[var(--bg-void)] border border-[rgba(244,196,108,0.17)] overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[rgba(244,196,108,0.14)] bg-[var(--bg-surface)]">
         <span className="font-mono-data text-micro uppercase tracking-wider text-ink-1">
           Geometric Discrepancy Proof
@@ -1088,6 +1088,559 @@ export function MisconceptionVisual({
   );
 }
 
+type ProofMode = 'compare' | 'error' | 'correct';
+
+const PROOF_VB_W = 360;
+const PROOF_VB_H = 300;
+
+function ProofMark({ x, y, ok }: { x: number; y: number; ok: boolean }) {
+  const tone = ok ? 'var(--viz-ok)' : 'var(--viz-error)';
+  return (
+    <g>
+      <circle
+        cx={x}
+        cy={y}
+        r={17}
+        fill={tone}
+        fillOpacity={0.14}
+        stroke={tone}
+        strokeWidth={2}
+        strokeDasharray={ok ? undefined : '4 3'}
+      />
+      <text
+        x={x}
+        y={y + 1}
+        fill={tone}
+        fontSize={20}
+        fontWeight={700}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily="var(--font-mono)"
+      >
+        {ok ? '✓' : '✕'}
+      </text>
+    </g>
+  );
+}
+
+function wedgePath(cx: number, cy: number, r: number, startDeg: number, endDeg: number) {
+  const [sx, sy] = [cx + r * Math.cos((startDeg * Math.PI) / 180), cy - r * Math.sin((startDeg * Math.PI) / 180)];
+  const [ex, ey] = [cx + r * Math.cos((endDeg * Math.PI) / 180), cy - r * Math.sin((endDeg * Math.PI) / 180)];
+  const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+  return `M ${cx.toFixed(1)},${cy.toFixed(1)} L ${sx.toFixed(1)},${sy.toFixed(1)} A ${r},${r} 0 ${large},0 ${ex.toFixed(1)},${ey.toFixed(1)} Z`;
+}
+
+function InscribedProofPanel({ variant, reducedMotion }: { variant: 'error' | 'correct'; reducedMotion: boolean }) {
+  const isErr = variant === 'error';
+  const tone = isErr ? 'var(--viz-error)' : 'var(--viz-ok)';
+  const cx = 196;
+  const cy = 158;
+  const r = 100;
+  const pt = (deg: number, rad = r, ox = cx, oy = cy): [number, number] => [
+    ox + rad * Math.cos((deg * Math.PI) / 180),
+    oy - rad * Math.sin((deg * Math.PI) / 180),
+  ];
+  const [ax, ay] = pt(55);
+  const [bx, by] = pt(-55);
+  const [px, py] = pt(180);
+  const half = isErr ? 55 : 27.5; // false claim spans the full 110°, the true inscribed angle spans 55°
+  const [f1x, f1y] = pt(half, 148, px, py);
+  const [f2x, f2y] = pt(-half, 148, px, py);
+  const [arcMx, arcMy] = pt(0, r + 10);
+
+  return (
+    <div
+      data-testid={isErr ? 'proof-panel-error' : 'proof-panel-correct'}
+      className="rounded-xl bg-[var(--bg-void)] border overflow-hidden min-w-0"
+      style={{
+        borderColor: `color-mix(in srgb, ${tone} 45%, transparent)`,
+        borderStyle: isErr ? 'dashed' : 'solid',
+      }}
+    >
+      <div
+        className="flex items-center justify-between gap-2 px-3 py-2 border-b font-mono-data text-xs"
+        style={{
+          color: tone,
+          borderColor: `color-mix(in srgb, ${tone} 28%, transparent)`,
+          backgroundColor: `color-mix(in srgb, ${tone} 8%, var(--bg-surface))`,
+        }}
+      >
+        <span className="font-semibold truncate">
+          {isErr ? '✕ False: ∠APB = 110°' : '✓ True: ∠APB = 55° = ½(110°)'}
+        </span>
+        <span className="shrink-0 uppercase tracking-wider text-micro">{isErr ? 'Error' : 'Correct'}</span>
+      </div>
+      <svg
+        viewBox={`0 0 ${PROOF_VB_W} ${PROOF_VB_H}`}
+        className="w-full h-auto block"
+        role="img"
+        aria-label={
+          isErr
+            ? 'False claim: inscribed angle APB drawn equal to the 110 degree arc, dashed rays miss points A and B'
+            : 'Correct: inscribed angle APB equals 55 degrees, half of the 110 degree intercepted arc'
+        }
+      >
+        {/* circle + intercepted arc (given) */}
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--viz-structure)" strokeWidth={2.2} />
+        <path
+          d={`M ${ax.toFixed(1)},${ay.toFixed(1)} A ${r},${r} 0 0,1 ${bx.toFixed(1)},${by.toFixed(1)}`}
+          fill="none"
+          stroke="var(--viz-given)"
+          strokeWidth={6}
+          strokeLinecap="round"
+        />
+        {/* central angle reference */}
+        <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="var(--viz-given)" strokeWidth={1.8} strokeDasharray="5 4" />
+        <line x1={cx} y1={cy} x2={bx} y2={by} stroke="var(--viz-given)" strokeWidth={1.8} strokeDasharray="5 4" />
+        <path d={wedgePath(cx, cy, 26, -55, 55)} fill="var(--viz-given)" fillOpacity={0.16} />
+
+        {/* the real chords PA, PB */}
+        <line
+          x1={px}
+          y1={py}
+          x2={ax}
+          y2={ay}
+          stroke={isErr ? 'var(--viz-structure)' : 'var(--viz-ok)'}
+          strokeWidth={isErr ? 1.8 : 3.6}
+          strokeLinecap="round"
+        />
+        <line
+          x1={px}
+          y1={py}
+          x2={bx}
+          y2={by}
+          stroke={isErr ? 'var(--viz-structure)' : 'var(--viz-ok)'}
+          strokeWidth={isErr ? 1.8 : 3.6}
+          strokeLinecap="round"
+        />
+
+        <motion.g
+          initial={reducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <path
+            d={wedgePath(px, py, 46, -half, half)}
+            fill={tone}
+            fillOpacity={isErr ? 0.16 : 0.24}
+            stroke={tone}
+            strokeWidth={2.2}
+            strokeDasharray={isErr ? '5 4' : undefined}
+          />
+          {isErr && (
+            <>
+              <line x1={px} y1={py} x2={f1x} y2={f1y} stroke={tone} strokeWidth={2.6} strokeDasharray="7 6" strokeLinecap="round" />
+              <line x1={px} y1={py} x2={f2x} y2={f2y} stroke={tone} strokeWidth={2.6} strokeDasharray="7 6" strokeLinecap="round" />
+              <text x={f1x + 8} y={f1y + 12} fill={tone} fontSize={18} fontWeight={700} fontFamily="var(--font-mono)">
+                ✕
+              </text>
+              <text x={f2x + 8} y={f2y - 2} fill={tone} fontSize={18} fontWeight={700} fontFamily="var(--font-mono)">
+                ✕
+              </text>
+            </>
+          )}
+          <rect
+            x={px + 34}
+            y={py - 16}
+            width={62}
+            height={32}
+            rx={8}
+            fill="var(--bg-void)"
+            fillOpacity={0.92}
+            stroke={tone}
+            strokeOpacity={0.5}
+            strokeWidth={1.4}
+          />
+          <text
+            x={px + 65}
+            y={py + 1}
+            fill={tone}
+            fontSize={19}
+            fontWeight={700}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontFamily="var(--font-mono)"
+          >
+            {isErr ? '110°' : '55°'}
+          </text>
+        </motion.g>
+
+        {/* arc measure, outside the circle */}
+        <text
+          x={arcMx + 2}
+          y={arcMy + 1}
+          fill="var(--viz-given)"
+          fontSize={18}
+          fontWeight={600}
+          textAnchor="start"
+          dominantBaseline="central"
+          fontFamily="var(--font-mono)"
+        >
+          110°
+        </text>
+
+        {/* points */}
+        <circle cx={cx} cy={cy} r={4.5} fill="var(--ink-2)" />
+        <circle cx={ax} cy={ay} r={5.5} fill="var(--viz-given)" stroke="var(--bg-void)" strokeWidth={2} />
+        <circle cx={bx} cy={by} r={5.5} fill="var(--viz-given)" stroke="var(--bg-void)" strokeWidth={2} />
+        <circle cx={px} cy={py} r={6.5} fill={tone} stroke="var(--bg-void)" strokeWidth={2} />
+        <text x={cx + 4} y={cy + 24} fill="var(--ink-2)" fontSize={17} fontFamily="var(--font-mono)">
+          O
+        </text>
+        <text x={ax + 8} y={ay - 8} fill="var(--viz-given)" fontSize={18} fontWeight={700} fontFamily="var(--font-mono)">
+          A
+        </text>
+        <text x={bx + 8} y={by + 20} fill="var(--viz-given)" fontSize={18} fontWeight={700} fontFamily="var(--font-mono)">
+          B
+        </text>
+        <text
+          x={px - 12}
+          y={py + 6}
+          fill={tone}
+          fontSize={18}
+          fontWeight={700}
+          textAnchor="end"
+          fontFamily="var(--font-mono)"
+        >
+          P
+        </text>
+        <ProofMark x={PROOF_VB_W - 26} y={28} ok={!isErr} />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Layer 05 pilot for g-circles: interactive Error ✕ vs Correct ✓ comparison on the SAME 110° arc.
+ */
+function InscribedVsCentralProof() {
+  const reducedMotion = !!useReducedMotion();
+  const [mode, setMode] = useState<ProofMode>('compare');
+  const modes: { id: ProofMode; label: string; tone: string }[] = [
+    { id: 'compare', label: 'Compare', tone: 'var(--viz-focus)' },
+    { id: 'error', label: 'Error ✕', tone: 'var(--viz-error)' },
+    { id: 'correct', label: 'Correct ✓', tone: 'var(--viz-ok)' },
+  ];
+  const panels: ('error' | 'correct')[] =
+    mode === 'compare' ? ['error', 'correct'] : mode === 'error' ? ['error'] : ['correct'];
+
+  return (
+    <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-hidden" data-testid="misconception-proof">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[var(--border-hairline)]">
+        <span className="font-mono-data text-micro uppercase tracking-wider text-ink-1">Same 110° Arc · Two Claims</span>
+        <div
+          className="inline-flex items-center p-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-void)]"
+          role="group"
+          aria-label="Proof view"
+        >
+          {modes.map((m) => {
+            const active = mode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={active}
+                data-testid={`proof-toggle-${m.id}`}
+                onClick={() => setMode(m.id)}
+                className="px-3 py-1 rounded-full font-mono-data text-xs transition-colors"
+                style={{
+                  color: active ? 'var(--bg-void)' : m.tone,
+                  backgroundColor: active ? m.tone : 'transparent',
+                }}
+              >
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="p-3">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={mode}
+            initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className={
+              panels.length === 2
+                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
+                : 'w-full max-w-[460px] mx-auto'
+            }
+          >
+            {panels.map((p) => (
+              <InscribedProofPanel key={p} variant={p} reducedMotion={reducedMotion} />
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="px-3.5 pb-3 flex flex-wrap items-center gap-2">
+        <span
+          data-testid="counterexample-badge"
+          className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-void)] font-mono-data text-xs"
+        >
+          <span className="text-ink-2">Counterexample:</span>
+          <span className="text-viz-given">Central 40°</span>
+          <span className="text-ink-3">→</span>
+          <span className="text-viz-ok">Inscribed 20°</span>
+          <span className="text-viz-error">, NOT 40°</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Dedicated Error (FALSE) vs Correct (TRUE) geometric proof for Layer 5.
+ * g-circles uses the interactive Compare / Error / Correct toggle.
+ */
+export function MisconceptionVisual(props: MisconceptionVisualProps) {
+  if (props.kind === 'inscribed-vs-central') {
+    return <InscribedVsCentralProof />;
+  }
+  return <MisconceptionPlot {...props} />;
+}
+
+type RadarContextId = 'radar' | 'gear' | 'dome';
+
+const RADAR_CONTEXTS: Record<
+  RadarContextId,
+  { title: string; blurb: string; r: number; theta: number; unit: string }
+> = {
+  radar: { title: 'Radar Sweep', blurb: 'Coastal radar scans a 1.8 rad wedge out to 10 km.', r: 10, theta: 1.8, unit: 'km' },
+  gear: { title: 'Gear Pitch', blurb: 'A 5 cm gear tooth sector spans 0.6 rad of the hub.', r: 5, theta: 0.6, unit: 'cm' },
+  dome: { title: 'Stadium Dome', blurb: 'A 60 m roof panel fans out across 1.2 rad.', r: 60, theta: 1.2, unit: 'm' },
+};
+
+function fmtNum(v: number): string {
+  return Number.isInteger(v) ? String(v) : v.toFixed(1);
+}
+
+/**
+ * Layer 06 live polar radar telemetry scene: A = ½ r² θ (sector AREA, never arc length).
+ */
+function RadarSweepScene({ accent }: { accent: string }) {
+  const reducedMotion = !!useReducedMotion();
+  const [ctxId, setCtxId] = useState<RadarContextId>('radar');
+  const [playing, setPlaying] = useState<boolean>(() => !reducedMotion);
+  const [phase, setPhase] = useState(1);
+  const ctx = RADAR_CONTEXTS[ctxId];
+
+  useEffect(() => {
+    if (reducedMotion) setPlaying(false);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!playing) {
+      setPhase(1);
+      return;
+    }
+    let raf = 0;
+    let last = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      if (now - last > 50) {
+        last = now;
+        const cycle = ((now - start) / 3600) % 1.25; // sweep 0→1, then hold briefly
+        setPhase(Math.min(1, cycle));
+      }
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, [playing]);
+
+  const cx = 210;
+  const cy = 176;
+  const R = 128;
+  const thetaDeg = (ctx.theta * 180) / Math.PI;
+  const phi = ctx.theta * phase;
+  const phiDeg = thetaDeg * phase;
+  const area = 0.5 * ctx.r * ctx.r * ctx.theta;
+  const sweptArea = 0.5 * ctx.r * ctx.r * phi;
+  const pt = (deg: number, rad: number): [number, number] => [
+    cx + rad * Math.cos((deg * Math.PI) / 180),
+    cy - rad * Math.sin((deg * Math.PI) / 180),
+  ];
+  const [bx, by] = pt(phiDeg, R);
+  const [ex, ey] = pt(thetaDeg, R);
+  const [thx, thy] = pt(thetaDeg / 2, 46);
+  const ringLabels = [0.25, 0.5, 0.75, 1];
+
+  return (
+    <div
+      className="min-h-[320px] rounded-xl bg-[var(--bg-void)] border border-[var(--border-hairline)] overflow-hidden"
+      data-testid="radar-scene"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <span className="font-mono-data text-micro uppercase tracking-widest" style={{ color: accent }}>
+          Live Polar Telemetry · {ctx.title}
+        </span>
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          disabled={reducedMotion}
+          aria-label={playing ? 'Pause sweep' : 'Play sweep'}
+          data-testid="radar-play-toggle"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border-hairline)] font-mono-data text-xs text-ink-1 hover:border-[var(--border-strong)] disabled:opacity-50 transition-colors"
+        >
+          {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+          {playing ? 'Pause' : reducedMotion ? 'Static' : 'Play'}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3">
+        <div className="sm:col-span-7 min-w-0">
+          <svg viewBox="0 0 420 330" className="w-full h-auto block" role="img" aria-label={`Polar radar sector r = ${ctx.r} ${ctx.unit}, theta = ${ctx.theta} rad, area ${fmtNum(area)} square ${ctx.unit}`}>
+            {/* range rings */}
+            {ringLabels.map((f) => (
+              <circle
+                key={f}
+                cx={cx}
+                cy={cy}
+                r={R * f}
+                fill="none"
+                stroke="var(--viz-structure)"
+                strokeOpacity={f === 1 ? 0.9 : 0.45}
+                strokeWidth={f === 1 ? 1.8 : 1.2}
+                strokeDasharray={f === 1 ? undefined : '4 5'}
+              />
+            ))}
+            {/* azimuth spokes every 30° */}
+            {Array.from({ length: 12 }, (_, i) => {
+              const [sx, sy] = pt(i * 30, R + 8);
+              return (
+                <line key={i} x1={cx} y1={cy} x2={sx} y2={sy} stroke="var(--viz-structure)" strokeOpacity={0.28} strokeWidth={1} />
+              );
+            })}
+            {/* full sector outline (θ) */}
+            <path
+              d={wedgePath(cx, cy, R, 0, thetaDeg)}
+              fill="var(--viz-focus)"
+              fillOpacity={0.08}
+              stroke="var(--viz-focus)"
+              strokeOpacity={0.7}
+              strokeWidth={1.8}
+              strokeDasharray="6 5"
+            />
+            {/* swept wedge (animated φ) */}
+            {phiDeg > 0.5 && (
+              <path d={wedgePath(cx, cy, R, 0, phiDeg)} fill="var(--viz-focus)" fillOpacity={0.3} />
+            )}
+            {/* beam */}
+            <line x1={cx} y1={cy} x2={bx} y2={by} stroke="var(--viz-focus)" strokeWidth={3} strokeLinecap="round" />
+            <circle cx={bx} cy={by} r={5} fill="var(--viz-focus)" />
+            {/* angle arc θ */}
+            <path
+              d={`M ${(cx + 30).toFixed(1)},${cy} A 30,30 0 0,0 ${pt(thetaDeg, 30)[0].toFixed(1)},${pt(thetaDeg, 30)[1].toFixed(1)}`}
+              fill="none"
+              stroke="var(--viz-given)"
+              strokeWidth={2.4}
+            />
+            <line x1={thx} y1={thy} x2={cx - 46} y2={cy - 66} stroke="var(--viz-given)" strokeWidth={1.5} strokeDasharray="4 3" />
+            <circle cx={thx} cy={thy} r={3} fill="var(--viz-given)" />
+            <rect
+              x={14}
+              y={cy - 86}
+              width={148}
+              height={32}
+              rx={8}
+              fill="var(--bg-void)"
+              fillOpacity={0.92}
+              stroke="var(--viz-given)"
+              strokeOpacity={0.5}
+              strokeWidth={1.4}
+            />
+            <text x={88} y={cy - 70} fill="var(--viz-given)" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="central" fontFamily="var(--font-mono)">
+              θ = {ctx.theta} rad
+            </text>
+            {/* radius label below the r-edge, outside the wedge */}
+            <rect
+              x={cx + R / 2 - 58}
+              y={cy + 12}
+              width={116}
+              height={30}
+              rx={8}
+              fill="var(--bg-void)"
+              fillOpacity={0.92}
+              stroke="var(--viz-given)"
+              strokeOpacity={0.5}
+              strokeWidth={1.4}
+            />
+            <text x={cx + R / 2} y={cy + 27} fill="var(--viz-given)" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="central" fontFamily="var(--font-mono)">
+              r = {ctx.r} {ctx.unit}
+            </text>
+            {/* ring range labels on the lower spoke */}
+            {ringLabels.slice(0, 3).map((f) => (
+              <text key={f} x={cx + 4} y={cy + R * f + 16} fill="var(--ink-3)" fontSize={13} fontFamily="var(--font-mono)">
+                {fmtNum(ctx.r * f)}
+              </text>
+            ))}
+            <circle cx={cx} cy={cy} r={5} fill="var(--viz-focus)" stroke="var(--bg-void)" strokeWidth={2} />
+            <circle cx={ex} cy={ey} r={4} fill="var(--viz-focus)" />
+            <circle cx={cx + R} cy={cy} r={4} fill="var(--viz-focus)" />
+          </svg>
+        </div>
+
+        <div className="sm:col-span-5 space-y-2 min-w-0" data-testid="radar-telemetry">
+          {[
+            { k: 'Range r', v: `${ctx.r} ${ctx.unit}`, tone: 'var(--viz-given)' },
+            { k: 'Sector θ', v: `${ctx.theta} rad`, tone: 'var(--viz-given)' },
+            { k: 'Sweep φ', v: `${phi.toFixed(2)} rad`, tone: 'var(--ink-2)' },
+          ].map((row) => (
+            <div
+              key={row.k}
+              className="flex items-baseline justify-between gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] font-mono-data text-xs"
+            >
+              <span className="text-ink-3 uppercase tracking-wider">{row.k}</span>
+              <span className="font-semibold tabular-nums" style={{ color: row.tone }}>
+                {row.v}
+              </span>
+            </div>
+          ))}
+          <div className="px-3 py-2 rounded-lg border bg-[var(--bg-surface)] font-mono-data space-y-0.5" style={{ borderColor: 'color-mix(in srgb, var(--viz-focus) 45%, transparent)' }}>
+            <span className="text-micro uppercase tracking-wider text-ink-3 block">Sector Area</span>
+            <span className="text-sm font-semibold text-viz-focus block" data-testid="radar-area">
+              A = ½r²θ = {area.toFixed(1)} {ctx.unit}²
+            </span>
+            <span className="text-micro text-ink-2 block tabular-nums">
+              swept so far: {sweptArea.toFixed(1)} {ctx.unit}²
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-3 pb-3" role="group" aria-label="Application context">
+        {(Object.keys(RADAR_CONTEXTS) as RadarContextId[]).map((id) => {
+          const c = RADAR_CONTEXTS[id];
+          const active = id === ctxId;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              data-testid={`radar-context-${id}`}
+              onClick={() => setCtxId(id)}
+              className="text-left px-3 py-2 rounded-lg border transition-colors bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+              style={{
+                borderColor: active ? 'var(--viz-focus)' : 'var(--border-hairline)',
+                boxShadow: active ? '0 0 18px -10px var(--viz-focus)' : undefined,
+              }}
+            >
+              <span className="font-mono-data text-xs font-semibold block" style={{ color: active ? 'var(--viz-focus)' : 'var(--ink-1)' }}>
+                {c.title}
+              </span>
+              <span className="text-micro text-ink-2 leading-snug block">{c.blurb}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 interface ApplicationVisualProps {
   kind: EquationVisualKind;
   accent: string;
@@ -1095,6 +1648,9 @@ interface ApplicationVisualProps {
 }
 
 export function ApplicationVisual({ kind, accent, domainTag }: ApplicationVisualProps) {
+  if (kind === 'sector-area' || kind === 'circle-sector' || /radar/i.test(domainTag)) {
+    return <RadarSweepScene accent={accent} />;
+  }
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between px-1">
