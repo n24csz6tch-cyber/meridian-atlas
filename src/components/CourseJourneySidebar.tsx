@@ -137,11 +137,28 @@ export function CourseJourneySidebar({
         />
 
         {/* Mobile Compact Collapsible Bar (< lg) */}
-        <div className="lg:hidden p-3.5 flex items-center justify-between gap-2.5 border-b border-[#F4C46C]/15">
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center gap-2">
+        <div
+          className={`lg:hidden px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+            mobileExpanded ? 'border-b border-[var(--border-hairline)]' : ''
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => setMobileExpanded((prev) => !prev)}
+            aria-expanded={mobileExpanded}
+            aria-label={`${mobileExpanded ? 'Hide' : 'Open'} ${selectedCourse.title} course guide (${masteredInCourseCount} of ${courseNodes.length} units mastered)`}
+            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-micro font-mono-data border border-[var(--border-strong)] bg-[var(--bg-panel)] text-ink-1 hover:border-[var(--gold-starlight)]/65 transition-colors whitespace-nowrap"
+          >
+            <span className="inline-flex items-center gap-2 shrink-0">
+              <Compass className="w-3.5 h-3.5 text-[var(--gold-champagne)] shrink-0" />
+              <span className="font-semibold text-[var(--gold-starlight)]">
+                {mobileExpanded ? 'Hide Guide' : 'Course Guide'}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-2 shrink-0">
               <span
-                className="px-2 py-0.5 rounded-full font-mono-data text-micro font-semibold border shrink-0"
+                className="px-2 py-0.5 rounded-full font-mono-data text-micro font-semibold border whitespace-nowrap"
                 style={{
                   color: selectedCourse.accent,
                   borderColor: `${selectedCourse.accent}55`,
@@ -150,35 +167,12 @@ export function CourseJourneySidebar({
               >
                 {selectedCourse.shortTitle} · {masteredInCourseCount}/{courseNodes.length}
               </span>
-              <span className="text-[11px] font-mono-data text-[#FFE29E] truncate">
-                {activeNodeRecord
-                  ? `${activeNodeRecord.code} · ${activeNodeRecord.title}`
-                  : 'Journey & Survival Guide'}
-              </span>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-[#060609] border border-[#F4C46C]/15 overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{
-                  width: `${progressPercent}%`,
-                  background: `linear-gradient(90deg, #F4C46C, ${selectedCourse.accent})`,
-                }}
-              />
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileExpanded((prev) => !prev)}
-            aria-expanded={mobileExpanded}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono-data border border-[#F4C46C]/35 bg-[#11131C] text-[#FFE29E] hover:border-[#F4C46C]/65 transition-colors"
-          >
-            <span>{mobileExpanded ? 'Hide Guide' : 'Course Guide'}</span>
-            {mobileExpanded ? (
-              <ChevronUp className="w-3.5 h-3.5 text-[#F4C46C]" />
-            ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-[#F4C46C]" />
-            )}
+              {mobileExpanded ? (
+                <ChevronUp className="w-3.5 h-3.5 text-[var(--gold-champagne)] shrink-0" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 text-[var(--gold-champagne)] shrink-0" />
+              )}
+            </span>
           </button>
         </div>
 
@@ -242,26 +236,30 @@ export function CourseJourneySidebar({
               })}
             </div>
 
-            {/* Course Title + X / 9 Mastery Progress Bar */}
+            {/* Course Title + X / 9 Scoped Mastery Progress Bar */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-serif-editorial text-lg text-[#F7F4EC] truncate">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-serif-editorial text-lg text-ink-1">
                   {selectedCourse.title}
                 </span>
                 <span
-                  className="font-mono-data text-[11px] font-semibold px-2 py-0.5 rounded-full border shrink-0"
+                  className="font-mono-data text-micro font-semibold px-2.5 py-0.5 rounded-full border shrink-0 whitespace-nowrap"
                   style={{
                     color: selectedCourse.accent,
                     borderColor: `${selectedCourse.accent}45`,
                     backgroundColor: `${selectedCourse.accent}12`,
                   }}
                 >
-                  {masteredInCourseCount} / {courseNodes.length} Mastered
+                  {masteredInCourseCount} / {courseNodes.length} in {selectedCourse.title}
                 </span>
               </div>
               <div
-                aria-label={`${selectedCourse.title} mastery progress: ${masteredInCourseCount} of ${courseNodes.length}`}
-                className="h-2 w-full rounded-full bg-[#060609] border border-[#F4C46C]/20 overflow-hidden"
+                role="progressbar"
+                aria-valuenow={masteredInCourseCount}
+                aria-valuemin={0}
+                aria-valuemax={courseNodes.length}
+                aria-label={`${selectedCourse.title} mastery progress: ${masteredInCourseCount} of ${courseNodes.length} units`}
+                className="h-2 w-full rounded-full bg-[var(--bg-void)] border border-[var(--border-hairline)] overflow-hidden"
               >
                 <div
                   className="h-full rounded-full transition-all duration-300"

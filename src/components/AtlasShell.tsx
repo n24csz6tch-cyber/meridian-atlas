@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { BookOpen, Menu, Orbit, Presentation, Sparkles, Trophy, X } from 'lucide-react';
+import { BookOpen, Menu, Orbit, Presentation, Trophy, X } from 'lucide-react';
 import { COURSES, CURRICULUM_NODES } from '../data/curriculumGraph';
 import { CourseId, FLDOE_SOURCES } from '../data/standards';
 import { AmbientNeuralBackdrop } from '../visuals/bg/AmbientNeuralBackdrop';
@@ -66,23 +66,36 @@ function readMasteredCount(): number {
 interface NavItem {
   label: string;
   to: string;
+  courseId?: CourseId;
   coreGold?: boolean;
   highlight?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Atlas', to: '/' },
-  { label: 'Algebra 1', to: '/course/algebra-1', coreGold: true },
+  { label: 'Algebra 1', to: '/course/algebra-1', courseId: 'algebra-1', coreGold: true },
   { label: 'String 3D', to: '/frontier', highlight: true },
   { label: 'FL Book', to: '/textbook' },
   { label: 'Constellation', to: '/map' },
-  { label: 'Geom', to: '/course/geometry' },
-  { label: 'Alg 2', to: '/course/algebra-2' },
-  { label: 'Precalc', to: '/course/precalculus' },
+  { label: 'Geom', to: '/course/geometry', courseId: 'geometry' },
+  { label: 'Alg 2', to: '/course/algebra-2', courseId: 'algebra-2' },
+  { label: 'Precalc', to: '/course/precalculus', courseId: 'precalculus' },
   { label: '3D Labs', to: '/instruments' },
   { label: 'Spine', to: '/neural' },
   { label: 'Planner', to: '/planner' },
 ];
+
+function isNavItemActive(
+  item: NavItem,
+  pathname: string,
+  resolvedCourseId?: CourseId,
+): boolean {
+  return item.courseId
+    ? resolvedCourseId === item.courseId
+    : item.to === '/'
+      ? pathname === '/'
+      : pathname.startsWith(item.to);
+}
 
 export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Element {
   const location = useLocation();
@@ -169,25 +182,23 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
             className="hidden md:flex flex-1 min-w-0 items-center justify-start xl:justify-center gap-1 overflow-x-auto no-scrollbar px-1"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.to === '/'
-                  ? location.pathname === '/'
-                  : location.pathname.startsWith(item.to);
+              const isActive = isNavItemActive(item, location.pathname, resolvedCourseId);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`relative shrink-0 px-2.5 py-1.5 rounded-full text-micro font-medium whitespace-nowrap transition-all border ${
                     isActive
                       ? 'aurea-pill-active font-semibold'
                       : item.coreGold
-                        ? 'text-[var(--gold-starlight)] border-[#F4C46C]/42 bg-gradient-to-r from-[#F4C46C]/[0.16] to-[#FFE29E]/[0.08] shadow-[inset_0_1px_0_rgba(255,226,158,0.22),0_0_16px_-8px_rgba(244,196,108,0.55)] hover:border-[#FFE29E]/70 hover:bg-[#F4C46C]/[0.22]'
+                        ? 'border-[var(--border-hairline)] text-ink-1 bg-transparent hover:border-[var(--border-strong)] hover:bg-white/[0.04]'
                         : item.highlight
                           ? 'text-[#FFE29E]/95 border-[#F4C46C]/25 bg-[#F4C46C]/[0.06] hover:border-[#F4C46C]/50 hover:bg-[#F4C46C]/[0.12]'
                           : 'text-ink-2 border-transparent hover:text-ink-1 hover:bg-white/[0.04] hover:border-[#F4C46C]/22'
                   }`}
                 >
-                  {isActive ? (
+                  {isActive && (
                     <span
                       className="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle"
                       style={{
@@ -195,9 +206,7 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
                         boxShadow: `0 0 8px ${resolvedAccent}`,
                       }}
                     />
-                  ) : item.coreGold ? (
-                    <Sparkles className="inline-block w-2.5 h-2.5 mr-1 -mt-0.5 text-[#F4C46C]" />
-                  ) : null}
+                  )}
                   {item.label}
                 </Link>
               );
@@ -207,14 +216,16 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
           {/* Progress Pill + Stage Action + Mobile Drawer Toggle */}
           <div className="flex items-center gap-1.5 shrink-0">
             <Link
-              to="/course/algebra-1"
-              title="View your mastery progress across all 36 modules"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-micro font-mono-data font-medium border border-[#F4C46C]/35 bg-[#12121D]/90 text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 hover:bg-[#F4C46C]/15 transition-all shadow-[inset_0_1px_0_rgba(255,226,158,0.16)]"
+              to={resolvedCourseId ? `/course/${resolvedCourseId}` : '/map'}
+              title={`View your mastery progress across all ${TOTAL_NODES} Atlas units`}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-micro font-mono-data font-medium border border-[var(--border-strong)] bg-[var(--bg-panel)]/90 text-ink-1 hover:border-[var(--gold-starlight)]/65 hover:bg-[#F4C46C]/15 transition-all shadow-[inset_0_1px_0_rgba(255,226,158,0.16)] whitespace-nowrap"
             >
-              <Trophy className="w-3 h-3 text-[#F4C46C] shrink-0" />
-              <span className="sm:hidden">{masteredCount}/{TOTAL_NODES}</span>
-              <span className="hidden sm:inline">
-                {masteredCount} / {TOTAL_NODES} Mastered
+              <Trophy className="w-3 h-3 text-[var(--gold-champagne)] shrink-0" />
+              <span className="sm:hidden text-[var(--gold-starlight)]">
+                {masteredCount}/{TOTAL_NODES} Atlas
+              </span>
+              <span className="hidden sm:inline text-[var(--gold-starlight)]">
+                {masteredCount} / {TOTAL_NODES} Atlas Units
               </span>
             </Link>
 
@@ -253,20 +264,22 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
           >
             {/* Mobile Mastery Progress Card */}
             <Link
-              to="/course/algebra-1"
+              to={resolvedCourseId ? `/course/${resolvedCourseId}` : '/map'}
               onClick={() => setMobileOpen(false)}
-              className="block p-3 rounded-xl border border-[#F4C46C]/35 bg-gradient-to-r from-[#12121D] via-[#12121D] to-[#F4C46C]/[0.1] space-y-2"
+              className="block p-3 rounded-xl border border-[var(--border-strong)] bg-gradient-to-r from-[var(--bg-panel)] via-[var(--bg-panel)] to-[#F4C46C]/[0.1] space-y-2"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono-data text-xs font-semibold text-[var(--gold-starlight)]">
-                  <Trophy className="w-3.5 h-3.5 text-[#F4C46C]" />
-                  {masteredCount} / {TOTAL_NODES} Mastered
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono-data text-micro font-semibold text-ink-1">
+                  <Trophy className="w-3.5 h-3.5 text-[var(--gold-champagne)] shrink-0" />
+                  <span className="text-[var(--gold-starlight)]">
+                    Atlas Mastery · {masteredCount} / {TOTAL_NODES} Units
+                  </span>
                 </span>
-                <span className="font-mono-data text-micro text-[#F4C46C]">
-                  Algebra 1 Hub →
+                <span className="font-mono-data text-micro text-[var(--gold-champagne)] whitespace-nowrap">
+                  {resolvedCourseId ? `${COURSES[resolvedCourseId].shortTitle} Hub →` : 'Atlas Map →'}
                 </span>
               </div>
-              <div className="h-1.5 rounded-full bg-[#050508] border border-[#F4C46C]/20 overflow-hidden">
+              <div className="h-1.5 rounded-full bg-[var(--bg-void)] border border-[var(--border-hairline)] overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -279,31 +292,27 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {NAV_ITEMS.map((item) => {
-                const isActive =
-                  item.to === '/'
-                    ? location.pathname === '/'
-                    : location.pathname.startsWith(item.to);
+                const isActive = isNavItemActive(item, location.pathname, resolvedCourseId);
                 return (
                   <Link
                     key={item.to}
                     to={item.to}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={`px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 border transition-colors ${
                       isActive
                         ? 'aurea-pill-active font-semibold'
                         : item.coreGold
-                          ? 'text-[var(--gold-starlight)] bg-[#F4C46C]/[0.12] border-[#F4C46C]/40'
+                          ? 'border-[var(--border-hairline)] text-ink-1 bg-transparent hover:border-[var(--border-strong)] hover:bg-white/[0.04]'
                           : 'text-ink-2 bg-[#12121D]/70 border-[#F4C46C]/14 hover:text-ink-1'
                     }`}
                   >
-                    {isActive ? (
+                    {isActive && (
                       <span
                         className="w-1.5 h-1.5 rounded-full shrink-0"
                         style={{ backgroundColor: resolvedAccent }}
                       />
-                    ) : item.coreGold ? (
-                      <Sparkles className="w-3 h-3 text-[#F4C46C] shrink-0" />
-                    ) : null}
+                    )}
                     <span className="truncate">{item.label}</span>
                   </Link>
                 );

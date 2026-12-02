@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Home } from 'lucide-react';
 import { COURSES, CURRICULUM_NODES } from '../data/curriculumGraph';
@@ -32,6 +33,52 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
     globalIdx >= 0 && globalIdx < CURRICULUM_NODES.length - 1
       ? CURRICULUM_NODES[globalIdx + 1]
       : null;
+
+  const layerNavRef = useRef<HTMLElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateLayerScroll = useCallback(() => {
+    const el = layerNavRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    updateLayerScroll();
+    const rafId = window.requestAnimationFrame(updateLayerScroll);
+    const el = layerNavRef.current;
+    const observer =
+      typeof ResizeObserver !== 'undefined' && el
+        ? new ResizeObserver(updateLayerScroll)
+        : null;
+    if (el && observer) {
+      observer.observe(el);
+    }
+    window.addEventListener('resize', updateLayerScroll);
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) updateLayerScroll();
+    });
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener('resize', updateLayerScroll);
+    };
+  }, [updateLayerScroll, courseId, activeNodeId]);
+
+  const scrollLayers = (delta: number) => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    layerNavRef.current?.scrollBy({
+      left: delta,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+  };
 
   return (
     <div className="aurea-glass-card p-3.5 sm:p-4 space-y-3">
@@ -136,22 +183,64 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
         </div>
       </div>
 
-      {/* Concise 7-Layer Quick-Jump Pill Bar */}
-      <nav
-        aria-label="Lesson layers"
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full"
-      >
-        {LAYER_LINKS.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-micro font-mono-data bg-[#0B0B12]/90 border border-[#F4C46C]/16 text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#F4C46C]/48 hover:bg-[#F4C46C]/[0.08] transition-all"
+      {/* Concise 7-Layer Quick-Jump Pill Bar with Scroll Overflow Fade Masks */}
+      <div className="relative max-w-full">
+        <nav
+          ref={layerNavRef}
+          onScroll={updateLayerScroll}
+          aria-label="Lesson layers"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pr-7"
+        >
+          {LAYER_LINKS.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-micro font-mono-data bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[var(--border-strong)] hover:bg-[#F4C46C]/[0.08] transition-all"
+            >
+              <span style={{ color: course.accent }}>{l.num}</span>
+              <span>{l.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        {canScrollLeft && (
+          <div
+            data-scroll-fade="left"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 flex items-center justify-start"
+            style={{
+              background: 'linear-gradient(to right, var(--bg-surface) 18%, transparent)',
+            }}
           >
-            <span style={{ color: course.accent }}>{l.num}</span>
-            <span>{l.label}</span>
-          </a>
-        ))}
-      </nav>
+            <button
+              type="button"
+              onClick={() => scrollLayers(-160)}
+              aria-label="Scroll lesson layers left"
+              className="pointer-events-auto w-6 h-6 rounded-full flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-panel)]/95 text-[var(--gold-champagne)] hover:text-[var(--gold-starlight)] transition-colors shadow-sm"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {canScrollRight && (
+          <div
+            data-scroll-fade="right"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 flex items-center justify-end"
+            style={{
+              background: 'linear-gradient(to left, var(--bg-surface) 18%, transparent)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => scrollLayers(160)}
+              aria-label="Scroll lesson layers right"
+              className="pointer-events-auto w-6 h-6 rounded-full flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-panel)]/95 text-[var(--gold-champagne)] hover:text-[var(--gold-starlight)] transition-colors shadow-sm"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
