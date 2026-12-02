@@ -463,6 +463,13 @@ interface SpinePulse {
   color: string;
 }
 
+interface HubShockwave {
+  progress: number;
+  speed: number;
+  color: string;
+  strong: boolean;
+}
+
 interface DustMote {
   nx: number;
   ny: number;
@@ -470,6 +477,28 @@ interface DustMote {
   speedY: number;
   phase: number;
   alpha: number;
+}
+
+function drawRoundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const radius = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.arcTo(x + w, y, x + w, y + radius, radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
+  ctx.lineTo(x + radius, y + h);
+  ctx.arcTo(x, y + h, x, y + h - radius, radius);
+  ctx.lineTo(x, y + radius);
+  ctx.arcTo(x, y, x + radius, y, radius);
+  ctx.closePath();
 }
 
 function evalCubicBezier(
@@ -512,6 +541,7 @@ export function GoldenHarmonicSpine({
   const visibleRef = useRef(true);
   const timeRef = useRef(0);
   const hubSurgeRef = useRef(0.6);
+  const shockwavesRef = useRef<HubShockwave[]>([]);
 
   const dustRef = useRef<DustMote[] | null>(null);
   if (!dustRef.current) {
@@ -577,8 +607,8 @@ export function GoldenHarmonicSpine({
     const cx = width * 0.5;
     const cy = height * 0.5;
     const leftX = isNarrow
-      ? Math.max(106, width * 0.28)
-      : Math.max(178, Math.min(245, width * 0.22));
+      ? Math.max(110, width * 0.29)
+      : Math.max(182, Math.min(248, width * 0.22));
     const rightX = width - leftX;
     const railTop = isNarrow ? 54 : 62;
     const railBottom = height - (isNarrow ? 46 : 56);
@@ -771,10 +801,25 @@ export function GoldenHarmonicSpine({
         ctx.stroke();
       }
 
-      // 4. Traveling Golden Light Packets Along Filaments
+      // 4. Tapered Luminous Curved Comet Ribbons Along Filaments
       const pulses = pulsesRef.current;
+      const shockwaves = shockwavesRef.current;
+
+      if (advance) {
+        for (let s = shockwaves.length - 1; s >= 0; s--) {
+          shockwaves[s].progress += shockwaves[s].speed;
+          if (shockwaves[s].progress >= 1) {
+            shockwaves.splice(s, 1);
+          }
+        }
+      }
+
       for (let pIdx = 0; pIdx < pulses.length; pIdx++) {
         const pulse = pulses[pIdx];
+        const isFocusPulse =
+          pulse.channelIdx === focusIdx ||
+          (pulse.side === 'out' && coupledSet.has(pulse.targetIdx) && pulse.channelIdx === focusIdx);
+
         if (advance) {
           const boost = pulse.channelIdx === focusIdx ? 1.65 : 1;
           pulse.t += pulse.speed * boost;
@@ -788,6 +833,16 @@ export function GoldenHarmonicSpine({
                 pulse.channelIdx === focusIdx && coupled.length > 0
                   ? coupled[pIdx % coupled.length]
                   : pulse.channelIdx;
+
+              // Emit harmonic shockwave ring from (cx, cy) when matched/focused packet crosses center
+              if ((matchSet.has(pulse.channelIdx) || isFocusPulse) && shockwaves.length < 8) {
+                shockwaves.push({
+                  progress: 0,
+                  speed: isFocusPulse ? 0.022 : 0.017,
+                  color: isFocusPulse ? '#FFE29E' : pulse.color,
+                  strong: isFocusPulse,
+                });
+              }
             } else {
               pulse.side = 'in';
               pulse.targetIdx = pulse.channelIdx;
@@ -795,15 +850,59 @@ export function GoldenHarmonicSpine({
           }
         }
 
-        const isFocusPulse =
-          pulse.channelIdx === focusIdx ||
-          (pulse.side === 'out' && coupledSet.has(pulse.targetIdx) && pulse.channelIdx === focusIdx);
         if (!matchSet.has(pulse.channelIdx) && !isFocusPulse) continue;
 
         const curve =
           pulse.side === 'in'
             ? getInBezier(pulse.channelIdx)
             : getOutBezier(pulse.targetIdx);
+
+        // Draw 8-point tapered curved comet ribbon along Bezier arc
+        const TAIL_PTS = 8;
+        const tailSpan = isFocusPulse ? 0.165 : 0.11;
+        const tEnd = Math.min(1, Math.max(0.02, pulse.t));
+        const tStart = Math.max(0, tEnd - tailSpan);
+        const ribbonColor = isFocusPulse ? '#FFE29E' : pulse.color;
+        const maxRibbonWidth = isFocusPulse ? 3.8 : 2.3;
+
+        ctx.lineCap = 'round';
+        for (let k = 0; k < TAIL_PTS - 1; k++) {
+          const f0 = k / (TAIL_PTS - 1);
+          const f1 = (k + 1) / (TAIL_PTS - 1);
+          const u0 = tStart + (tEnd - tStart) * f0;
+          const u1 = tStart + (tEnd - tStart) * f1;
+          const [x0, y0] = evalCubicBezier(
+            curve.p0x,
+            curve.p0y,
+            curve.p1x,
+            curve.p1y,
+            curve.p2x,
+            curve.p2y,
+            curve.p3x,
+            curve.p3y,
+            u0
+          );
+          const [x1, y1] = evalCubicBezier(
+            curve.p0x,
+            curve.p0y,
+            curve.p1x,
+            curve.p1y,
+            curve.p2x,
+            curve.p2y,
+            curve.p3x,
+            curve.p3y,
+            u1
+          );
+          ctx.globalAlpha = (isFocusPulse ? 0.92 : 0.68) * (0.08 + 0.92 * f1 * f1);
+          ctx.strokeStyle = ribbonColor;
+          ctx.lineWidth = Math.max(0.65, maxRibbonWidth * (0.18 + 0.82 * f1 * f1));
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
         const [px, py] = evalCubicBezier(
           curve.p0x,
           curve.p0y,
@@ -813,21 +912,39 @@ export function GoldenHarmonicSpine({
           curve.p2y,
           curve.p3x,
           curve.p3y,
-          pulse.t
+          tEnd
         );
 
-        const radius = isFocusPulse ? 6.5 : 3.8;
-        const grad = ctx.createRadialGradient(px, py, 0.4, px, py, radius);
+        const glowRadius = isFocusPulse ? 9.5 : 5.4;
+        const grad = ctx.createRadialGradient(px, py, 0.3, px, py, glowRadius);
         grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(0.35, isFocusPulse ? '#FFE29E' : '#F4C46C');
+        grad.addColorStop(0.32, isFocusPulse ? '#FFE29E' : pulse.color);
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.arc(px, py, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hot white specular head
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(px, py, isFocusPulse ? 2.2 : 1.45, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 5. Pulsing Solar Champagne Singularity Hub at Exact Center (cx, cy)
+      // 5. Pulsing Solar Champagne Singularity Hub + Radiating Harmonic Shockwave Rings at (cx, cy)
+      for (const sw of shockwaves) {
+        const swRadius = (isNarrow ? 10 : 13) + sw.progress * (isNarrow ? 44 : 76);
+        const swAlpha = (1 - sw.progress) * (1 - sw.progress) * (sw.strong ? 0.56 : 0.22);
+        ctx.strokeStyle = sw.color;
+        ctx.globalAlpha = swAlpha;
+        ctx.lineWidth = sw.strong ? 1.8 : 1.0;
+        ctx.beginPath();
+        ctx.arc(cx, cy, swRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
       const breathe = 0.5 + 0.5 * Math.sin(t * 2.6);
       const hubRadius = (isNarrow ? 9 : 11.5) + breathe * 2 + hubSurgeRef.current * 4;
       const hubBloom = ctx.createRadialGradient(cx, cy, 1, cx, cy, hubRadius * 4.4);
@@ -860,10 +977,11 @@ export function GoldenHarmonicSpine({
       ctx.arc(cx, cy, isNarrow ? 5.2 : 6.4, 0, Math.PI * 2);
       ctx.fill();
 
-      // 6. Left & Right Rail Terminals + Crisp Monospace Labels
-      const fontSize = isNarrow ? 8.5 : width < 900 ? 9.5 : 10.5;
+      // 6. Left & Right Rail Terminals + Crisp Monospace Labels with Dark-Glass Active Backing
+      const fontSize = isNarrow ? 9.5 : width < 900 ? 10.5 : 11;
       ctx.font = `500 ${fontSize}px "JetBrains Mono", monospace`;
       ctx.textBaseline = 'middle';
+      const pillH = Math.round(fontSize + 7);
 
       for (let i = 0; i < HARMONIC_CHANNELS.length; i++) {
         const ch = HARMONIC_CHANNELS[i];
@@ -889,11 +1007,26 @@ export function GoldenHarmonicSpine({
           ctx.stroke();
         }
 
-        // Left label
-        ctx.textAlign = 'right';
-        ctx.fillStyle = isFocus ? '#F7F4EC' : inMatched ? '#D7CFBC' : '#6A655A';
+        // Left label (+ dark-glass backing when active/hovered/selected)
         const leftText =
           isNarrow && ch.leftLabel.length > 15 ? `${ch.leftLabel.slice(0, 14)}…` : ch.leftLabel;
+        if (isFocus || isSelected) {
+          ctx.globalAlpha = 1;
+          const tw = ctx.measureText(leftText).width;
+          const boxW = tw + 14;
+          const boxX = Math.max(4, leftX - 9 - tw - 7);
+          drawRoundedRectPath(ctx, boxX, y - pillH * 0.5, boxW, pillH, 5);
+          ctx.fillStyle = 'rgba(11, 11, 18, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle =
+            hSide === 'left' && isFocus ? 'rgba(255, 226, 158, 0.65)' : `${ch.accent}55`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        } else {
+          ctx.globalAlpha = leftAlpha;
+        }
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isFocus ? '#F7F4EC' : inMatched ? '#D7CFBC' : '#6A655A';
         ctx.fillText(leftText, leftX - 9, y);
 
         // Right terminal dot
@@ -905,18 +1038,32 @@ export function GoldenHarmonicSpine({
         ctx.fill();
 
         if (rightHighlight) {
-          ctx.strokeStyle = hSide === 'right' && isFocus ? '#FFFFFF' : isFocus ? '#FFE29E' : focusChannel.accent;
+          ctx.strokeStyle =
+            hSide === 'right' && isFocus ? '#FFFFFF' : isFocus ? '#FFE29E' : focusChannel.accent;
           ctx.lineWidth = hSide === 'right' && isFocus ? 1.5 : 1.1;
           ctx.beginPath();
           ctx.arc(rightX, y, hSide === 'right' && isFocus ? 7.2 : 6.2, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Right label
-        ctx.textAlign = 'left';
-        ctx.fillStyle = rightHighlight ? '#F7F4EC' : inMatched ? '#D7CFBC' : '#6A655A';
+        // Right label (+ dark-glass backing when active/hovered/selected/coupled)
         const rightText =
           isNarrow && ch.rightLabel.length > 15 ? `${ch.rightLabel.slice(0, 14)}…` : ch.rightLabel;
+        if (rightHighlight) {
+          ctx.globalAlpha = 1;
+          const tw = ctx.measureText(rightText).width;
+          const boxW = Math.min(width - (rightX + 9 - 7) - 4, tw + 14);
+          drawRoundedRectPath(ctx, rightX + 9 - 7, y - pillH * 0.5, boxW, pillH, 5);
+          ctx.fillStyle = 'rgba(11, 11, 18, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle = isFocus
+            ? 'rgba(255, 226, 158, 0.65)'
+            : `${focusChannel.accent}55`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = rightHighlight ? '#F7F4EC' : inMatched ? '#D7CFBC' : '#6A655A';
         ctx.fillText(rightText, rightX + 9, y);
       }
 
@@ -965,6 +1112,10 @@ export function GoldenHarmonicSpine({
   }, [strandFilter, selectedIdx, hoveredIdx, drawSpine]);
 
   useEffect(() => {
+    if (!playing || reducedMotion) {
+      drawSpine(false);
+      return;
+    }
     let rafId = 0;
     const tick = () => {
       if (visibleRef.current && !document.hidden && stateRef.current.playing) {
@@ -974,7 +1125,7 @@ export function GoldenHarmonicSpine({
     };
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [drawSpine]);
+  }, [playing, reducedMotion, drawSpine]);
 
   useEffect(() => {
     if (compact || !playing || reducedMotion) return;
@@ -1039,6 +1190,14 @@ export function GoldenHarmonicSpine({
       color: HARMONIC_CHANNELS[hit.index].accent,
     });
     if (pulsesRef.current.length > 34) pulsesRef.current.shift();
+    if (!reducedMotion && playing && shockwavesRef.current.length < 8) {
+      shockwavesRef.current.push({
+        progress: 0,
+        speed: 0.024,
+        color: '#FFE29E',
+        strong: true,
+      });
+    }
   };
 
   const handleStrandSelect = (strand: HarmonicStrand) => {
