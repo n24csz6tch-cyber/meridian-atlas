@@ -159,38 +159,38 @@ export function LogarithmsLessonPage() {
 
           <header className="instrument-frame fiducial-frame p-6 sm:p-7 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-data text-[11px] uppercase tracking-[0.2em] text-[#45E6A6]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--course-algebra-2)]">
               Algebra 2 Flagship · Inverse Reflection &amp; Scaling Observatory
             </span>
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[11px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <Link
                 to="/textbook"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#FFE29E] hover:border-[#F4C46C]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[#F4C46C]/55 transition-colors"
               >
-                <BookOpen className="w-3 h-3 text-[#F4C46C]" /> FL Textbook
+                <BookOpen className="w-3 h-3 text-[var(--gold-champagne)]" /> FL Textbook
               </Link>
               <Link
                 to="/frontier"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#F4C46C] hover:border-[#FFE29E]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-[var(--gold-champagne)] hover:border-[#FFE29E]/55 transition-colors"
               >
                 <Orbit className="w-3 h-3" /> String 3D
               </Link>
             </div>
           </div>
 
-          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-[#F7F4EC] leading-tight">
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-ink-1 leading-tight">
             Logarithms, Inverse Reflections &amp; Structural Expansion Laws
           </h1>
-          <p className="text-sm sm:text-base text-[#A8B2C6] leading-relaxed max-w-4xl">
+          <p className="text-sm sm:text-base text-ink-2 leading-relaxed max-w-4xl">
             A logarithm is not a mysterious button — it is literally the reflection of exponential
-            growth across <MathTex tex="y = x" className="text-[#45E6A6]" />, asking{' '}
+            growth across <MathTex tex="y = x" className="text-[var(--course-algebra-2)]" />, asking{' '}
             <em>&ldquo;What exponent produces this output?&rdquo;</em>
           </p>
         </header>
 
         {/* LAYER 1: VISUAL INTUITION */}
         <section id="layer-1" className="space-y-4 scroll-mt-24">
-          <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#45E6A6]">
+          <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-2)]">
             Layer 01 · Visual Intuition &amp; Animated Laws
           </span>
           <LogarithmLab />
@@ -199,79 +199,79 @@ export function LogarithmsLessonPage() {
         {/* LAYER 2: MATHEMATICAL FORMALIZATION */}
         <section id="layer-2" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#45E6A6]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-2)]">
               Layer 02 · Visualized Formal Axioms &amp; Identity Rules
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Logarithm Laws Paired With Geometric Reflection
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             <div className="instrument-frame p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono-data text-[10px] uppercase text-[#F4C46C]">
+                <span className="font-mono-data text-micro uppercase text-[var(--gold-champagne)]">
                   Inverse Equivalence
                 </span>
-                <span className="font-mono-data text-[9px] text-[#727D94]">EQ 01</span>
+                <span className="font-mono-data text-micro text-ink-3">EQ 01</span>
               </div>
               <div aria-label="Logarithm inverse mirror across y = x">
-                <EquationMiniVisual kind="log-reflection" accent="#45E6A6" heightClass="h-[112px]" />
+                <EquationMiniVisual kind="log-reflection" accent="#5C9DFF" heightClass="h-[112px]" />
               </div>
               <div className="instrument-panel px-2.5 py-2 overflow-x-auto">
-                <MathTex tex="y = \log_b(x) \iff b^y = x" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="y = \log_b(x) \iff b^y = x" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Defined over real numbers for <MathTex tex="x > 0, \; b > 0, \; b \ne 1" />.
               </p>
             </div>
             <div className="instrument-frame p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono-data text-[10px] uppercase text-[#45E6A6]">
+                <span className="font-mono-data text-micro uppercase text-viz-ok">
                   Product Law
                 </span>
-                <span className="font-mono-data text-[9px] text-[#727D94]">EQ 02</span>
+                <span className="font-mono-data text-micro text-ink-3">EQ 02</span>
               </div>
               <div aria-label="Exponent product law diagram">
                 <EquationMiniVisual kind="exponent-product" accent="#45E6A6" heightClass="h-[112px]" />
               </div>
               <div className="instrument-panel px-2.5 py-2 overflow-x-auto">
-                <MathTex tex="\log_b(MN) = \log_b M + \log_b N" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="\log_b(MN) = \log_b M + \log_b N" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Multiplying exponential outputs corresponds to adding their exponents.
               </p>
             </div>
             <div className="instrument-frame p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono-data text-[10px] uppercase text-[#FF8563]">
+                <span className="font-mono-data text-micro uppercase text-viz-error">
                   Quotient Law
                 </span>
-                <span className="font-mono-data text-[9px] text-[#727D94]">EQ 03</span>
+                <span className="font-mono-data text-micro text-ink-3">EQ 03</span>
               </div>
               <div aria-label="Quotient decay law diagram">
                 <EquationMiniVisual kind="exp-decay" accent="#FF8563" heightClass="h-[112px]" />
               </div>
               <div className="instrument-panel px-2.5 py-2 overflow-x-auto">
-                <MathTex tex="\log_b\!\left(\frac{M}{N}\right) = \log_b M - \log_b N" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="\log_b\!\left(\frac{M}{N}\right) = \log_b M - \log_b N" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Dividing bases subtracts exponents inside the logarithmic domain.
               </p>
             </div>
             <div className="instrument-frame p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono-data text-[10px] uppercase text-[#46D6E8]">
+                <span className="font-mono-data text-micro uppercase text-viz-given">
                   Power &amp; Change of Base
                 </span>
-                <span className="font-mono-data text-[9px] text-[#727D94]">EQ 04</span>
+                <span className="font-mono-data text-micro text-ink-3">EQ 04</span>
               </div>
               <div aria-label="Inverse mirror scaling diagram">
                 <EquationMiniVisual kind="inverse-mirror" accent="#46D6E8" heightClass="h-[112px]" />
               </div>
               <div className="instrument-panel px-2.5 py-2 overflow-x-auto">
-                <MathTex tex="\log_b(M^p) = p\log_b M" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="\log_b(M^p) = p\log_b M" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Also <MathTex tex="\log_b x = \frac{\ln x}{\ln b}" /> connects all bases smoothly.
               </p>
             </div>
@@ -282,10 +282,10 @@ export function LogarithmsLessonPage() {
         <section id="layer-3" className="instrument-frame fiducial-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#45E6A6] block">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-2)] block">
                 Layer 03 · Synchronized Guided Step-by-Step Solver
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Solving <MathTex tex="\log_2(x) + \log_2(x - 2) = 3" />
               </h2>
             </div>
@@ -298,7 +298,7 @@ export function LogarithmsLessonPage() {
                   setStepIdx((prev) => (prev - 1 + LOG_WORKED_STEPS.length) % LOG_WORKED_STEPS.length);
                 }}
                 aria-label="Previous logarithm step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -307,9 +307,9 @@ export function LogarithmsLessonPage() {
                 onClick={() => setAutoPlaySteps((p) => !p)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono-data border transition-all"
                 style={{
-                  borderColor: autoPlaySteps ? '#45E6A6' : 'rgba(244, 196, 108, 0.28)',
-                  backgroundColor: autoPlaySteps ? 'rgba(69, 230, 166, 0.18)' : '#0B0C12',
-                  color: autoPlaySteps ? '#45E6A6' : '#F7F4EC',
+                  borderColor: autoPlaySteps ? '#5C9DFF' : 'rgba(244, 196, 108, 0.28)',
+                  backgroundColor: autoPlaySteps ? 'rgba(92, 157, 255, 0.18)' : '#0B0B12',
+                  color: autoPlaySteps ? '#5C9DFF' : '#F7F4EC',
                 }}
               >
                 {autoPlaySteps ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -322,19 +322,19 @@ export function LogarithmsLessonPage() {
                   setStepIdx((prev) => (prev + 1) % LOG_WORKED_STEPS.length);
                 }}
                 aria-label="Next logarithm step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          <div className="h-1 w-full rounded-full bg-[#060609] border border-[#F4C46C]/15 overflow-hidden">
+          <div className="h-1 w-full rounded-full bg-[var(--bg-void)] border border-[#F4C46C]/15 overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{
-                background: 'linear-gradient(90deg, #F4C46C, #45E6A6)',
-                boxShadow: '0 0 10px #45E6A6',
+                background: 'linear-gradient(90deg, #F4C46C, #5C9DFF)',
+                boxShadow: '0 0 10px #5C9DFF',
               }}
               initial={false}
               animate={{ width: `${stepPct}%` }}
@@ -355,11 +355,11 @@ export function LogarithmsLessonPage() {
                     }}
                     className={`p-3 rounded-xl text-left border transition-all ${
                       stepIdx === idxStep
-                        ? 'bg-[#45E6A6]/12 border-[#45E6A6] text-[#F7F4EC]'
-                        : 'bg-[#0B0C12] border-[#F4C46C]/16 text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/40'
+                        ? 'bg-[#5C9DFF]/12 border-[#5C9DFF] text-ink-1'
+                        : 'bg-[var(--bg-surface)] border-[#F4C46C]/16 text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/40'
                     }`}
                   >
-                    <span className="font-mono-data text-[10px] text-[#45E6A6] block">
+                    <span className="font-mono-data text-micro text-[var(--course-algebra-2)] block">
                       STEP 0{idxStep + 1}
                     </span>
                     <span className="text-xs font-medium">{st.title.replace(/^Step \d+ · /, '')}</span>
@@ -376,11 +376,11 @@ export function LogarithmsLessonPage() {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="instrument-panel p-5 space-y-2"
                 >
-                  <p className="font-mono-data text-xs text-[#45E6A6]">{LOG_WORKED_STEPS[stepIdx].title}</p>
+                  <p className="font-mono-data text-xs text-[var(--course-algebra-2)]">{LOG_WORKED_STEPS[stepIdx].title}</p>
                   <div className="py-1 overflow-x-auto">
-                    <MathTex tex={LOG_WORKED_STEPS[stepIdx].tex} displayMode className="text-[#F7F4EC]" />
+                    <MathTex tex={LOG_WORKED_STEPS[stepIdx].tex} displayMode className="text-ink-1" />
                   </div>
-                  <p className="text-xs text-[#A8B2C6]">{LOG_WORKED_STEPS[stepIdx].note}</p>
+                  <p className="text-xs text-ink-2">{LOG_WORKED_STEPS[stepIdx].note}</p>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -391,7 +391,7 @@ export function LogarithmsLessonPage() {
                 stepIndex={stepIdx}
                 totalSteps={LOG_WORKED_STEPS.length}
                 stepTitle={LOG_WORKED_STEPS[stepIdx].title}
-                accent="#45E6A6"
+                accent="#5C9DFF"
               />
             </div>
           </div>
@@ -400,16 +400,16 @@ export function LogarithmsLessonPage() {
         {/* LAYER 4: PRACTICE ENGINE */}
         <section id="layer-4" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#45E6A6]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-2)]">
               Layer 04 · Interactive Check &amp; Step Solutions
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Solve Logarithmic Equations &amp; Audit Extraneous Roots
             </h2>
           </div>
           <PracticeEngine
             questions={LOG_PRACTICE}
-            accentColor="#45E6A6"
+            accentColor="#5C9DFF"
             visualKinds={['log-reflection', 'log-quotient', 'log-product', 'log-power']}
           />
         </section>
@@ -524,7 +524,7 @@ export function LogarithmsLessonPage() {
 
         {/* LAYER 6: REAL-WORLD APPLICATION */}
         <section id="layer-6" className="instrument-frame p-5 sm:p-6 space-y-4 scroll-mt-24">
-          <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F4C46C] block">
+          <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--gold-champagne)] block">
             Layer 06 · Real-World Application — Seismic Moment Magnitude Scale
           </span>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
@@ -558,22 +558,22 @@ export function LogarithmsLessonPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="instrument-panel p-4 space-y-1">
-                <span className="font-mono-data text-[10px] text-[#A8B2C6] uppercase">
+                <span className="font-mono-data text-micro text-ink-2 uppercase">
                   Seismograph Amplitude Ratio
                 </span>
-                <span className="font-mono-data text-2xl text-[#45E6A6] block">
+                <span className="font-mono-data text-2xl text-viz-ok block">
                   {ampRatio.toLocaleString(undefined, { maximumFractionDigits: 1 })}×
                 </span>
-                <span className="font-mono-data text-[10px] text-[#727D94]">10^(ΔM)</span>
+                <span className="font-mono-data text-micro text-ink-3">10^(ΔM)</span>
               </div>
               <div className="instrument-panel p-4 space-y-1">
-                <span className="font-mono-data text-[10px] text-[#A8B2C6] uppercase">
+                <span className="font-mono-data text-micro text-ink-2 uppercase">
                   Radiated Energy Multiplier
                 </span>
-                <span className="font-mono-data text-2xl text-[#F4C46C] block">
+                <span className="font-mono-data text-2xl text-[var(--gold-champagne)] block">
                   {energyRatio.toLocaleString(undefined, { maximumFractionDigits: 0 })}×
                 </span>
-                <span className="font-mono-data text-[10px] text-[#727D94]">10^(1.5·ΔM)</span>
+                <span className="font-mono-data text-micro text-ink-3">10^(1.5·ΔM)</span>
               </div>
             </div>
           </div>
@@ -582,14 +582,14 @@ export function LogarithmsLessonPage() {
         {/* LAYER 7: VERIFIED FLORIDA B.E.S.T. STANDARDS + NEXT LESSON */}
         <section id="layer-7" className="instrument-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#45E6A6] block">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--course-algebra-2)] block">
               Layer 07 · Verified Florida B.E.S.T. Standards (Consulted {CONSULTED_DATE})
             </span>
             <Link
               to="/textbook"
-              className="inline-flex items-center gap-1.5 font-mono-data text-[11px] text-[#FFE29E] hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono-data text-micro text-[var(--gold-starlight)] hover:underline"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#F4C46C]" /> View in FL Textbook Hub
+              <BookOpen className="w-3.5 h-3.5 text-[var(--gold-champagne)]" /> View in FL Textbook Hub
             </Link>
           </div>
 
@@ -600,17 +600,17 @@ export function LogarithmsLessonPage() {
               return (
                 <div key={code} className="instrument-panel p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-data text-xs text-[#45E6A6]">{s.code}</span>
+                    <span className="font-mono-data text-xs text-[var(--course-algebra-2)]">{s.code}</span>
                     <a
                       href={s.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-mono-data text-[#A8B2C6] hover:text-[#FFE29E]"
+                      className="inline-flex items-center gap-1 text-micro font-mono-data text-ink-2 hover:text-[var(--gold-starlight)]"
                     >
                       {s.sourceLabel} <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-xs text-[#F7F4EC] leading-relaxed">{s.description}</p>
+                  <p className="text-xs text-ink-1 leading-relaxed">{s.description}</p>
                 </div>
               );
             })}
@@ -618,26 +618,26 @@ export function LogarithmsLessonPage() {
 
           {nextNode && (
             <div className="pt-4 border-t hairline-rule flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#A8B2C6]">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+              <div className="text-xs text-ink-2">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Continue Algebra 2 Sequence
                 </span>
-                <strong className="text-[#F7F4EC] font-serif-editorial text-lg">
+                <strong className="text-ink-1 font-serif-editorial text-lg">
                   {nextNode.code} · {nextNode.title}
                 </strong>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/frontier"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[#0B0C12] text-[#FFE29E] hover:border-[#FFE29E]/65 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 transition-colors"
                 >
-                  <Orbit className="w-3.5 h-3.5 text-[#F4C46C]" />
+                  <Orbit className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
                   String 3D Bridge
                 </Link>
                 <Link
                   to={nextNode.route}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(69,230,166,0.55)]"
-                  style={{ background: 'linear-gradient(135deg, #45E6A6, #FFE29E)' }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[var(--bg-void)] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(92,157,255,0.55)]"
+                  style={{ background: 'linear-gradient(135deg, #5C9DFF, #FFE29E)' }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Next Visual Lesson

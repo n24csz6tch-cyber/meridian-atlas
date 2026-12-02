@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { MathTex } from '../../components/MathTex';
+import { COURSES } from '../../data/curriculumGraph';
 import { ExtendedTopicId, renderExtendedTopic } from './extendedTopicRenderers';
 
 export type TopicVisualId =
@@ -49,7 +50,7 @@ interface TopicMeta {
 const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   'a1-expressions': {
     badge: 'Area Model Factorization · (x + p)(x + q)',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Term p',
     p1Min: 1,
     p1Max: 4,
@@ -63,7 +64,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-linear': {
     badge: 'Constant Slope & Secant Triangle · y = mx + b',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Slope m (Δy/Δx)',
     p1Min: -2.5,
     p1Max: 2.5,
@@ -77,7 +78,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-systems': {
     badge: 'Simultaneous Linear System & Gaussian Pencil',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Line 1 Slope m₁',
     p1Min: 0.4,
     p1Max: 2.5,
@@ -91,7 +92,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-exponential': {
     badge: 'Exponential Cascade · f(x) = a · bˣ',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Initial Value a',
     p1Min: 0.5,
     p1Max: 2.5,
@@ -105,7 +106,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-triangles': {
     badge: 'Rigid-Motion Triangle Congruence (SAS / SSS)',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Side a Scale',
     p1Min: 0.7,
     p1Max: 1.4,
@@ -119,7 +120,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-right-trig': {
     badge: 'Pythagorean Visual Proof · a² + b² = c²',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Leg a',
     p1Min: 2.0,
     p1Max: 5.5,
@@ -133,7 +134,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-circles': {
     badge: 'Inscribed Angle Invariance & Sweeping Sector',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Central Arc 2θ (deg)',
     p1Min: 40,
     p1Max: 200,
@@ -147,7 +148,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-complex': {
     badge: 'Complex Argand Plane & Euler Phase Rotation',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Real Axis Shift h',
     p1Min: -2.0,
     p1Max: 2.0,
@@ -161,7 +162,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-polynomials': {
     badge: 'Polynomial Root Multiplicity & Inflection Morph',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Root r₂ Position',
     p1Min: -1.5,
     p1Max: 1.8,
@@ -175,7 +176,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-rational': {
     badge: 'Rational Poles & Asymptotic Limit Tracers',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Vertical Pole x = p',
     p1Min: -2.0,
     p1Max: 2.0,
@@ -189,7 +190,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-vectors': {
     badge: '2×2 Matrix Linear Transformation & Determinant Area',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Horizontal Shear b',
     p1Min: -1.5,
     p1Max: 1.5,
@@ -203,7 +204,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-series': {
     badge: 'Infinite Geometric Series & Square Subdivision Limit',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Common Ratio r',
     p1Min: 0.2,
     p1Max: 0.85,
@@ -217,7 +218,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-inequalities': {
     badge: 'Two-Variable Inequalities & Feasible Half-Plane Shading',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Lower Bound Slope m₁',
     p1Min: -1.5,
     p1Max: 1.8,
@@ -231,7 +232,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-transformations': {
     badge: 'Rigid Rotation, Reflection & Dilation Symmetry Trail',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Rotation Sweep (deg)',
     p1Min: 30,
     p1Max: 180,
@@ -245,7 +246,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-coordinate': {
     badge: 'Coordinate Distance Norm, Midpoint & Perpendicular Bisector',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Point B Radius',
     p1Min: 1.4,
     p1Max: 3.4,
@@ -259,7 +260,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-probability': {
     badge: 'Gaussian Normal Bell Curve · 68-95-99.7 Empirical Bands',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Mean Center μ',
     p1Min: -1.5,
     p1Max: 1.5,
@@ -273,7 +274,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-polar': {
     badge: 'Polar Coordinate Radar & Glowing Rose Petals r(θ) = a cos(nθ)',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Petal Frequency n',
     p1Min: 2,
     p1Max: 7,
@@ -287,7 +288,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-conics': {
     badge: 'Conic Sections · Ellipse Foci String (d₁ + d₂ = 2a) ↔ Hyperbola',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Eccentricity e',
     p1Min: 0.15,
     p1Max: 1.55,
@@ -301,7 +302,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-limits': {
     badge: 'Differential Calculus Bridge · Secant → Instantaneous Tangent (h → 0)',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Anchor Point x₀',
     p1Min: -1.6,
     p1Max: 1.8,
@@ -315,7 +316,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-abs-piecewise': {
     badge: 'Absolute Value V-Vertex & Distance Caliper · f(x) = a|x − h| + k',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Wing Slope a',
     p1Min: -2.2,
     p1Max: 2.2,
@@ -329,7 +330,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-radicals-exp': {
     badge: 'Radical Curve & Rational Exponents · y = a√(x − h)',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Vertical Stretch a',
     p1Min: 0.5,
     p1Max: 2.4,
@@ -343,7 +344,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a1-statistics': {
     badge: 'Least-Squares Linear Regression & Live Residual Error Squares',
-    accent: '#F4C46C',
+    accent: COURSES['algebra-1'].accent,
     p1Label: 'Model Slope m',
     p1Min: 0.1,
     p1Max: 1.4,
@@ -357,7 +358,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-parallel-angles': {
     badge: 'Parallel Rails Cut by Rotating Transversal · Angle Invariants',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Transversal Base Angle (°)',
     p1Min: 35,
     p1Max: 145,
@@ -371,7 +372,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-similarity': {
     badge: 'Homothety Projection Rays · Perimeter (k) vs Area Scaling (k²)',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Dilation Factor k',
     p1Min: 1.15,
     p1Max: 2.5,
@@ -385,7 +386,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'g-quadrilaterals': {
     badge: 'Quadrilateral Hierarchy Morph · Diagonals, Shear & 90° Symmetry',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     p1Label: 'Parallelogram Shear',
     p1Min: 0,
     p1Max: 1.2,
@@ -399,7 +400,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-quad-systems': {
     badge: 'Nonlinear System · Sweeping Secant/Tangent Intersections (Δ)',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Line Slope m',
     p1Min: -1.8,
     p1Max: 1.8,
@@ -413,7 +414,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-radicals': {
     badge: 'Function Composition & Inverse Reflection Mirror Across y = x',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Horizontal Shift h',
     p1Min: -1.4,
     p1Max: 1.2,
@@ -427,7 +428,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'a2-combinatorics': {
     badge: 'Pascal Binomial Lattice · Live Combinatorial Pathways C(n, k)',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     p1Label: 'Binomial Power n',
     p1Min: 4,
     p1Max: 7,
@@ -441,7 +442,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-trig-identities': {
     badge: 'Pythagorean Wave Conservation · sin²θ + cos²θ ≡ 1 Live Stack',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Harmonic Frequency',
     p1Min: 0.8,
     p1Max: 2.5,
@@ -455,7 +456,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-law-sines': {
     badge: 'Oblique Triangle Circumcircle · Constant Diameter 2R = a / sin(A)',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'Vertex A Sweep',
     p1Min: 0.5,
     p1Max: 2.5,
@@ -469,7 +470,7 @@ const TOPIC_META: Record<TopicVisualId, TopicMeta> = {
   },
   'pc-parametric': {
     badge: 'Parametric Lissajous Orbit & Instantaneous Velocity Vector v(t)',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     p1Label: 'X-Frequency a',
     p1Min: 1,
     p1Max: 5,
@@ -1961,7 +1962,7 @@ export function TopicVisualCanvas({
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: meta.accent, boxShadow: `0 0 10px ${meta.accent}` }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
             {meta.badge}
           </span>
         </div>
@@ -2000,7 +2001,7 @@ export function TopicVisualCanvas({
       {!compact && (
         <div className="px-4 py-3 border-t border-[rgba(244,196,108,0.17)] bg-[#0B0C12]/95 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <label className="space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>{meta.p1Label}</span>
               <span style={{ color: meta.accent }}>{p1.toFixed(2)}</span>
             </span>
@@ -2017,9 +2018,9 @@ export function TopicVisualCanvas({
           </label>
 
           <label className="space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>{meta.p2Label}</span>
-              <span className="text-[#46D6E8]">{p2.toFixed(2)}</span>
+              <span className="text-viz-given">{p2.toFixed(2)}</span>
             </span>
             <input
               type="range"

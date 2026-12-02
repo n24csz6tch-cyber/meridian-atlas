@@ -967,11 +967,11 @@ export function OrbitalSignalTorus3D({
       >
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-2 w-2 rounded-full bg-[#F4C46C] shadow-[0_0_10px_#F4C46C]" />
-          <span className="font-mono-data text-[10.5px] uppercase tracking-[0.2em] text-[#FFE29E]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
             Orbital Signal Engine
           </span>
           {!compact && (
-            <span className="hidden md:inline font-mono-data text-[10px] text-[#A8B2C6] border-l border-[#F4C46C]/20 pl-2.5">
+            <span className="hidden md:inline font-mono-data text-micro text-ink-2 border-l border-[#F4C46C]/20 pl-2.5">
               {activeMeta.formula}
             </span>
           )}
@@ -989,10 +989,10 @@ export function OrbitalSignalTorus3D({
                   setAutoMorph(false);
                   switchManifold(m.id);
                 }}
-                className={`px-2.5 py-1 rounded-full font-mono-data text-[10.5px] transition-all border ${
+                className={`px-2.5 py-1 rounded-full font-mono-data text-micro transition-all border ${
                   active
-                    ? 'text-[#060609] font-semibold'
-                    : 'bg-[#11131C]/80 text-[#A8B2C6] hover:text-[#F7F4EC]'
+                    ? 'text-[var(--bg-void)] font-semibold'
+                    : 'bg-[#11131C]/80 text-ink-2 hover:text-ink-1'
                 }`}
                 style={{
                   backgroundColor: active ? '#F4C46C' : undefined,
@@ -1007,7 +1007,7 @@ export function OrbitalSignalTorus3D({
         </div>
 
         {/* Utility Controls */}
-        <div className="flex items-center gap-1.5 font-mono-data text-[10.5px]">
+        <div className="flex items-center gap-1.5 font-mono-data text-micro">
           <button
             type="button"
             onClick={() => setAutoMorph((v) => !v)}
@@ -1068,54 +1068,54 @@ export function OrbitalSignalTorus3D({
                   boxShadow: 'inset 0 1px 0 rgba(255, 232, 178, 0.16)',
                 }}
               >
-                <div className="flex items-center justify-between text-[10px] font-mono-data">
-                  <span className="text-[#F4C46C] uppercase tracking-wider">Harmonic Spectrum</span>
-                  <span className="text-[#45E6A6]">LIVE</span>
+                <div className="flex items-center justify-between text-micro font-mono-data">
+                  <span className="text-[var(--gold-champagne)] uppercase tracking-wider">Harmonic Spectrum</span>
+                  <span className="text-viz-ok">LIVE</span>
                 </div>
                 <svg viewBox="0 0 160 40" className="w-full h-10 overflow-visible">
                   <line x1="0" y1="20" x2="160" y2="20" stroke="rgba(244,196,108,0.14)" strokeWidth="1" />
                   <path d={sparklinePath} fill="none" stroke="#FFE29E" strokeWidth="1.5" />
                 </svg>
-                <p className="text-[11px] text-[#A8B2C6] leading-snug">{activeMeta.sublabel}</p>
+                <p className="text-micro text-ink-2 leading-snug">{activeMeta.sublabel}</p>
               </div>
 
               <div
-                className="p-3 rounded-xl bg-[#11131C]/90 space-y-2 font-mono-data text-[10.5px]"
+                className="p-3 rounded-xl bg-[#11131C]/90 space-y-2 font-mono-data text-micro"
                 style={{ border: '1px solid rgba(244, 196, 108, 0.17)' }}
               >
-                <span className="text-[#46D6E8] uppercase tracking-wider block text-[10px]">
+                <span className="text-viz-given uppercase tracking-wider block text-micro">
                   Spacetime Compactification
                 </span>
-                <div className="flex justify-between text-[#A8B2C6]">
+                <div className="flex justify-between text-ink-2">
                   <span>Total Dimensions</span>
-                  <span className="text-[#F7F4EC]">9 + 1 = 10D</span>
+                  <span className="text-ink-1">9 + 1 = 10D</span>
                 </div>
-                <div className="flex justify-between text-[#A8B2C6]">
+                <div className="flex justify-between text-ink-2">
                   <span>Curled Calabi-Yau</span>
-                  <span className="text-[#FFE29E]">6D Compact</span>
+                  <span className="text-[var(--gold-starlight)]">6D Compact</span>
                 </div>
-                <div className="flex justify-between text-[#A8B2C6]">
+                <div className="flex justify-between text-ink-2">
                   <span>String Scale l_s</span>
-                  <span className="text-[#FF8563]">10⁻³⁵ m</span>
+                  <span className="text-viz-error">10⁻³⁵ m</span>
                 </div>
-                <div className="flex justify-between text-[#A8B2C6]">
+                <div className="flex justify-between text-ink-2">
                   <span>Shockwaves Sent</span>
-                  <span className="text-[#45E6A6]">{pulseCount}</span>
+                  <span className="text-viz-ok">{pulseCount}</span>
                 </div>
               </div>
             </div>
 
             <div
-              className="p-3 rounded-xl bg-[#11131C]/90 space-y-1.5 font-mono-data text-[10px]"
+              className="p-3 rounded-xl bg-[#11131C]/90 space-y-1.5 font-mono-data text-micro"
               style={{ border: '1px solid rgba(244, 196, 108, 0.17)' }}
             >
-              <div className="flex justify-between text-[#A8B2C6]">
+              <div className="flex justify-between text-ink-2">
                 <span>ACTIVE PARTICLES</span>
-                <span className="text-[#FFE29E]">{particleCount.toLocaleString()}</span>
+                <span className="text-[var(--gold-starlight)]">{particleCount.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between text-[#A8B2C6]">
+              <div className="flex justify-between text-ink-2">
                 <span>RENDER RATE</span>
-                <span className="text-[#45E6A6]">{fps} FPS</span>
+                <span className="text-viz-ok">{fps} FPS</span>
               </div>
               <div className="text-[#6F7F99] pt-1 border-t border-[#F4C46C]/15">
                 Drag to orbit · Click anywhere on ring to emit radial shockwave
@@ -1190,7 +1190,7 @@ export function OrbitalSignalTorus3D({
           {/* Projected Singularity Core Micro-Label */}
           <div
             ref={coreLabelRef}
-            className="pointer-events-none absolute top-0 left-0 z-10 px-2 py-0.5 rounded bg-[#060609]/75 border border-[#FFE29E]/30 font-mono-data text-[9px] uppercase tracking-[0.22em] text-[#FFE29E] transition-opacity duration-300"
+            className="pointer-events-none absolute top-0 left-0 z-10 px-2 py-0.5 rounded bg-[#060609]/75 border border-[#FFE29E]/30 font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)] transition-opacity duration-300"
             style={{ opacity: 0 }}
           >
             SINGULARITY CORE
@@ -1216,14 +1216,14 @@ export function OrbitalSignalTorus3D({
                     style={{ backgroundColor: def.accent, boxShadow: `0 0 8px ${def.accent}` }}
                   />
                   <span
-                    className="font-mono-data text-[9.5px] sm:text-[10px] font-semibold tracking-wider truncate"
+                    className="font-mono-data text-micro font-semibold tracking-wider truncate"
                     style={{ color: def.accent }}
                   >
                     {def.title}
                   </span>
                 </div>
                 {!compact && (
-                  <p className="font-mono-data text-[9.5px] text-[#A8B2C6] mt-0.5 truncate">
+                  <p className="font-mono-data text-micro text-ink-2 mt-0.5 truncate">
                     {def.metric}
                   </p>
                 )}
@@ -1235,7 +1235,7 @@ export function OrbitalSignalTorus3D({
           {compact && (
             <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
               <div
-                className="px-2.5 py-1 rounded-full bg-[#0B0C12]/85 font-mono-data text-[10px] text-[#FFE29E]"
+                className="px-2.5 py-1 rounded-full bg-[#0B0C12]/85 font-mono-data text-micro text-[var(--gold-starlight)]"
                 style={{ border: '1px solid rgba(244, 196, 108, 0.22)' }}
               >
                 {particleCount.toLocaleString()} pts · {fps} FPS · Drag &amp; Click to Pulse
@@ -1272,11 +1272,11 @@ export function OrbitalSignalTorus3D({
                   boxShadow: 'inset 0 1px 0 rgba(255, 232, 178, 0.16)',
                 }}
               >
-                <div className="flex items-center justify-between font-mono-data text-[10px]">
-                  <span className="text-[#FFE29E] uppercase tracking-wider">
+                <div className="flex items-center justify-between font-mono-data text-micro">
+                  <span className="text-[var(--gold-starlight)] uppercase tracking-wider">
                     6×6 Coupling Matrix
                   </span>
-                  <span className="text-[#A8B2C6]">g_ij</span>
+                  <span className="text-ink-2">g_ij</span>
                 </div>
                 <div className="grid grid-cols-6 gap-1">
                   {couplingCells.map((cell) => (
@@ -1291,7 +1291,7 @@ export function OrbitalSignalTorus3D({
                     />
                   ))}
                 </div>
-                <p className="font-mono-data text-[9.5px] text-[#A8B2C6]">
+                <p className="font-mono-data text-micro text-ink-2">
                   6 compactified dimensions govern how vibrational modes mix.
                 </p>
               </div>
@@ -1301,7 +1301,7 @@ export function OrbitalSignalTorus3D({
                 className="p-3 rounded-xl bg-[#11131C]/90 space-y-2"
                 style={{ border: '1px solid rgba(244, 196, 108, 0.17)' }}
               >
-                <span className="font-mono-data text-[10px] text-[#F4C46C] uppercase tracking-wider block">
+                <span className="font-mono-data text-micro text-[var(--gold-champagne)] uppercase tracking-wider block">
                   String Mode Resonance
                 </span>
                 <div className="space-y-1.5">
@@ -1311,11 +1311,11 @@ export function OrbitalSignalTorus3D({
                     const pct = Math.round(ex.weight * dynamicMod * 100);
                     return (
                       <div key={ex.label} className="space-y-0.5">
-                        <div className="flex justify-between font-mono-data text-[9px] text-[#A8B2C6]">
+                        <div className="flex justify-between font-mono-data text-micro text-ink-2">
                           <span>{ex.label}</span>
                           <span style={{ color: ex.color }}>{pct}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-[#060609] overflow-hidden">
+                        <div className="h-1.5 rounded-full bg-[var(--bg-void)] overflow-hidden">
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
@@ -1333,11 +1333,11 @@ export function OrbitalSignalTorus3D({
             </div>
 
             <div
-              className="p-2.5 rounded-xl bg-[#11131C]/90 font-mono-data text-[9.5px] text-[#A8B2C6] flex items-center justify-between"
+              className="p-2.5 rounded-xl bg-[#11131C]/90 font-mono-data text-micro text-ink-2 flex items-center justify-between"
               style={{ border: '1px solid rgba(244, 196, 108, 0.17)' }}
             >
               <span>EULER BOUND</span>
-              <span className="text-[#46D6E8]">χ = −6 → 3 FAMILIES</span>
+              <span className="text-viz-given">χ = −6 → 3 FAMILIES</span>
             </div>
           </aside>
         )}
@@ -1346,7 +1346,7 @@ export function OrbitalSignalTorus3D({
       {/* Responsive Compact Bottom Strip for Mobile/Tablet when !compact */}
       {!compact && (
         <div
-          className="lg:hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#0B0C12] font-mono-data text-[10.5px] text-[#A8B2C6]"
+          className="lg:hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-surface)] font-mono-data text-micro text-ink-2"
           style={{ borderTop: '1px solid rgba(244, 196, 108, 0.17)' }}
         >
           <span>

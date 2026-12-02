@@ -33,7 +33,7 @@ export function DerivationStepVisual({
       <div className="space-y-1.5">
         <div className="flex items-center justify-between px-1">
           <span
-            className="font-mono-data text-[10px] uppercase tracking-widest flex items-center gap-1.5"
+            className="font-mono-data text-micro uppercase tracking-widest flex items-center gap-1.5"
             style={{ color: accent }}
           >
             <span
@@ -42,7 +42,7 @@ export function DerivationStepVisual({
             />
             Guided Step Visual · 0{stepIndex + 1} / 0{count}
           </span>
-          <span className="font-mono-data text-[10px] text-[#A8B2C6] truncate max-w-[220px]">
+          <span className="font-mono-data text-micro text-ink-2 truncate max-w-[220px]">
             {stepTitle.replace(/^Step \d+ · /, '')}
           </span>
         </div>
@@ -464,22 +464,22 @@ export function MisconceptionVisual({
 
   return (
     <div className="rounded-xl bg-[#06070B] border border-[rgba(244,196,108,0.17)] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[rgba(244,196,108,0.14)] bg-[#0B0C12]">
-        <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F7F4EC]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[rgba(244,196,108,0.14)] bg-[var(--bg-surface)]">
+        <span className="font-mono-data text-micro uppercase tracking-wider text-ink-1">
           Geometric Discrepancy Proof
         </span>
-        <div className="flex flex-wrap items-center gap-3 font-mono-data text-[10px]">
-          <span className="flex items-center gap-1 text-[#FF8563]">
-            <span className="w-2.5 h-0.5 bg-[#FF8563] inline-block" /> {falseLabel}
+        <div className="flex flex-wrap items-center gap-3 font-mono-data text-micro">
+          <span className="flex items-center gap-1 text-viz-error">
+            <span className="w-2.5 h-0.5 bg-viz-error inline-block" /> {falseLabel}
           </span>
-          <span className="flex items-center gap-1 text-[#45E6A6]">
-            <span className="w-2.5 h-0.5 bg-[#45E6A6] inline-block" /> {trueLabel}
+          <span className="flex items-center gap-1 text-viz-ok">
+            <span className="w-2.5 h-0.5 bg-viz-ok inline-block" /> {trueLabel}
           </span>
           <button
             type="button"
             onClick={() => setLocalReplay((n) => n + 1)}
             aria-label="Replay misconception proof animation"
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#FFE29E] hover:border-[#F4C46C]/50 transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[color-mix(in_srgb,var(--gold-champagne)_50%,transparent)] transition-colors"
           >
             <RotateCcw className="w-2.5 h-2.5" /> Replay Proof
           </button>
@@ -545,10 +545,10 @@ export function ApplicationVisual({ kind, accent, domainTag }: ApplicationVisual
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between px-1">
-        <span className="font-mono-data text-[10px] uppercase tracking-widest" style={{ color: accent }}>
+        <span className="font-mono-data text-micro uppercase tracking-widest" style={{ color: accent }}>
           Applied Telemetry Schematic
         </span>
-        <span className="font-mono-data text-[10px] text-[#A8B2C6]">{domainTag}</span>
+        <span className="font-mono-data text-micro text-ink-2">{domainTag}</span>
       </div>
       <EquationMiniVisual kind={kind} accent={accent} heightClass="h-[168px]" caption={domainTag} />
     </div>

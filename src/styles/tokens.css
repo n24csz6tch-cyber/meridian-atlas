@@ -7,36 +7,60 @@
 
   --border-hairline: rgba(244, 196, 108, 0.18);
   --border-strong: rgba(244, 196, 108, 0.42);
-  --border-specular: rgba(255, 229, 163, 0.24);
+  --border-specular: rgba(255, 226, 158, 0.24);
 
-  --ink-primary: #f7f4ec;
-  --ink-secondary: #a8b2c6;
-  --ink-muted: #727d94;
+  --ink-1: #F7F4EC;
+  --ink-2: #A8B2C6;
+  --ink-3: #7B869E;
+  --ink-primary: var(--ink-1);
+  --ink-secondary: var(--ink-2);
+  --ink-muted: var(--ink-3);
 
-  --gold-champagne: #f4c46c;
-  --gold-starlight: #ffe29e;
-  --gold-champagne-light: #ffe5a3;
+  --viz-given: #46D6E8;
+  --viz-focus: #F4C46C;
+  --viz-error: #FF8563;
+  --viz-ok: #45E6A6;
+  --viz-structure: rgba(247, 244, 236, 0.35);
+
+  --gold-champagne: #F4C46C;
+  --gold-starlight: #FFE29E;
+  --gold-champagne-light: var(--gold-starlight);
   --gold-burnished: #d49a3a;
   --gold-brass: #b88938;
   --gold-glow-soft: rgba(244, 196, 108, 0.16);
-  --gold-glow-warm: rgba(255, 229, 163, 0.3);
+  --gold-glow-warm: rgba(255, 226, 158, 0.3);
 
-  --course-algebra-1: #f5c25b;
-  --course-algebra-1-glow: rgba(245, 194, 91, 0.24);
+  --course-algebra-1: #E89B3C;
+  --course-algebra-1-glow: rgba(232, 155, 60, 0.24);
 
-  --course-geometry: #46d6e8;
+  --course-geometry: #46D6E8;
   --course-geometry-glow: rgba(70, 214, 232, 0.24);
 
-  --course-algebra-2: #45e6a6;
-  --course-algebra-2-glow: rgba(69, 230, 166, 0.24);
+  --course-algebra-2: #5C9DFF;
+  --course-algebra-2-glow: rgba(92, 157, 255, 0.24);
 
-  --course-precalculus: #ff8563;
-  --course-precalculus-glow: rgba(255, 133, 99, 0.24);
+  --course-precalculus: #B589F7;
+  --course-precalculus-glow: rgba(181, 137, 247, 0.24);
 
-  --active-accent: #f4c46c;
+  --active-accent: #F4C46C;
   --active-glow: rgba(244, 196, 108, 0.22);
 
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-display: 44px;
+  --leading-display: 1.05;
+  --text-h1: 32px;
+  --leading-h1: 1.15;
+  --text-h2: 24px;
+  --leading-h2: 1.25;
+  --text-h3: 18px;
+  --leading-h3: 1.35;
+  --text-body: 15.5px;
+  --leading-body: 1.7;
+  --text-small: 13px;
+  --leading-small: 1.5;
+  --text-micro: 11px;
+  --leading-micro: 1.4;
 }

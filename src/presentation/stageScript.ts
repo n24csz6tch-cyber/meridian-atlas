@@ -34,7 +34,7 @@ export const STAGE_ACTS: StageActMeta[] = [
     number: 'ACT III',
     title: 'Algebra in Motion · The Discriminant Trichotomy',
     subtitle: 'Watching Δ = b² − 4ac carry a parabola across real roots, tangency, and complex lift.',
-    accent: '#F5C25B',
+    accent: '#E89B3C',
     durationSec: 18,
   },
   {

@@ -288,7 +288,7 @@ export function PrerequisiteMap({
               className={`px-3 py-1 rounded text-xs font-medium border transition-colors ${
                 courseFilter === 'all'
                   ? 'bg-[#EDEBE4]/12 border-[#EDEBE4]/30 text-[#EDEBE4]'
-                  : 'border-transparent text-[#9CA6B8] hover:text-[#EDEBE4]'
+                  : 'border-transparent text-ink-2 hover:text-[#EDEBE4]'
               }`}
             >
               All 4 Courses
@@ -305,7 +305,7 @@ export function PrerequisiteMap({
                   style={{
                     borderColor: active ? `${c.accent}70` : 'transparent',
                     backgroundColor: active ? `${c.accent}18` : 'transparent',
-                    color: active ? c.accent : '#9CA6B8',
+                    color: active ? c.accent : '#A8B2C6',
                   }}
                 >
                   <span
@@ -420,7 +420,7 @@ export function PrerequisiteMap({
                       y={93}
                       fill="#EDEBE4"
                       fontSize="16"
-                      fontFamily="Newsreader, Georgia, serif"
+                      fontFamily="Instrument Serif, Georgia, serif"
                     >
                       {c.title}
                     </text>
@@ -429,7 +429,7 @@ export function PrerequisiteMap({
               })}
 
               {/* Subtle Compass Reticle */}
-              <g opacity="0.16" stroke="#9CA6B8" fill="none">
+              <g opacity="0.16" stroke="#A8B2C6" fill="none">
                 <circle cx="960" cy="255" r="215" strokeDasharray="3 6" />
                 <circle cx="960" cy="255" r="340" strokeDasharray="2 8" />
               </g>
@@ -584,7 +584,7 @@ export function PrerequisiteMap({
                       fill="#EDEBE4"
                       fontSize="11.5"
                       fontWeight="500"
-                      fontFamily="IBM Plex Sans, sans-serif"
+                      fontFamily="Plus Jakarta Sans, sans-serif"
                     >
                       {node.title.length > 21 ? `${node.title.slice(0, 20)}…` : node.title}
                     </text>
@@ -595,7 +595,7 @@ export function PrerequisiteMap({
           </svg>
 
           {/* Bottom-left Legend & Telemetry */}
-          <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 px-3 py-1.5 rounded bg-[#0A0D12]/85 border border-[rgba(237,235,228,0.12)] text-[11px] font-mono-data text-[#9CA6B8]">
+          <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 px-3 py-1.5 rounded bg-[#0A0D12]/85 border border-[rgba(237,235,228,0.12)] text-micro font-mono-data text-ink-2">
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-0.5 bg-[#E5A94C] inline-block border-b border-dashed border-[#E5A94C]" />
               Prerequisites
@@ -631,7 +631,7 @@ export function PrerequisiteMap({
               type="button"
               onClick={fitView}
               aria-label="Reset map view"
-              className="px-2 py-1 rounded hover:bg-[#1B2433] text-[11px] font-mono-data text-[#9CA6B8] hover:text-[#EDEBE4] flex items-center gap-1"
+              className="px-2 py-1 rounded hover:bg-[#1B2433] text-micro font-mono-data text-ink-2 hover:text-[#EDEBE4] flex items-center gap-1"
             >
               <Maximize2 className="w-3 h-3" />
               Fit
@@ -656,10 +656,10 @@ export function PrerequisiteMap({
                     {COURSES[selectedNode.courseId].title} · {selectedNode.code}
                   </span>
                   <span
-                    className={`whitespace-nowrap font-mono-data text-[10px] uppercase tracking-wider px-2 py-0.5 rounded ${
+                    className={`whitespace-nowrap font-mono-data text-micro uppercase tracking-wider px-2 py-0.5 rounded ${
                       selectedNode.status === 'live'
                         ? 'bg-[#34D399]/15 text-[#34D399]'
-                        : 'bg-[#1B2433] text-[#9CA6B8]'
+                        : 'bg-[#1B2433] text-ink-2'
                     }`}
                   >
                     {selectedNode.status === 'live' ? 'Interactive Lesson Live' : 'Scheduled Phase 2'}
@@ -670,7 +670,7 @@ export function PrerequisiteMap({
                   <h3 className="font-serif-editorial text-2xl text-[#EDEBE4] leading-snug">
                     {selectedNode.title}
                   </h3>
-                  <p className="text-xs text-[#9CA6B8] leading-relaxed mt-2">
+                  <p className="text-xs text-ink-2 leading-relaxed mt-2">
                     {selectedNode.summary}
                   </p>
                 </div>
@@ -686,7 +686,7 @@ export function PrerequisiteMap({
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 ) : (
-                  <div className="p-3 rounded bg-[#161D29] border border-[rgba(237,235,228,0.08)] text-xs text-[#9CA6B8]">
+                  <div className="p-3 rounded bg-[#161D29] border border-[rgba(237,235,228,0.08)] text-xs text-ink-2">
                     Full interactive lesson module scheduled for Phase 2 expansion. Inspect its
                     prerequisites and official Florida B.E.S.T. standards below.
                   </div>
@@ -694,11 +694,11 @@ export function PrerequisiteMap({
 
                 {/* Upstream Prerequisites */}
                 <div className="pt-2 border-t hairline-rule">
-                  <p className="font-mono-data text-[10px] uppercase tracking-wider text-[#6C7689] mb-2">
+                  <p className="font-mono-data text-micro uppercase tracking-wider text-ink-3 mb-2">
                     Direct Prerequisites ({selectedNode.prerequisites.length})
                   </p>
                   {selectedNode.prerequisites.length === 0 ? (
-                    <p className="text-xs text-[#9CA6B8]">Entry meridian — no prior high school prerequisites.</p>
+                    <p className="text-xs text-ink-2">Entry meridian — no prior high school prerequisites.</p>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {selectedNode.prerequisites.map((pid) => {
@@ -721,7 +721,7 @@ export function PrerequisiteMap({
 
                 {/* Direct Unlocks */}
                 <div className="pt-2 border-t hairline-rule">
-                  <p className="font-mono-data text-[10px] uppercase tracking-wider text-[#6C7689] mb-2">
+                  <p className="font-mono-data text-micro uppercase tracking-wider text-ink-3 mb-2">
                     Directly Unlocks
                   </p>
                   {(() => {
@@ -730,7 +730,7 @@ export function PrerequisiteMap({
                     );
                     if (directUnlocks.length === 0) {
                       return (
-                        <p className="text-xs text-[#9CA6B8]">
+                        <p className="text-xs text-ink-2">
                           {selectedNode.courseId === 'precalculus'
                             ? 'Capstone Precalculus node preparing for AP Calculus and Linear Algebra.'
                             : 'Terminal node in this Phase 1 cluster — bridges into upcoming Phase 2 course modules.'}
@@ -756,7 +756,7 @@ export function PrerequisiteMap({
 
                 {/* Verified Standards */}
                 <div className="pt-2 border-t hairline-rule space-y-2">
-                  <p className="font-mono-data text-[10px] uppercase tracking-wider text-[#6C7689]">
+                  <p className="font-mono-data text-micro uppercase tracking-wider text-ink-3">
                     Florida B.E.S.T. Standards
                   </p>
                   {selectedNode.standards.map((code) => {
@@ -768,17 +768,17 @@ export function PrerequisiteMap({
                         className="p-2.5 rounded bg-[#0D121A] border border-[rgba(237,235,228,0.08)]"
                       >
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="font-mono-data text-[11px] text-[#EDEBE4]">{std.code}</span>
+                          <span className="font-mono-data text-micro text-[#EDEBE4]">{std.code}</span>
                           <a
                             href={std.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[10px] font-mono-data text-[#9CA6B8] hover:text-[#EDEBE4]"
+                            className="inline-flex items-center gap-1 text-micro font-mono-data text-ink-2 hover:text-[#EDEBE4]"
                           >
                             CPALMS <ExternalLink className="w-2.5 h-2.5" />
                           </a>
                         </div>
-                        <p className="text-[11px] text-[#9CA6B8] leading-snug">{std.description}</p>
+                        <p className="text-micro text-ink-2 leading-snug">{std.description}</p>
                       </div>
                     );
                   })}
@@ -788,7 +788,7 @@ export function PrerequisiteMap({
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <Compass className="w-7 h-7 text-[#6C7689] mb-3" />
                 <p className="font-serif-editorial text-lg text-[#EDEBE4]">Select a Meridian Node</p>
-                <p className="text-xs text-[#9CA6B8] mt-1 max-w-xs">
+                <p className="text-xs text-ink-2 mt-1 max-w-xs">
                   Click any node on the cartography canvas to trace its upstream prerequisites,
                   unlocked topics, and verified Florida B.E.S.T. standards.
                 </p>

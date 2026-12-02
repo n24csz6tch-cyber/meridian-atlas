@@ -974,10 +974,10 @@ export function LorenzAttractor3D(props?: {
               boxShadow: `0 0 10px ${preset.accent}`,
             }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Lorenz Chaos Butterfly 3D
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             RK4 · Δ₀ = {DELTA_ZERO.toFixed(2)}
           </span>
         </div>
@@ -986,7 +986,7 @@ export function LorenzAttractor3D(props?: {
           <button
             type="button"
             onClick={handleResetDivergence}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10.5px] font-mono-data border border-[#F4C46C]/45 bg-[#F4C46C]/12 text-[#FFE29E] hover:bg-[#F4C46C]/22 transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded text-micro font-mono-data border border-[#F4C46C]/45 bg-[#F4C46C]/12 text-[var(--gold-starlight)] hover:bg-[#F4C46C]/22 transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Reset Δ₀</span>
@@ -996,10 +996,10 @@ export function LorenzAttractor3D(props?: {
             <button
               type="button"
               onClick={() => setAutoOrbit((s) => !s)}
-              className={`px-2 py-1 rounded text-[10.5px] font-mono-data border transition-colors ${
+              className={`px-2 py-1 rounded text-micro font-mono-data border transition-colors ${
                 autoOrbit
-                  ? 'border-[#46D6E8]/50 text-[#46D6E8] bg-[#46D6E8]/12'
-                  : 'border-[rgba(244,196,108,0.18)] bg-[#11131C] text-[#A8B2C6]'
+                  ? 'border-[#46D6E8]/50 text-viz-given bg-[#46D6E8]/12'
+                  : 'border-[rgba(244,196,108,0.18)] bg-[var(--bg-panel)] text-ink-2'
               }`}
             >
               {autoOrbit ? 'Orbit: Auto' : 'Orbit: Free'}
@@ -1010,10 +1010,10 @@ export function LorenzAttractor3D(props?: {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause Lorenz simulation' : 'Play Lorenz simulation'}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10.5px] font-mono-data border transition-colors ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-micro font-mono-data border transition-colors ${
               playing
-                ? 'border-[#45E6A6]/50 text-[#45E6A6] bg-[#45E6A6]/12'
-                : 'border-[#F4C46C]/50 text-[#FFE29E] bg-[#F4C46C]/15'
+                ? 'border-[#45E6A6]/50 text-viz-ok bg-[#45E6A6]/12'
+                : 'border-[#F4C46C]/50 text-[var(--gold-starlight)] bg-[#F4C46C]/15'
             }`}
           >
             {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -1051,11 +1051,11 @@ export function LorenzAttractor3D(props?: {
 
           {/* Top-Left Equations & Live Divergence Readout */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-2.5 sm:px-3 py-2 border border-[rgba(244,196,108,0.24)] space-y-1 max-w-[calc(100%-24px)]">
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[10px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <span style={{ color: preset.accent }} className="font-semibold uppercase">
                 {preset.label}
               </span>
-              <span className="text-[#A8B2C6]">
+              <span className="text-ink-2">
                 σ={sigma.toFixed(1)} · ρ={rho.toFixed(1)} · β=8/3
               </span>
               <span
@@ -1068,18 +1068,18 @@ export function LorenzAttractor3D(props?: {
             <div className="overflow-x-auto max-w-full">
               <MathTex
                 tex={`\\dot{x}=\\sigma(y-x),\\quad \\dot{y}=x(\\rho-z)-y,\\quad \\dot{z}=xy-\\beta z`}
-                className="text-[11px] sm:text-xs text-[#F7F4EC]"
+                className="text-micro sm:text-xs text-ink-1"
               />
             </div>
           </div>
 
           {/* Trajectory A vs B Legend Badge (Top Right on sm+) */}
-          <div className="pointer-events-none hidden sm:flex absolute top-3 right-3 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.2)] flex-col gap-1 font-mono-data text-[10px]">
-            <div className="flex items-center gap-1.5 text-[#FFE29E]">
+          <div className="pointer-events-none hidden sm:flex absolute top-3 right-3 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.2)] flex-col gap-1 font-mono-data text-micro">
+            <div className="flex items-center gap-1.5 text-[var(--gold-starlight)]">
               <span className="w-2 h-2 rounded-full bg-[#FFE29E] shadow-[0_0_8px_#FFE29E]" />
               <span>Trajectory A (Golden)</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[#46D6E8]">
+            <div className="flex items-center gap-1.5 text-viz-given">
               <span className="w-2 h-2 rounded-full bg-[#46D6E8] shadow-[0_0_8px_#46D6E8]" />
               <span>Trajectory B (+0.01 offset)</span>
             </div>
@@ -1097,10 +1097,10 @@ export function LorenzAttractor3D(props?: {
                       key={id}
                       type="button"
                       onClick={() => selectPreset(id)}
-                      className={`px-2 py-1 rounded text-[10px] font-mono-data border transition-all ${
+                      className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
-                          ? 'text-[#050508] font-semibold'
-                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={
                         active ? { backgroundColor: p.accent, borderColor: p.accent } : undefined
@@ -1111,12 +1111,12 @@ export function LorenzAttractor3D(props?: {
                   );
                 })}
               </div>
-              <span className="pointer-events-none hidden sm:inline font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+              <span className="pointer-events-none hidden sm:inline font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                 Drag to orbit · Scroll to zoom
               </span>
             </div>
           ) : (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 sm:right-auto px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-[10px] sm:text-[10.5px] font-mono-data text-[#A8B2C6] truncate">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 sm:right-auto px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-micro font-mono-data text-ink-2 truncate">
               Drag to orbit · Scroll to zoom · Watch Δ₀ = 0.01 diverge in real time
             </div>
           )}
@@ -1124,9 +1124,9 @@ export function LorenzAttractor3D(props?: {
 
         {/* Full Interactive Controls & Live Divergence Telemetry */}
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
             <div className="space-y-3 min-w-0">
-              <div className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 Attractor Regime Preset
               </div>
 
@@ -1156,8 +1156,8 @@ export function LorenzAttractor3D(props?: {
                     >
                       <span className="truncate">{p.label}</span>
                       <span
-                        className={`text-[10px] shrink-0 ${
-                          active ? 'text-[#050508]/80' : 'text-[#727D94]'
+                        className={`text-micro shrink-0 ${
+                          active ? 'text-[#050508]/80' : 'text-ink-3'
                         }`}
                       >
                         ρ={p.rho}
@@ -1168,11 +1168,11 @@ export function LorenzAttractor3D(props?: {
               </div>
 
               {/* Parameter Sliders */}
-              <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.16)] space-y-3">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.16)] space-y-3">
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Rayleigh Drive (ρ)</span>
-                    <span className="text-[#FFE29E] font-semibold">{rho.toFixed(1)}</span>
+                    <span className="text-ink-2">Rayleigh Drive (ρ)</span>
+                    <span className="text-[var(--gold-starlight)] font-semibold">{rho.toFixed(1)}</span>
                   </div>
                   <input
                     type="range"
@@ -1184,7 +1184,7 @@ export function LorenzAttractor3D(props?: {
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#FFE29E' }}
                   />
-                  <div className="flex justify-between font-mono-data text-[10px] text-[#727D94]">
+                  <div className="flex justify-between font-mono-data text-micro text-ink-3">
                     <span>5 Calm</span>
                     <span>28 Chaos</span>
                     <span>100.5 Periodic</span>
@@ -1193,8 +1193,8 @@ export function LorenzAttractor3D(props?: {
 
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Prandtl Viscosity (σ)</span>
-                    <span className="text-[#46D6E8] font-semibold">{sigma.toFixed(1)}</span>
+                    <span className="text-ink-2">Prandtl Viscosity (σ)</span>
+                    <span className="text-viz-given font-semibold">{sigma.toFixed(1)}</span>
                   </div>
                   <input
                     type="range"
@@ -1210,8 +1210,8 @@ export function LorenzAttractor3D(props?: {
 
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Time Speed</span>
-                    <span className="text-[#45E6A6] font-semibold">{simSpeed.toFixed(1)}×</span>
+                    <span className="text-ink-2">Time Speed</span>
+                    <span className="text-viz-ok font-semibold">{simSpeed.toFixed(1)}×</span>
                   </div>
                   <input
                     type="range"
@@ -1228,18 +1228,18 @@ export function LorenzAttractor3D(props?: {
             </div>
 
             {/* Live Divergence Telemetry + Sparkline */}
-            <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.2)] space-y-2.5 min-w-0">
-              <div className="flex items-center justify-between gap-2 font-mono-data text-[10px] uppercase tracking-[0.14em]">
-                <span className="text-[#A8B2C6] inline-flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[#F4C46C]" />
+            <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.2)] space-y-2.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 font-mono-data text-micro uppercase tracking-[0.14em]">
+                <span className="text-ink-2 inline-flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-[var(--gold-champagne)]" />
                   Butterfly Divergence
                 </span>
                 <span style={{ color: divergenceStatus.color }}>{divergenceStatus.label}</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 font-mono-data text-xs">
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(244,196,108,0.22)]">
-                  <div className="text-[9.5px] text-[#727D94]">Live |Δ(t)|</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.22)]">
+                  <div className="text-micro text-ink-3">Live |Δ(t)|</div>
                   <div
                     className="font-semibold text-sm"
                     style={{ color: divergenceStatus.color }}
@@ -1247,15 +1247,15 @@ export function LorenzAttractor3D(props?: {
                     {telemetry.distance.toFixed(4)}
                   </div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(70,214,232,0.2)]">
-                  <div className="text-[9.5px] text-[#727D94]">Peak |Δ| (Δ₀=0.01)</div>
-                  <div className="text-[#46D6E8] font-semibold text-sm">
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(70,214,232,0.2)]">
+                  <div className="text-micro text-ink-3">Peak |Δ| (Δ₀=0.01)</div>
+                  <div className="text-viz-given font-semibold text-sm">
                     {telemetry.maxDistance.toFixed(2)}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[#050508] border border-[rgba(244,196,108,0.14)] p-2">
+              <div className="rounded-lg bg-[var(--bg-void)] border border-[rgba(244,196,108,0.14)] p-2">
                 <svg
                   viewBox="0 0 220 48"
                   className="w-full h-11 overflow-visible"
@@ -1278,7 +1278,7 @@ export function LorenzAttractor3D(props?: {
                     points={sparklinePoints}
                   />
                 </svg>
-                <div className="flex justify-between font-mono-data text-[9.5px] text-[#727D94] mt-0.5">
+                <div className="flex justify-between font-mono-data text-micro text-ink-3 mt-0.5">
                   <span>t = {telemetry.simTime.toFixed(1)}s</span>
                   <span>
                     A: ({telemetry.posA[0].toFixed(1)}, {telemetry.posA[1].toFixed(1)},{' '}

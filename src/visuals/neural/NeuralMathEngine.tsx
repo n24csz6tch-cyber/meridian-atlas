@@ -38,7 +38,7 @@ const PATTERN_PRESETS: Record<PatternKey, { label: string; color: string; grid: 
   },
   vortex: {
     label: 'Vortex Ring',
-    color: '#34E8A5',
+    color: '#45E6A6',
     grid: [
       0, 1, 1, 1, 0,
       1, 0, 0, 0, 1,
@@ -539,7 +539,7 @@ export function NeuralMathEngine({
 
         // Output class accent or cyan-to-gold interpolation
         const accentHex =
-          l === 3 ? PATTERN_PRESETS[PATTERN_KEYS[i]].color : l === 0 ? '#F4B956' : '#34E8A5';
+          l === 3 ? PATTERN_PRESETS[PATTERN_KEYS[i]].color : l === 0 ? '#F4B956' : '#45E6A6';
 
         if (a > 0.25 || isSelected) {
           const halo = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, nodeR * 2.1);
@@ -597,12 +597,12 @@ export function NeuralMathEngine({
           const valX = pt.x + nodeR + 8;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = a > 0.5 ? '#F2F0E8' : '#A7B3C7';
+          ctx.fillStyle = a > 0.5 ? '#F2F0E8' : '#A8B2C6';
           ctx.font = isNarrow ? '600 10px "JetBrains Mono", monospace' : '600 11px "JetBrains Mono", monospace';
           ctx.fillText(a.toFixed(2), valX, pt.y - 5);
 
           ctx.fillStyle = meta.color;
-          ctx.font = isNarrow ? '9.5px "IBM Plex Sans", sans-serif' : '10px "IBM Plex Sans", sans-serif';
+          ctx.font = isNarrow ? '9.5px "Plus Jakarta Sans", sans-serif' : '10px "Plus Jakarta Sans", sans-serif';
           ctx.fillText(isNarrow ? meta.label.split(' ')[0] : meta.label, valX + 32, pt.y - 5);
 
           // Micro probability bar below label
@@ -712,10 +712,10 @@ export function NeuralMathEngine({
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: '#38D4FF', boxShadow: '0 0 10px #38D4FF' }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#A7B3C7]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
             Neural Matrix Lab · [6 → 8 → 8 → 4]
           </span>
-          <span className="font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#121927] border border-[rgba(237,235,228,0.12)] text-[#F2F0E8]">
+          <span className="font-mono-data text-micro px-2 py-0.5 rounded bg-[#121927] border border-[rgba(237,235,228,0.12)] text-[#F2F0E8]">
             Epoch {epochs} · MSE {mseLoss.toFixed(4)}
           </span>
         </div>
@@ -724,10 +724,10 @@ export function NeuralMathEngine({
           <button
             type="button"
             onClick={() => setAutoCycle((a) => !a)}
-            className={`px-2.5 py-1 rounded text-[11px] font-mono-data border transition-colors ${
+            className={`px-2.5 py-1 rounded text-micro font-mono-data border transition-colors ${
               autoCycle
-                ? 'border-[#34E8A5]/60 text-[#34E8A5] bg-[#34E8A5]/15'
-                : 'border-[rgba(237,235,228,0.16)] text-[#A7B3C7]'
+                ? 'border-[#45E6A6]/60 text-viz-ok bg-[#45E6A6]/15'
+                : 'border-[rgba(237,235,228,0.16)] text-ink-2'
             }`}
           >
             {autoCycle ? 'Auto-Sweep: ON' : 'Auto-Sweep: OFF'}
@@ -735,14 +735,14 @@ export function NeuralMathEngine({
           <button
             type="button"
             onClick={() => handleTrain(1)}
-            className="px-2.5 py-1 rounded text-[11px] font-mono-data border border-[#38D4FF]/45 text-[#38D4FF] bg-[#38D4FF]/10 hover:bg-[#38D4FF]/20"
+            className="px-2.5 py-1 rounded text-micro font-mono-data border border-[#38D4FF]/45 text-[#38D4FF] bg-[#38D4FF]/10 hover:bg-[#38D4FF]/20"
           >
             +1 Epoch
           </button>
           <button
             type="button"
             onClick={() => handleTrain(25)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono-data font-semibold bg-[#F4B956] text-[#05070C] hover:brightness-110"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-micro font-mono-data font-semibold bg-[#F4B956] text-[#05070C] hover:brightness-110"
           >
             <Zap className="w-3 h-3" />
             Train 25 Epochs
@@ -759,7 +759,7 @@ export function NeuralMathEngine({
             type="button"
             onClick={handleResetWeights}
             aria-label="Randomize synaptic weights"
-            className="p-1.5 rounded border border-[rgba(237,235,228,0.16)] text-[#A7B3C7] hover:text-[#F2F0E8]"
+            className="p-1.5 rounded border border-[rgba(237,235,228,0.16)] text-ink-2 hover:text-[#F2F0E8]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -778,8 +778,8 @@ export function NeuralMathEngine({
             className="block w-full h-full cursor-pointer touch-none"
           />
 
-          <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded px-3 py-1.5 text-[11px] flex items-center gap-3">
-            <span className="font-mono-data text-[#A7B3C7]">
+          <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded px-3 py-1.5 text-micro flex items-center gap-3">
+            <span className="font-mono-data text-ink-2">
               Prediction:{' '}
               <strong style={{ color: predictedMeta.color }}>{predictedMeta.label}</strong> (
               {(forward.activations[3][predictedIdx] * 100).toFixed(0)}%)
@@ -792,10 +792,10 @@ export function NeuralMathEngine({
         <div className="lg:col-span-4 p-4 bg-[#080C15]/85 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A7B3C7]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 5×5 Stimulus Matrix
               </span>
-              <span className="font-mono-data text-[10px] text-[#38D4FF]">
+              <span className="font-mono-data text-micro text-[#38D4FF]">
                 Click pixels to perturb
               </span>
             </div>
@@ -834,10 +834,10 @@ export function NeuralMathEngine({
                       key={key}
                       type="button"
                       onClick={() => handleLoadPreset(key)}
-                      className={`px-2.5 py-1.5 rounded text-left text-[11px] font-medium border transition-colors flex items-center justify-between ${
+                      className={`px-2.5 py-1.5 rounded text-left text-micro font-medium border transition-colors flex items-center justify-between ${
                         active
                           ? 'bg-[#172032] text-[#F2F0E8] border-[rgba(237,235,228,0.28)]'
-                          : 'bg-[#0C111C] text-[#A7B3C7] border-[rgba(237,235,228,0.1)] hover:text-[#F2F0E8]'
+                          : 'bg-[#0C111C] text-ink-2 border-[rgba(237,235,228,0.1)] hover:text-[#F2F0E8]'
                       }`}
                     >
                       <span>{p.label}</span>
@@ -855,7 +855,7 @@ export function NeuralMathEngine({
           {/* Activation Nonlinearity Switcher + Mini SVG Curve */}
           <div className="instrument-panel p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#A7B3C7]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 Activation <span className="normal-case">σ(z)</span>
               </span>
               <div className="flex gap-1">
@@ -867,10 +867,10 @@ export function NeuralMathEngine({
                       setActKind(k);
                       pulseBoostRef.current = 0.7;
                     }}
-                    className={`px-2 py-0.5 rounded text-[10px] font-mono-data uppercase border ${
+                    className={`px-2 py-0.5 rounded text-micro font-mono-data uppercase border ${
                       actKind === k
-                        ? 'bg-[#34E8A5]/15 text-[#34E8A5] border-[#34E8A5]/50'
-                        : 'text-[#A7B3C7] border-[rgba(237,235,228,0.12)]'
+                        ? 'bg-[#45E6A6]/15 text-viz-ok border-[#45E6A6]/50'
+                        : 'text-ink-2 border-[rgba(237,235,228,0.12)]'
                     }`}
                   >
                     {k}
@@ -896,7 +896,7 @@ export function NeuralMathEngine({
                     return pts.join(' ');
                   })()}
                   fill="none"
-                  stroke="#34E8A5"
+                  stroke="#45E6A6"
                   strokeWidth="2"
                 />
               </svg>
@@ -905,8 +905,8 @@ export function NeuralMathEngine({
 
           {/* Inspected Neuron Linear Algebra Breakdown */}
           <div className="instrument-panel p-3 space-y-2">
-            <div className="flex items-center justify-between font-mono-data text-[10px]">
-              <span className="uppercase tracking-[0.15em] text-[#A7B3C7]">
+            <div className="flex items-center justify-between font-mono-data text-micro">
+              <span className="uppercase tracking-[0.14em] text-ink-2">
                 Neuron L{selectedNode.layer} · #{selectedNode.index + 1}
               </span>
               <span className="text-[#F4B956]">a = {selActivation.toFixed(3)}</span>
@@ -924,9 +924,9 @@ export function NeuralMathEngine({
             </div>
 
             {selectedNode.layer > 0 ? (
-              <div className="font-mono-data text-[10px] text-[#707D94] leading-relaxed">
+              <div className="font-mono-data text-micro text-[#707D94] leading-relaxed">
                 b = {selBias.toFixed(2)} · Top incoming weights:{' '}
-                <span className="text-[#A7B3C7]">
+                <span className="text-ink-2">
                   [
                   {selIncomingW
                     .slice(0, 4)
@@ -936,7 +936,7 @@ export function NeuralMathEngine({
                 </span>
               </div>
             ) : (
-              <div className="font-mono-data text-[10px] text-[#707D94]">
+              <div className="font-mono-data text-micro text-[#707D94]">
                 Geometric feature detector: {INPUT_FEATURE_NAMES[selectedNode.index]}
               </div>
             )}
@@ -946,8 +946,8 @@ export function NeuralMathEngine({
 
       {/* Bottom Linear Algebra Matrix Formulation Strip */}
       <div className="px-4 py-2.5 border-t hairline-rule bg-[#080C15]/95 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-[#A7B3C7]">
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#38D4FF]">
+        <div className="flex items-center gap-2 text-xs text-ink-2">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#38D4FF]">
             Matrix Form
           </span>
           <MathTex
@@ -955,7 +955,7 @@ export function NeuralMathEngine({
             className="text-sm text-[#F2F0E8]"
           />
         </div>
-        <span className="font-mono-data text-[10px] text-[#707D94]">
+        <span className="font-mono-data text-micro text-[#707D94]">
           6×8 → 8×8 → 8×4 transformations · Real gradient descent backprop
         </span>
       </div>

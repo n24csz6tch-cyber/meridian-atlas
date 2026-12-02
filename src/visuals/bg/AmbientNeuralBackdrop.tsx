@@ -56,10 +56,10 @@ const BRASS_RGB: RgbColor = { r: 184, g: 137, b: 56 }; // #B88938
 const IVORY_RGB: RgbColor = { r: 247, g: 244, b: 236 }; // #F7F4EC
 
 const COURSE_ATMOSPHERE_PALETTES: Record<CourseId, CourseAtmospherePalette> = {
-  'algebra-1': { primaryHex: '#F5C25B', secondaryHex: '#FFE29E' },
+  'algebra-1': { primaryHex: '#E89B3C', secondaryHex: '#FFE29E' },
   geometry: { primaryHex: '#46D6E8', secondaryHex: '#FFE29E' },
-  'algebra-2': { primaryHex: '#45E6A6', secondaryHex: '#FFE29E' },
-  precalculus: { primaryHex: '#C084FC', secondaryHex: '#F4C46C' },
+  'algebra-2': { primaryHex: '#5C9DFF', secondaryHex: '#FFE29E' },
+  precalculus: { primaryHex: '#B589F7', secondaryHex: '#F4C46C' },
 };
 
 function parseHexRgb(hex: string, fallback: RgbColor): RgbColor {

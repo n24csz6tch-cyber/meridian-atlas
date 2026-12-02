@@ -677,10 +677,10 @@ export function TensorRiemann3D({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: preset.accent, boxShadow: `0 0 10px ${preset.accent}` }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Tensor Riemann 3D Manifold
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             {gridN}×{gridN} = {gridN * gridN} Prisms
           </span>
         </div>
@@ -754,24 +754,24 @@ export function TensorRiemann3D({
 
           {/* Top-Left Formula & Volume Comparison Overlay */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-3 py-2 border border-[rgba(244,196,108,0.24)] space-y-0.5 max-w-[calc(100%-24px)]">
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[10px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <span style={{ color: preset.accent }} className="font-semibold uppercase">
                 {preset.label}
               </span>
-              <span className="text-[#A8B2C6]">· V_{gridN} = {riemannStats.sum.toFixed(3)}</span>
-              <span className="text-[#FFE29E]">· Exact = {preset.exactIntegral.toFixed(3)}</span>
+              <span className="text-ink-2">· V_{gridN} = {riemannStats.sum.toFixed(3)}</span>
+              <span className="text-[var(--gold-starlight)]">· Exact = {preset.exactIntegral.toFixed(3)}</span>
             </div>
-            <MathTex tex={preset.formulaTex} className="text-xs text-[#F7F4EC] block" />
+            <MathTex tex={preset.formulaTex} className="text-xs text-ink-1 block" />
           </div>
 
           {/* Hovered Prism Telemetry Pill */}
           {hoveredCell && (
-            <div className="pointer-events-none absolute top-3 right-3 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(70,214,232,0.35)] font-mono-data text-[10px] space-y-0.5 hidden sm:block">
-              <div className="text-[#46D6E8]">
+            <div className="pointer-events-none absolute top-3 right-3 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(70,214,232,0.35)] font-mono-data text-micro space-y-0.5 hidden sm:block">
+              <div className="text-viz-given">
                 Prism ({hoveredCell.i}, {hoveredCell.j}) · ({hoveredCell.x.toFixed(2)},{' '}
                 {hoveredCell.y.toFixed(2)})
               </div>
-              <div className="text-[#FFE29E]">
+              <div className="text-[var(--gold-starlight)]">
                 z = {hoveredCell.z.toFixed(3)} · ΔV = {hoveredCell.dV.toFixed(4)}
               </div>
             </div>
@@ -789,10 +789,10 @@ export function TensorRiemann3D({
                       key={id}
                       type="button"
                       onClick={() => setPresetId(id)}
-                      className={`px-2 py-1 rounded text-[10.5px] font-mono-data border transition-all ${
+                      className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
-                          ? 'text-[#060609] font-semibold'
-                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={active ? { backgroundColor: p.accent, borderColor: p.accent } : undefined}
                     >
@@ -801,14 +801,14 @@ export function TensorRiemann3D({
                   );
                 })}
               </div>
-              <span className="pointer-events-none hidden sm:inline font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+              <span className="pointer-events-none hidden sm:inline font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                 Drag to orbit · Scroll to zoom
               </span>
             </div>
           )}
 
           {!compact && (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-[10.5px] font-mono-data text-[#A8B2C6]">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-micro font-mono-data text-ink-2">
               Drag to orbit · Hover prisms to inspect ΔV · Domain {preset.domainLabel}
             </div>
           )}
@@ -816,9 +816,9 @@ export function TensorRiemann3D({
 
         {/* Full Interactive Controls & Volume Telemetry Panel */}
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
             <div className="space-y-3">
-              <div className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 Surface Function Preset
               </div>
 
@@ -871,24 +871,24 @@ export function TensorRiemann3D({
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#F4C46C' }}
                   />
-                  <div className="flex justify-between font-mono-data text-[10px] text-[#727D94]">
+                  <div className="flex justify-between font-mono-data text-micro text-ink-3">
                     <span>2×2 Coarse</span>
                     <span>10×10 Fine</span>
                   </div>
                 </label>
 
                 <div className="pt-2 border-t border-[rgba(244,196,108,0.12)] flex items-center justify-between gap-2">
-                  <span className="font-mono-data text-[10.5px] text-[#A8B2C6]">Sample Rule</span>
+                  <span className="font-mono-data text-micro text-ink-2">Sample Rule</span>
                   <div className="flex gap-1">
                     {(['midpoint', 'corner'] as SampleRule[]).map((rule) => (
                       <button
                         key={rule}
                         type="button"
                         onClick={() => setSampleRule(rule)}
-                        className={`px-2 py-0.5 rounded text-[10px] font-mono-data uppercase border ${
+                        className={`px-2 py-0.5 rounded text-micro font-mono-data uppercase border ${
                           sampleRule === rule
-                            ? 'border-[#45E6A6]/60 bg-[#45E6A6]/15 text-[#45E6A6]'
-                            : 'border-[rgba(244,196,108,0.16)] text-[#A8B2C6]'
+                            ? 'border-[#45E6A6]/60 bg-[#45E6A6]/15 text-viz-ok'
+                            : 'border-[rgba(244,196,108,0.16)] text-ink-2'
                         }`}
                       >
                         {rule}
@@ -898,16 +898,16 @@ export function TensorRiemann3D({
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-data text-[10.5px] text-[#A8B2C6]">
+                  <span className="font-mono-data text-micro text-ink-2">
                     Target Surface Mesh
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowExactSurface((s) => !s)}
-                    className={`px-2 py-0.5 rounded text-[10px] font-mono-data uppercase border ${
+                    className={`px-2 py-0.5 rounded text-micro font-mono-data uppercase border ${
                       showExactSurface
-                        ? 'border-[#FFE29E]/55 bg-[#FFE29E]/15 text-[#FFE29E]'
-                        : 'border-[rgba(244,196,108,0.16)] text-[#A8B2C6]'
+                        ? 'border-[#FFE29E]/55 bg-[#FFE29E]/15 text-[var(--gold-starlight)]'
+                        : 'border-[rgba(244,196,108,0.16)] text-ink-2'
                     }`}
                   >
                     {showExactSurface ? 'Visible' : 'Hidden'}
@@ -917,27 +917,27 @@ export function TensorRiemann3D({
             </div>
 
             {/* Exact Integral vs Riemann Sum Volume Readout */}
-            <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.2)] space-y-2.5">
-              <div className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#A8B2C6]">
+            <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.2)] space-y-2.5">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 Volume Convergence Readout
               </div>
 
               <div className="grid grid-cols-2 gap-2 font-mono-data text-xs">
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(70,214,232,0.2)]">
-                  <div className="text-[9.5px] text-[#727D94]">Riemann Sum V</div>
-                  <div className="text-[#46D6E8] font-semibold text-sm">
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(70,214,232,0.2)]">
+                  <div className="text-micro text-ink-3">Riemann Sum V</div>
+                  <div className="text-viz-given font-semibold text-sm">
                     {riemannStats.sum.toFixed(4)}
                   </div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(244,196,108,0.24)]">
-                  <div className="text-[9.5px] text-[#727D94]">Exact Integral</div>
-                  <div className="text-[#FFE29E] font-semibold text-sm">
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.24)]">
+                  <div className="text-micro text-ink-3">Exact Integral</div>
+                  <div className="text-[var(--gold-starlight)] font-semibold text-sm">
                     {preset.exactIntegral.toFixed(4)}
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-1 font-mono-data text-[10px]">
+              <div className="space-y-1 font-mono-data text-micro">
                 <div className="flex justify-between text-[#A8B2C6]">
                   <span>
                     {presetId === 'saddle'

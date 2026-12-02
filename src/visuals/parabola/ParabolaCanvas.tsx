@@ -709,12 +709,12 @@ export function ParabolaCanvas({
         <div className="px-4 py-3 border-b hairline-rule bg-[#111620] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <MathTex tex={vertexTex} className="text-base sm:text-lg text-[#EDEBE4]" />
-            <span className="text-[#6C7689] text-xs font-mono-data">≡</span>
-            <MathTex tex={standardTex} className="text-sm text-[#9CA6B8]" />
+            <span className="text-ink-3 text-xs font-mono-data">≡</span>
+            <MathTex tex={standardTex} className="text-sm text-ink-2" />
           </div>
           <div className="flex items-center gap-2">
             <span
-              className="px-2.5 py-0.5 rounded-full text-[11px] font-mono-data border"
+              className="px-2.5 py-0.5 rounded-full text-micro font-mono-data border"
               style={{
                 color: rootSummary.color,
                 borderColor: `${rootSummary.color}55`,
@@ -739,7 +739,7 @@ export function ParabolaCanvas({
           }`}
         />
         {interactive && (
-          <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0A0D12]/80 border border-[rgba(237,235,228,0.12)] text-[11px] font-mono-data text-[#9CA6B8]">
+          <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0A0D12]/80 border border-[rgba(237,235,228,0.12)] text-micro font-mono-data text-ink-2">
             Drag <span className="text-[#F9735B]">● Vertex</span> to translate · Drag{' '}
             <span className="text-[#E5A94C]">◆ Arm</span> to bend curvature
           </div>
@@ -749,21 +749,21 @@ export function ParabolaCanvas({
       {!compactTelemetry && (
         <div className="px-4 py-2.5 border-t hairline-rule bg-[#111620] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div>
-            <span className="text-[#6C7689] uppercase tracking-wider text-[10px] block">Vertex</span>
+            <span className="text-ink-3 uppercase tracking-wider text-micro block">Vertex</span>
             <span className="font-mono-data text-[#F9735B]">
               ({fmt(h)}, {fmt(k)})
             </span>
           </div>
           <div>
-            <span className="text-[#6C7689] uppercase tracking-wider text-[10px] block">Axis</span>
+            <span className="text-ink-3 uppercase tracking-wider text-micro block">Axis</span>
             <span className="font-mono-data text-[#38BDF8]">x = {fmt(h)}</span>
           </div>
           <div>
-            <span className="text-[#6C7689] uppercase tracking-wider text-[10px] block">Real Zeros</span>
+            <span className="text-ink-3 uppercase tracking-wider text-micro block">Real Zeros</span>
             <span className="font-mono-data text-[#34D399]">{rootSummary.rootsText}</span>
           </div>
           <div>
-            <span className="text-[#6C7689] uppercase tracking-wider text-[10px] block">Y-Intercept</span>
+            <span className="text-ink-3 uppercase tracking-wider text-micro block">Y-Intercept</span>
             <span className="font-mono-data text-[#EDEBE4]">(0, {fmt(a * h * h + k)})</span>
           </div>
         </div>

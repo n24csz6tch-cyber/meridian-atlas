@@ -99,7 +99,7 @@ export function LessonWarmupBanner({
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <Lightbulb className="w-4 h-4 text-[#F4C46C] shrink-0" />
-              <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]">
                 Why This Matters Now
               </span>
             </div>
@@ -108,15 +108,15 @@ export function LessonWarmupBanner({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono-data text-[#727D94] pt-2 border-t border-[#F4C46C]/12">
+          <div className="flex flex-wrap items-center gap-1.5 text-micro font-mono-data text-ink-3 pt-2 border-t border-[#F4C46C]/12">
             <span>Path:</span>
-            <span className="text-[#A8B2C6]">{guidance.prerequisiteTitle}</span>
+            <span className="text-ink-2">{guidance.prerequisiteTitle}</span>
             <span className="text-[#F4C46C]">→</span>
-            <span className="text-[#FFE29E] font-semibold">
+            <span className="text-[var(--gold-starlight)] font-semibold">
               {currentNode?.title ?? nodeId}
             </span>
             <span className="text-[#F4C46C]">→</span>
-            <span className="text-[#45E6A6]">
+            <span className="text-viz-ok">
               {nextNode ? nextNode.title : 'String 3D Frontier'}
             </span>
           </div>
@@ -136,13 +136,13 @@ export function LessonWarmupBanner({
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 shrink-0" style={{ color: course.accent }} />
                 <span
-                  className="font-mono-data text-[10.5px] uppercase tracking-[0.18em]"
+                  className="font-mono-data text-micro uppercase tracking-[0.14em]"
                   style={{ color: course.accent }}
                 >
                   1-Minute Brain Warm-Up
                 </span>
               </div>
-              <span className="font-mono-data text-[10px] text-[#727D94]">
+              <span className="font-mono-data text-micro text-ink-3">
                 No Calculator Needed
               </span>
             </div>
@@ -219,11 +219,11 @@ export function LessonWarmupBanner({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-[#F4C46C]" />
-            <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#F4C46C]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]">
               3 Key Symbols Translated Into Plain English
             </span>
           </div>
-          <span className="text-[11px] text-[#727D94]">
+          <span className="text-micro text-ink-3">
             Quick decode before you dive in
           </span>
         </div>
@@ -235,21 +235,21 @@ export function LessonWarmupBanner({
               className="instrument-panel p-3.5 space-y-2 border-[#F4C46C]/20 min-w-0"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <span className="px-2.5 py-1 rounded-lg bg-[#060609] border border-[#F4C46C]/30 text-[#FFE29E] text-xs shrink-0 max-w-[155px] overflow-x-auto no-scrollbar">
+                <span className="px-2.5 py-1 rounded-lg bg-[#060609] border border-[#F4C46C]/30 text-[var(--gold-starlight)] text-xs shrink-0 max-w-[155px] overflow-x-auto no-scrollbar">
                   <MathTex tex={sym.symbolTex} />
                 </span>
-                <span className="text-xs font-semibold text-[#F7F4EC] leading-tight">
+                <span className="text-xs font-semibold text-ink-1 leading-tight">
                   {sym.name}
                 </span>
               </div>
 
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 {sym.meaning}
               </p>
 
               <div className="rounded-lg bg-[#060609]/85 border border-[#F4C46C]/14 px-2.5 py-1.5 space-y-0.5 overflow-x-auto no-scrollbar max-w-full">
-                <MathTex tex={sym.exampleTex} className="text-[11px] text-[#46D6E8]" />
-                <p className="text-[10.5px] text-[#727D94] leading-snug">
+                <MathTex tex={sym.exampleTex} className="text-micro text-viz-given" />
+                <p className="text-micro text-ink-3 leading-snug">
                   {sym.exampleNote}
                 </p>
               </div>
@@ -328,9 +328,9 @@ export function LessonNextBridge({
         <div className="space-y-2.5 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-data text-[10.5px] uppercase tracking-[0.16em] border"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-data text-micro uppercase tracking-[0.14em] border"
               style={{
-                color: isMastered ? '#45E6A6' : course.accent,
+                color: isMastered ? 'var(--viz-ok)' : course.accent,
                 borderColor: isMastered ? 'rgba(69, 230, 166, 0.45)' : `${course.accent}50`,
                 backgroundColor: isMastered ? 'rgba(69, 230, 166, 0.14)' : `${course.accent}15`,
               }}

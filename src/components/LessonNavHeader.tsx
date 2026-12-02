@@ -43,12 +43,12 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
         >
           <Link
             to="/"
-            className="inline-flex items-center gap-1 text-[#A8B2C6] hover:text-[#FFE5A3] transition-colors"
+            className="inline-flex items-center gap-1 text-ink-2 hover:text-[var(--gold-starlight)] transition-colors"
           >
             <Home className="w-3.5 h-3.5 text-[#F4C46C]" />
             <span>Course Hub</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#727D94] shrink-0" />
+          <ChevronRight className="w-3.5 h-3.5 text-ink-3 shrink-0" />
           <Link
             to={`/course/${courseId}`}
             className="font-semibold hover:underline underline-offset-2 transition-colors"
@@ -56,20 +56,20 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
           >
             {course.title}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#727D94] shrink-0 hidden sm:inline" />
+          <ChevronRight className="w-3.5 h-3.5 text-ink-3 shrink-0 hidden sm:inline" />
           <Link
             to="/textbook"
-            className="hidden sm:inline-flex items-center gap-1 text-[#A8B2C6] hover:text-[#FFE5A3] transition-colors"
+            className="hidden sm:inline-flex items-center gap-1 text-ink-2 hover:text-[var(--gold-starlight)] transition-colors"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#F4C46C]" />
             <span>FL Textbook</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#727D94] shrink-0 hidden md:inline" />
+          <ChevronRight className="w-3.5 h-3.5 text-ink-3 shrink-0 hidden md:inline" />
           <Link
             to="/map"
-            className="hidden md:inline-flex items-center gap-1 text-[#A8B2C6] hover:text-[#46D6E8] transition-colors"
+            className="hidden md:inline-flex items-center gap-1 text-ink-2 hover:text-viz-given transition-colors"
           >
-            <Compass className="w-3.5 h-3.5 text-[#46D6E8]" />
+            <Compass className="w-3.5 h-3.5 text-viz-given" />
             <span>Constellation</span>
           </Link>
         </nav>
@@ -77,16 +77,16 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
         {/* Step K of 9 Badge + Prev / Next Arrow Buttons */}
         <div className="flex items-center gap-2 shrink-0">
           <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-data text-[10.5px] uppercase tracking-[0.14em] border"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-data text-micro uppercase tracking-[0.14em] border"
             style={{
-              color: '#FFE5A3',
+              color: 'var(--gold-starlight)',
               borderColor: 'rgba(244, 196, 108, 0.42)',
               background: 'linear-gradient(135deg, rgba(244, 196, 108, 0.16), rgba(18, 18, 29, 0.9))',
-              boxShadow: 'inset 0 1px 0 rgba(255, 229, 163, 0.18), 0 0 16px -8px rgba(244, 196, 108, 0.5)',
+              boxShadow: 'inset 0 1px 0 rgba(255, 226, 158, 0.18), 0 0 16px -8px rgba(244, 196, 108, 0.5)',
             }}
           >
             <span style={{ color: course.accent }}>{code}</span>
-            <span className="text-[#727D94]">·</span>
+            <span className="text-ink-3">·</span>
             <span>
               Step {stepNumber} of {totalSteps}
             </span>
@@ -98,7 +98,7 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
                 to={prevNode.route}
                 aria-label={`Previous lesson: ${prevNode.title}`}
                 title={`Previous: ${prevNode.code} · ${prevNode.title}`}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono-data border border-[#F4C46C]/22 bg-[#0B0B12]/90 text-[#A8B2C6] hover:text-[#FFE5A3] hover:border-[#F4C46C]/50 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-micro font-mono-data border border-[#F4C46C]/22 bg-[#0B0B12]/90 text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5 text-[#F4C46C]" />
                 <span className="hidden sm:inline">Prev</span>
@@ -106,7 +106,7 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono-data border border-[#F4C46C]/10 bg-[#050508]/60 text-[#727D94]/45 cursor-not-allowed"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-micro font-mono-data border border-[#F4C46C]/10 bg-[#050508]/60 text-[#7B869E]/45 cursor-not-allowed"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Prev</span>
@@ -118,7 +118,7 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
                 to={nextNode.route}
                 aria-label={`Next lesson: ${nextNode.title}`}
                 title={`Next: ${nextNode.code} · ${nextNode.title}`}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono-data border border-[#F4C46C]/32 bg-[#12121D]/90 text-[#FFE5A3] hover:border-[#FFE5A3]/65 hover:bg-[#F4C46C]/15 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-micro font-mono-data border border-[#F4C46C]/32 bg-[#12121D]/90 text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 hover:bg-[#F4C46C]/15 transition-colors"
               >
                 <span className="hidden sm:inline">Next</span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#F4C46C]" />
@@ -126,7 +126,7 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono-data border border-[#F4C46C]/10 bg-[#050508]/60 text-[#727D94]/45 cursor-not-allowed"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-micro font-mono-data border border-[#F4C46C]/10 bg-[#050508]/60 text-[#7B869E]/45 cursor-not-allowed"
               >
                 <span className="hidden sm:inline">Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ export function LessonNavHeader({ courseId, activeNodeId, code }: LessonNavHeade
           <a
             key={l.href}
             href={l.href}
-            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-mono-data bg-[#0B0B12]/90 border border-[#F4C46C]/16 text-[#A8B2C6] hover:text-[#FFE5A3] hover:border-[#F4C46C]/48 hover:bg-[#F4C46C]/[0.08] transition-all"
+            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-micro font-mono-data bg-[#0B0B12]/90 border border-[#F4C46C]/16 text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#F4C46C]/48 hover:bg-[#F4C46C]/[0.08] transition-all"
           >
             <span style={{ color: course.accent }}>{l.num}</span>
             <span>{l.label}</span>

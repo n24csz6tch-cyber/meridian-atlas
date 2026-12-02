@@ -177,16 +177,16 @@ export function CoursePage() {
                   className="instrument-panel p-4 flex flex-col justify-between gap-2 border-[#F4C46C]/30 hover:border-[#F4C46C]/65 transition-all group"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-data text-[10px] uppercase tracking-widest text-[#F4C46C]">
+                    <span className="font-mono-data text-micro uppercase tracking-widest text-[#F4C46C]">
                       28-Chapter Guide
                     </span>
-                    <BookOpen className="w-4 h-4 text-[#FFE29E] group-hover:scale-110 transition-transform" />
+                    <BookOpen className="w-4 h-4 text-[var(--gold-starlight)] group-hover:scale-110 transition-transform" />
                   </div>
                   <div>
-                    <p className="font-serif-editorial text-lg text-[#F7F4EC]">
+                    <p className="font-serif-editorial text-lg text-ink-1">
                       Florida B.E.S.T. Textbook Hub
                     </p>
-                    <p className="text-[11px] text-[#A8B2C6]">
+                    <p className="text-micro text-ink-2">
                       EOC benchmarks, worked proofs &amp; MTR habits
                     </p>
                   </div>
@@ -201,16 +201,16 @@ export function CoursePage() {
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-data text-[10px] uppercase tracking-widest text-[#FFE29E]">
+                    <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--gold-starlight)]">
                       Higher Math Bridge
                     </span>
                     <Orbit className="w-4 h-4 text-[#F4C46C] group-hover:rotate-45 transition-transform" />
                   </div>
                   <div>
-                    <p className="font-serif-editorial text-lg text-[#F7F4EC]">
+                    <p className="font-serif-editorial text-lg text-ink-1">
                       String Theory 3D Frontier
                     </p>
-                    <p className="text-[11px] text-[#A8B2C6]">
+                    <p className="text-micro text-ink-2">
                       See how {course.shortTitle} scales to Calabi-Yau 3D
                     </p>
                   </div>
@@ -226,11 +226,11 @@ export function CoursePage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline-rule pb-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 font-mono-data text-[11px] uppercase tracking-[0.18em] text-[#F4C46C]">
+                <div className="inline-flex items-center gap-2 font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]">
                   <Layers className="w-3.5 h-3.5" />
                   <span>Start Here · 3-Stage Guided Roadmap</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#A8B2C6]">
+                <p className="text-xs sm:text-sm text-ink-2">
                   Follow {course.title} in order without getting lost — or open the docked side hub
                   anytime for formula survival sheets and plain-English symbol help.
                 </p>
@@ -261,16 +261,16 @@ export function CoursePage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="font-mono-data text-[10.5px] uppercase tracking-wider font-semibold"
+                        className="font-mono-data text-micro uppercase tracking-wider font-semibold"
                         style={{ color: course.accent }}
                       >
                         {stage.label}
                       </span>
-                      <span className="font-mono-data text-[10px] px-2 py-0.5 rounded-full bg-[#060609] border border-[#F4C46C]/20 text-[#FFE29E]">
+                      <span className="font-mono-data text-micro px-2 py-0.5 rounded-full bg-[#060609] border border-[#F4C46C]/20 text-[var(--gold-starlight)]">
                         {stage.unitRange}
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#A8B2C6] leading-snug">{stage.summary}</p>
+                    <p className="text-[11.5px] text-ink-2 leading-snug">{stage.summary}</p>
                     <div className="space-y-1.5 pt-1">
                       {stageNodes.map((sn) => (
                         <Link
@@ -280,14 +280,14 @@ export function CoursePage() {
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <span
-                              className="font-mono-data text-[10px] shrink-0"
+                              className="font-mono-data text-micro shrink-0"
                               style={{ color: course.accent }}
                             >
                               {sn.code}
                             </span>
-                            <span className="text-[#F7F4EC] truncate">{sn.title}</span>
+                            <span className="text-ink-1 truncate">{sn.title}</span>
                           </span>
-                          <ArrowRight className="w-3 h-3 text-[#727D94] group-hover:text-[#FFE29E] shrink-0 transition-colors" />
+                          <ArrowRight className="w-3 h-3 text-ink-3 group-hover:text-[var(--gold-starlight)] shrink-0 transition-colors" />
                         </Link>
                       ))}
                     </div>
@@ -301,10 +301,10 @@ export function CoursePage() {
           <section className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="font-mono-data text-[10.5px] uppercase tracking-[0.2em] text-[#F4C46C] block">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C] block">
                   7-Layer Interactive Curriculum
                 </span>
-                <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                   All {nodes.length} Full-Year Visual Modules
                 </h2>
               </div>
@@ -347,13 +347,13 @@ export function CoursePage() {
                           >
                             {node.symbol}
                           </span>
-                          <span className="font-mono-data text-xs text-[#A8B2C6]">{node.code}</span>
+                          <span className="font-mono-data text-xs text-ink-2">{node.code}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono-data text-[10px] px-2 py-0.5 rounded-full border border-[#F4C46C]/30 bg-[#F4C46C]/10 text-[#FFE29E]">
+                          <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/30 bg-[#F4C46C]/10 text-[var(--gold-starlight)]">
                             Stage {stageMeta.stage}
                           </span>
-                          <span className="font-mono-data text-[10px] px-2 py-0.5 rounded-full uppercase border border-[#45E6A6]/35 bg-[#45E6A6]/12 text-[#45E6A6]">
+                          <span className="font-mono-data text-micro px-2 py-0.5 rounded-full uppercase border border-[#45E6A6]/35 bg-[#45E6A6]/12 text-viz-ok">
                             7 Layers
                           </span>
                         </div>
@@ -368,27 +368,27 @@ export function CoursePage() {
                       </div>
 
                       <div>
-                        <h3 className="font-serif-editorial text-xl text-[#F7F4EC]">{node.title}</h3>
-                        <p className="text-xs text-[#A8B2C6] leading-relaxed mt-1">{node.summary}</p>
+                        <h3 className="font-serif-editorial text-xl text-ink-1">{node.title}</h3>
+                        <p className="text-xs text-ink-2 leading-relaxed mt-1">{node.summary}</p>
                       </div>
 
                       {/* Clear Prerequisite Indicator */}
                       <div className="px-3 py-2 rounded-xl bg-[#060609]/80 border border-[#F4C46C]/15 space-y-1">
-                        <span className="font-mono-data text-[9.5px] uppercase tracking-wider text-[#727D94] block">
+                        <span className="font-mono-data text-micro uppercase tracking-wider text-ink-3 block">
                           Prerequisite Path
                         </span>
                         {prereqNodes.length === 0 ? (
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-data text-[#45E6A6]">
+                          <span className="inline-flex items-center gap-1.5 text-micro font-mono-data text-viz-ok">
                             Start Here · No prior {course.title} unit required
                           </span>
                         ) : (
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-[11px] text-[#A8B2C6]">Builds on:</span>
+                            <span className="text-micro text-ink-2">Builds on:</span>
                             {prereqNodes.map((pn) => (
                               <Link
                                 key={pn.id}
                                 to={pn.route}
-                                className="px-2 py-0.5 rounded-full text-[10px] font-mono-data bg-[#11131C] border border-[#F4C46C]/25 text-[#FFE29E] hover:border-[#F4C46C]/60 transition-colors"
+                                className="px-2 py-0.5 rounded-full text-micro font-mono-data bg-[#11131C] border border-[#F4C46C]/25 text-[var(--gold-starlight)] hover:border-[#F4C46C]/60 transition-colors"
                               >
                                 {pn.code} · {pn.title}
                               </Link>
@@ -398,7 +398,7 @@ export function CoursePage() {
                       </div>
 
                       <div className="instrument-panel px-3 py-2 overflow-x-auto">
-                        <MathTex tex={node.formulaTex} className="text-xs text-[#F7F4EC]" />
+                        <MathTex tex={node.formulaTex} className="text-xs text-ink-1" />
                       </div>
 
                       <div className="flex flex-wrap gap-1.5">
@@ -410,7 +410,7 @@ export function CoursePage() {
                               href={std?.sourceUrl ?? course.cpalmsUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="px-2 py-0.5 rounded-full text-[10px] font-mono-data bg-[#060609] border border-[#F4C46C]/20 text-[#A8B2C6] hover:text-[#FFE29E] hover:border-[#F4C46C]/45 transition-colors"
+                              className="px-2 py-0.5 rounded-full text-micro font-mono-data bg-[#060609] border border-[#F4C46C]/20 text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#F4C46C]/45 transition-colors"
                             >
                               {code}
                             </a>
@@ -441,7 +441,7 @@ export function CoursePage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span
-                  className="font-mono-data text-[10px] uppercase tracking-widest block"
+                  className="font-mono-data text-micro uppercase tracking-widest block"
                   style={{ color: course.accent }}
                 >
                   60fps Interactive Concept Animators ({topicTabs.length} Engines)

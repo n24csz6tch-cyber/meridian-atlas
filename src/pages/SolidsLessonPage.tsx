@@ -222,7 +222,7 @@ export function SolidsLessonPage() {
           {/* Header */}
         <header className="instrument-frame fiducial-frame p-6 sm:p-7 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-data text-[11px] uppercase tracking-[0.2em] text-[#46D6E8]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-given">
               Geometry 3D Flagship · Hinged Nets &amp; Planar Slicing
             </span>
             <div className="flex flex-wrap items-center gap-2 font-mono-data text-[11px]">
@@ -286,10 +286,10 @@ export function SolidsLessonPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] text-[#46D6E8] uppercase tracking-wider">
+                <span className="font-mono-data text-micro text-viz-given uppercase tracking-wider">
                   Right Prisms
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 01
                 </span>
               </div>
@@ -297,9 +297,9 @@ export function SolidsLessonPage() {
                 <EquationMiniVisual kind="prism-net" accent="#46D6E8" />
               </div>
               <div className="instrument-panel px-3 py-2 overflow-x-auto">
-                <MathTex tex="SA = 2B + Ph \qquad V = Bh" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="SA = 2B + Ph \qquad V = Bh" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Two congruent bases (<MathTex tex="2B" />) plus one unwrapped rectangular lateral
                 band of width <MathTex tex="P" /> (base perimeter) and height <MathTex tex="h" />.
               </p>
@@ -307,10 +307,10 @@ export function SolidsLessonPage() {
 
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] text-[#F4C46C] uppercase tracking-wider">
+                <span className="font-mono-data text-micro text-[var(--gold-champagne)] uppercase tracking-wider">
                   Regular Pyramids &amp; Slant Height
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 02
                 </span>
               </div>
@@ -321,10 +321,10 @@ export function SolidsLessonPage() {
                 <MathTex
                   tex="SA = B + \tfrac{1}{2}Pl \qquad V = \tfrac{1}{3}Bh"
                   displayMode
-                  className="text-[#F7F4EC]"
+                  className="text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Lateral triangles taper to an apex along slant height{' '}
                 <MathTex tex="l = \sqrt{h^2 + a^2}" />, while volume occupies one-third of its
                 parent prism.
@@ -333,10 +333,10 @@ export function SolidsLessonPage() {
 
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] text-[#45E6A6] uppercase tracking-wider">
+                <span className="font-mono-data text-micro text-viz-ok uppercase tracking-wider">
                   Cylinders &amp; Scaling Laws
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 03
                 </span>
               </div>
@@ -347,10 +347,10 @@ export function SolidsLessonPage() {
                 <MathTex
                   tex="SA' = k^2 SA \qquad V' = k^3 V"
                   displayMode
-                  className="text-[#F7F4EC]"
+                  className="text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Dilating linear dimensions by <MathTex tex="k" /> scales 2D net area by{' '}
                 <MathTex tex="k^2" /> and 3D volume by <MathTex tex="k^3" />.
               </p>
@@ -361,7 +361,7 @@ export function SolidsLessonPage() {
           <div className="instrument-frame p-5 sm:p-6 space-y-4 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1 min-w-0">
-                <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#46D6E8] block">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-given block">
                   360° Revolving Solid Explorer · Geometry to Disk-Method Calculus
                 </span>
                 <h3 className="font-serif-editorial text-xl sm:text-2xl text-[#F7F4EC]">
@@ -764,26 +764,26 @@ export function SolidsLessonPage() {
 
             <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="instrument-panel p-4">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Beam Slant (l)
                 </span>
-                <span className="font-mono-data text-xl text-[#45E6A6]">
+                <span className="font-mono-data text-xl text-viz-ok">
                   {atriumSlant.toFixed(1)} m
                 </span>
               </div>
               <div className="instrument-panel p-4 border-[#46D6E8]/35">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Glass Cladding (L)
                 </span>
-                <span className="font-mono-data text-xl text-[#46D6E8]">
+                <span className="font-mono-data text-xl text-viz-given">
                   {atriumGlass.toFixed(0)} m²
                 </span>
               </div>
               <div className="instrument-panel p-4">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   HVAC Volume (V)
                 </span>
-                <span className="font-mono-data text-xl text-[#FFE29E]">
+                <span className="font-mono-data text-xl text-[var(--gold-starlight)]">
                   {atriumVol.toFixed(0)} m³
                 </span>
               </div>
@@ -795,19 +795,19 @@ export function SolidsLessonPage() {
         <section id="layer-7" className="instrument-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#46D6E8]">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-viz-given">
                 Layer 07 · Verified Standards &amp; Official Sources
               </span>
-              <h2 className="font-serif-editorial text-2xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl text-ink-1">
                 Florida B.E.S.T. / CPALMS Alignment
               </h2>
-              <p className="text-xs text-[#A8B2C6] mt-1">
+              <p className="text-xs text-ink-2 mt-1">
                 Geometry Course Code{' '}
                 <a
                   href={FLDOE_SOURCES.cpalmsGeom.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#46D6E8] underline underline-offset-2"
+                  className="text-viz-given underline underline-offset-2"
                 >
                   1206310 (CPALMS)
                 </a>{' '}
@@ -816,7 +816,7 @@ export function SolidsLessonPage() {
                   href={FLDOE_SOURCES.bestPdf.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#F7F4EC] underline underline-offset-2"
+                  className="text-ink-1 underline underline-offset-2"
                 >
                   FLDOE B.E.S.T. Mathematics PDF
                 </a>{' '}
@@ -825,9 +825,9 @@ export function SolidsLessonPage() {
             </div>
             <Link
               to="/textbook"
-              className="inline-flex items-center gap-1.5 font-mono-data text-[11px] text-[#FFE29E] hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono-data text-micro text-[var(--gold-starlight)] hover:underline"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#F4C46C]" /> View in FL Textbook Hub
+              <BookOpen className="w-3.5 h-3.5 text-[var(--gold-champagne)]" /> View in FL Textbook Hub
             </Link>
           </div>
 
@@ -838,19 +838,19 @@ export function SolidsLessonPage() {
               return (
                 <div key={code} className="instrument-panel p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-data text-xs text-[#46D6E8]">{std.code}</span>
+                    <span className="font-mono-data text-xs text-viz-given">{std.code}</span>
                     <a
                       href={std.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-data text-[11px] text-[#A8B2C6] hover:text-[#FFE29E]"
+                      className="inline-flex items-center gap-1 font-mono-data text-micro text-ink-2 hover:text-[var(--gold-starlight)]"
                     >
                       CPALMS <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-xs text-[#F7F4EC] leading-relaxed">{std.description}</p>
+                  <p className="text-xs text-ink-1 leading-relaxed">{std.description}</p>
                   {std.clarification && (
-                    <p className="text-[11px] text-[#727D94] leading-snug">{std.clarification}</p>
+                    <p className="text-micro text-ink-3 leading-snug">{std.clarification}</p>
                   )}
                 </div>
               );
@@ -859,11 +859,11 @@ export function SolidsLessonPage() {
 
           {nextBridgeNode && (
             <div className="pt-4 border-t hairline-rule flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#A8B2C6]">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+              <div className="text-xs text-ink-2">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Advance Into Algebra 2 Sequence
                 </span>
-                <strong className="text-[#F7F4EC] font-serif-editorial text-lg">
+                <strong className="text-ink-1 font-serif-editorial text-lg">
                   {nextBridgeNode.code} · {nextBridgeNode.title}
                 </strong>
               </div>

@@ -917,10 +917,10 @@ export function VectorFlowField3D(props?: {
               boxShadow: `0 0 10px ${preset.accent}`,
             }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Vector Flow Field 3D
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             {density.toLocaleString()} Particles
           </span>
         </div>
@@ -929,10 +929,10 @@ export function VectorFlowField3D(props?: {
           <button
             type="button"
             onClick={() => setShowArrows((v) => !v)}
-            className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[10.5px] font-mono-data border transition-colors ${
+            className={`inline-flex items-center gap-1 px-2 py-1 rounded text-micro font-mono-data border transition-colors ${
               showArrows
-                ? 'border-[#46D6E8]/55 text-[#46D6E8] bg-[#46D6E8]/12'
-                : 'border-[rgba(244,196,108,0.18)] bg-[#11131C] text-[#A8B2C6]'
+                ? 'border-[#46D6E8]/55 text-viz-given bg-[#46D6E8]/12'
+                : 'border-[rgba(244,196,108,0.18)] bg-[var(--bg-panel)] text-ink-2'
             }`}
           >
             <Compass className="w-3 h-3" />
@@ -943,10 +943,10 @@ export function VectorFlowField3D(props?: {
             <button
               type="button"
               onClick={() => setAutoOrbit((s) => !s)}
-              className={`px-2 py-1 rounded text-[10.5px] font-mono-data border transition-colors ${
+              className={`px-2 py-1 rounded text-micro font-mono-data border transition-colors ${
                 autoOrbit
-                  ? 'border-[#F4C46C]/50 text-[#FFE29E] bg-[#F4C46C]/15'
-                  : 'border-[rgba(244,196,108,0.18)] bg-[#11131C] text-[#A8B2C6]'
+                  ? 'border-[#F4C46C]/50 text-[var(--gold-starlight)] bg-[#F4C46C]/15'
+                  : 'border-[rgba(244,196,108,0.18)] bg-[var(--bg-panel)] text-ink-2'
               }`}
             >
               {autoOrbit ? 'Orbit: Auto' : 'Orbit: Free'}
@@ -957,10 +957,10 @@ export function VectorFlowField3D(props?: {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause flow field' : 'Play flow field'}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10.5px] font-mono-data border transition-colors ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-micro font-mono-data border transition-colors ${
               playing
-                ? 'border-[#45E6A6]/50 text-[#45E6A6] bg-[#45E6A6]/12'
-                : 'border-[#F4C46C]/50 text-[#FFE29E] bg-[#F4C46C]/15'
+                ? 'border-[#45E6A6]/50 text-viz-ok bg-[#45E6A6]/12'
+                : 'border-[#F4C46C]/50 text-[var(--gold-starlight)] bg-[#F4C46C]/15'
             }`}
           >
             {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -1007,15 +1007,15 @@ export function VectorFlowField3D(props?: {
 
           {/* Top-Left Live Field Formula Overlay */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-2.5 sm:px-3 py-2 border border-[rgba(244,196,108,0.24)] space-y-1 max-w-[calc(100%-24px)]">
-            <div className="flex flex-wrap items-center gap-1.5 font-mono-data text-[10px]">
+            <div className="flex flex-wrap items-center gap-1.5 font-mono-data text-micro">
               <span style={{ color: preset.accent }} className="font-semibold uppercase">
                 {preset.label}
               </span>
-              <span className="text-[#A8B2C6]">· k = {curl.toFixed(2)}</span>
-              <span className="hidden sm:inline text-[#FFE29E]">· {speed.toFixed(1)}× speed</span>
+              <span className="text-ink-2">· k = {curl.toFixed(2)}</span>
+              <span className="hidden sm:inline text-[var(--gold-starlight)]">· {speed.toFixed(1)}× speed</span>
             </div>
             <div className="overflow-x-auto max-w-full">
-              <MathTex tex={preset.formulaTex} className="text-[11px] sm:text-xs text-[#F7F4EC]" />
+              <MathTex tex={preset.formulaTex} className="text-micro sm:text-xs text-ink-1" />
             </div>
           </div>
 
@@ -1031,10 +1031,10 @@ export function VectorFlowField3D(props?: {
                       key={id}
                       type="button"
                       onClick={() => setPresetId(id)}
-                      className={`px-2 py-1 rounded text-[10px] font-mono-data border transition-all ${
+                      className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
-                          ? 'text-[#050508] font-semibold'
-                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={
                         active ? { backgroundColor: p.accent, borderColor: p.accent } : undefined
@@ -1045,12 +1045,12 @@ export function VectorFlowField3D(props?: {
                   );
                 })}
               </div>
-              <span className="pointer-events-none hidden sm:inline font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+              <span className="pointer-events-none hidden sm:inline font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                 Drag to orbit · Scroll to zoom
               </span>
             </div>
           ) : (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 sm:right-auto px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-[10px] sm:text-[10.5px] font-mono-data text-[#A8B2C6] truncate">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 sm:right-auto px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-micro font-mono-data text-ink-2 truncate">
               Drag to orbit · Scroll to zoom · Velocity arrows steer all {density.toLocaleString()} glowing particles
             </div>
           )}
@@ -1058,9 +1058,9 @@ export function VectorFlowField3D(props?: {
 
         {/* Full Controls & Intuition Panel */}
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
             <div className="space-y-3 min-w-0">
-              <div className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 3D Vector Field Preset
               </div>
 
@@ -1147,7 +1147,7 @@ export function VectorFlowField3D(props?: {
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#45E6A6' }}
                   />
-                  <div className="flex justify-between font-mono-data text-[10px] text-[#727D94]">
+                  <div className="flex justify-between font-mono-data text-micro text-ink-3">
                     <span>800 sparse</span>
                     <span>2,400 dense</span>
                   </div>
@@ -1156,13 +1156,13 @@ export function VectorFlowField3D(props?: {
             </div>
 
             {/* Plain-English Intuition + Sample Arrow Readout */}
-            <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.2)] space-y-2 min-w-0">
-              <div className="flex items-center justify-between gap-2 font-mono-data text-[10px] uppercase tracking-[0.14em] text-[#F4C46C]">
+            <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.2)] space-y-2 min-w-0">
+              <div className="flex items-center justify-between gap-2 font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 <span>How Arrows Steer Particles</span>
-                <span className="text-[#46D6E8]">|v| = {probeVector.mag.toFixed(2)}</span>
+                <span className="text-viz-given">|v| = {probeVector.mag.toFixed(2)}</span>
               </div>
-              <p className="text-xs leading-relaxed text-[#A8B2C6]">{preset.intuition}</p>
-              <div className="pt-1.5 border-t border-[rgba(244,196,108,0.12)] font-mono-data text-[10.5px] text-[#FFE29E] overflow-x-auto">
+              <p className="text-xs leading-relaxed text-ink-2">{preset.intuition}</p>
+              <div className="pt-1.5 border-t border-[rgba(244,196,108,0.12)] font-mono-data text-micro text-[var(--gold-starlight)] overflow-x-auto">
                 F({preset.probePoint.join(', ')}) = ⟨{probeVector.x.toFixed(2)},{' '}
                 {probeVector.y.toFixed(2)}, {probeVector.z.toFixed(2)}⟩
               </div>

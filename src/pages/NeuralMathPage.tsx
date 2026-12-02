@@ -101,22 +101,22 @@ export function NeuralMathPage() {
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#F4C46C]/45 bg-[#F4C46C]/12 text-[11px] font-mono-data text-[#FFE29E]">
-              <Network className="w-3.5 h-3.5 text-[#F4C46C]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#F4C46C]/45 bg-[#F4C46C]/12 text-micro font-mono-data text-[var(--gold-starlight)]">
+              <Network className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
               AUREA Observatory · Harmonic Spine, Neural Matrices &amp; Field Dynamics
             </div>
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.2em] text-[#B88938]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#B88938]">
               A2-06 · Flagship Synthesis Lab
             </span>
           </div>
 
-          <h1 className="font-serif-editorial text-3xl sm:text-5xl text-[#F7F4EC] leading-tight max-w-4xl">
+          <h1 className="font-serif-editorial text-3xl sm:text-5xl text-ink-1 leading-tight max-w-4xl">
             How High School Math Powers{' '}
-            <em className="italic text-[#F4C46C]">Neural Networks</em> &amp;{' '}
-            <em className="italic text-[#FFE29E]">Harmonic Fields</em>
+            <em className="italic text-[var(--gold-champagne)]">Neural Networks</em> &amp;{' '}
+            <em className="italic text-[var(--gold-starlight)]">Harmonic Fields</em>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#A8B2C6] leading-relaxed max-w-3xl">
+          <p className="text-sm sm:text-base text-ink-2 leading-relaxed max-w-3xl">
             Trace 24 mathematical foundations converging through the Golden Harmonic Spine, train a
             real backpropagation neural network on a 5×5 matrix pad, and explore continuous curl
             vortices, strange attractors, and Fourier phasor synthesis inside one live observatory.
@@ -127,14 +127,14 @@ export function NeuralMathPage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[rgba(244,196,108,0.17)] pb-3">
             <div>
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.2em] text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 Observatory Instrument 01 · Harmonic Coupling Spine
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 The Golden Harmonic Spine — 24 Foundations to Frontier Synthesis
               </h2>
             </div>
-            <span className="font-mono-data text-[11px] text-[#A8B2C6]">
+            <span className="font-mono-data text-micro text-ink-2">
               Hover or click any filament node to trace live coupling
             </span>
           </div>
@@ -146,14 +146,14 @@ export function NeuralMathPage() {
         <section id="layer-1" className="space-y-6 scroll-mt-24">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[rgba(244,196,108,0.17)] pb-3">
             <div>
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.2em] text-[#45E6A6]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-ok">
                 Observatory Instrument 02 · Matrix Layer Engine
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Interactive [6 → 8 → 8 → 4] Neural Matrix &amp; Backprop Lab
               </h2>
             </div>
-            <span className="font-mono-data text-[11px] text-[#FFE29E]">
+            <span className="font-mono-data text-micro text-[var(--gold-starlight)]">
               Every synapse is a real weight matrix entry
             </span>
           </div>
@@ -170,21 +170,21 @@ export function NeuralMathPage() {
               className="rounded-2xl p-5 space-y-3 bg-[#0B0C12]/90 border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
             >
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#46D6E8]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-given">
                 01 · Forward Matrix Composition
               </span>
-              <h3 className="font-serif-editorial text-xl text-[#F7F4EC]">
+              <h3 className="font-serif-editorial text-xl text-ink-1">
                 Weighted Space Warping
               </h3>
               <EquationMiniVisual kind="neural-layer" accent="#46D6E8" caption="Layered Synapses" />
-              <div className="rounded-lg bg-[#11131C] border border-[rgba(244,196,108,0.14)] px-2.5 py-2 overflow-x-auto">
+              <div className="rounded-lg bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.14)] px-2.5 py-2 overflow-x-auto">
                 <MathTex
                   tex="\mathbf{a}^{(l)} = \sigma\!\left(\mathbf{W}^{(l)}\mathbf{a}^{(l-1)} + \mathbf{b}^{(l)}\right)"
                   displayMode
-                  className="text-[#F7F4EC]"
+                  className="text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Cyan edges carry positive weights amplifying a pattern; coral edges carry negative
                 weights inhibiting competing classes.
               </p>
@@ -194,22 +194,22 @@ export function NeuralMathPage() {
               className="rounded-2xl p-5 space-y-3 bg-[#0B0C12]/90 border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
             >
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#45E6A6]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-ok">
                 02 · Nonlinear Activation Thresholds
               </span>
-              <h3 className="font-serif-editorial text-xl text-[#F7F4EC]">
+              <h3 className="font-serif-editorial text-xl text-ink-1">
                 Breaking Pure Linearity
               </h3>
               <EquationMiniVisual kind="activation-relu" accent="#45E6A6" caption="Nonlinear Bend" />
-              <div className="rounded-lg bg-[#11131C] border border-[rgba(244,196,108,0.14)] px-2.5 py-2 overflow-x-auto">
+              <div className="rounded-lg bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.14)] px-2.5 py-2 overflow-x-auto">
                 <MathTex
                   tex="\sigma(z) = \dfrac{1}{1 + e^{-z}}, \qquad \tanh(z) = \dfrac{e^z - e^{-z}}{e^z + e^{-z}}"
                   displayMode
-                  className="text-[#F7F4EC]"
+                  className="text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
-                Without <code className="text-[#45E6A6]">σ(z)</code>, stacking layers collapses
+              <p className="text-xs text-ink-2 leading-relaxed">
+                Without <code className="text-viz-ok">σ(z)</code>, stacking layers collapses
                 into a single linear matrix. Nonlinear curves bend decision boundaries around
                 complex shapes.
               </p>
@@ -219,22 +219,22 @@ export function NeuralMathPage() {
               className="rounded-2xl p-5 space-y-3 bg-[#0B0C12]/90 border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
             >
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-champagne)]">
                 03 · Backpropagation Gradient Descent
               </span>
-              <h3 className="font-serif-editorial text-xl text-[#F7F4EC]">
+              <h3 className="font-serif-editorial text-xl text-ink-1">
                 Chain-Rule Error Flow
               </h3>
               <EquationMiniVisual kind="secant-to-tangent" accent="#F4C46C" caption="Slope Descent" />
-              <div className="rounded-lg bg-[#11131C] border border-[rgba(244,196,108,0.14)] px-2.5 py-2 overflow-x-auto">
+              <div className="rounded-lg bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.14)] px-2.5 py-2 overflow-x-auto">
                 <MathTex
                   tex="\Delta W^{(l)}_{ji} = -\eta\,\delta^{(l)}_j\,a^{(l-1)}_i"
                   displayMode
-                  className="text-[#F7F4EC]"
+                  className="text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
-                Click <strong className="text-[#FFE29E]">Train 25 Epochs</strong> to watch gradient
+              <p className="text-xs text-ink-2 leading-relaxed">
+                Click <strong className="text-[var(--gold-starlight)]">Train 25 Epochs</strong> to watch gradient
                 descent nudge weights across all three transformations until classification locks
                 on target.
               </p>
@@ -246,14 +246,14 @@ export function NeuralMathPage() {
         <section className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[rgba(244,196,108,0.17)] pb-3">
             <div>
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.2em] text-[#FFE29E]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
                 Observatory Instrument 03 · Continuous Dynamical Systems
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Vortex Streams, Strange Attractors &amp; Fourier Epicycles
               </h2>
             </div>
-            <Orbit className="w-5 h-5 text-[#F4C46C]" />
+            <Orbit className="w-5 h-5 text-[var(--gold-champagne)]" />
           </div>
 
           <MathVortexCanvas />
@@ -263,17 +263,17 @@ export function NeuralMathPage() {
               className="rounded-xl p-4 space-y-2 bg-[#11131C]/90 border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
             >
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-champagne)]">
                 Curl &amp; Divergence
               </span>
               <MathTex
                 tex="\nabla \times \mathbf{F} = \left(\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right)\hat{\mathbf{k}} = 2\omega\,\hat{\mathbf{k}}"
                 displayMode
-                className="text-xs text-[#F7F4EC]"
+                className="text-xs text-ink-1"
               />
-              <p className="text-xs text-[#A8B2C6]">
-                Curl <code className="text-[#FFE29E]">Ω</code> governs microscopic spin rate;
-                eigenvalue real part <code className="text-[#FF8563]">λ</code> switches sinks to
+              <p className="text-xs text-ink-2">
+                Curl <code className="text-[var(--gold-starlight)]">Ω</code> governs microscopic spin rate;
+                eigenvalue real part <code className="text-viz-error">λ</code> switches sinks to
                 unstable outward sources.
               </p>
             </div>
@@ -282,15 +282,15 @@ export function NeuralMathPage() {
               className="rounded-xl p-4 space-y-2 bg-[#11131C]/90 border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
             >
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#FFE29E]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-starlight)]">
                 Lorenz Chaos Divergences
               </span>
               <MathTex
                 tex="\|\mathbf{r}_1(t) - \mathbf{r}_2(t)\| \approx \delta_0\,e^{\lambda_L t}"
                 displayMode
-                className="text-xs text-[#F7F4EC]"
+                className="text-xs text-ink-1"
               />
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Two orbits differing by just 0.002 stay bounded inside the double lobe yet separate
                 exponentially onto opposite butterfly wings.
               </p>
@@ -300,15 +300,15 @@ export function NeuralMathPage() {
               className="rounded-xl p-4 space-y-2 bg-[#11131C]/90 border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
             >
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#45E6A6]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-ok">
                 Complex Fourier Series
               </span>
               <MathTex
                 tex="c_n = \frac{1}{2\pi}\int_0^{2\pi} z(t)\,e^{-int}\,dt"
                 displayMode
-                className="text-xs text-[#F7F4EC]"
+                className="text-xs text-ink-1"
               />
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Every closed plane shape decomposes into orthogonal circular phasors rotating at
                 integer multiples of fundamental frequency.
               </p>
@@ -320,11 +320,11 @@ export function NeuralMathPage() {
         <section className="space-y-5 min-w-0">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[rgba(244,196,108,0.17)] pb-3">
             <div className="min-w-0 space-y-1">
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.2em] text-[#F4C46C] flex items-center gap-1.5">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" />
                 Observatory Instrument 04 · 5-Tab Linear Algebra, Flow &amp; Dataflow Studio
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 3D Matrix Space Warps, Vector Flow Fields &amp; Tensor Manifolds
               </h2>
             </div>
@@ -343,10 +343,10 @@ export function NeuralMathPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setDriveTab(tab.id)}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-mono-data border transition-all ${
+                    className={`px-3 py-1.5 rounded-full text-micro font-mono-data border transition-all ${
                       active
-                        ? 'text-[#060609] font-semibold'
-                        : 'bg-[#0B0C12] text-[#A8B2C6] border-[rgba(244,196,108,0.18)] hover:text-[#F7F4EC]'
+                        ? 'text-[var(--bg-void)] font-semibold'
+                        : 'bg-[var(--bg-surface)] text-ink-2 border-[rgba(244,196,108,0.18)] hover:text-ink-1'
                     }`}
                     style={
                       active
@@ -371,17 +371,17 @@ export function NeuralMathPage() {
           >
             <div className="space-y-1 min-w-0">
               <span
-                className="font-mono-data text-[10px] uppercase tracking-[0.18em] block"
+                className="font-mono-data text-micro uppercase tracking-[0.14em] block"
                 style={{ color: activeDriveMeta.accent }}
               >
                 {activeDriveMeta.badge}
               </span>
-              <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                 {activeDriveMeta.summary}
               </p>
             </div>
             <div className="rounded-xl bg-[#060609]/90 border border-[#F4C46C]/20 px-3 py-2 overflow-x-auto max-w-full shrink-0">
-              <MathTex tex={activeDriveMeta.formulaTex} className="text-xs text-[#FFE29E]" />
+              <MathTex tex={activeDriveMeta.formulaTex} className="text-xs text-[var(--gold-starlight)]" />
             </div>
           </div>
 
@@ -425,35 +425,35 @@ export function NeuralMathPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
             <div className="aurea-glass-card aurea-sheen-card p-4 space-y-2 min-w-0">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#FFE29E]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-starlight)]">
                 A · Matrix Basis Columns &amp; Determinant Volume
               </span>
               <div className="overflow-x-auto max-w-full">
                 <MathTex
                   tex="A = \begin{bmatrix} | & | & | \\ T(\hat{\mathbf{i}}) & T(\hat{\mathbf{j}}) & T(\hat{\mathbf{k}}) \\ | & | & | \end{bmatrix}, \quad V' = |\det(A)| \cdot V"
                   displayMode
-                  className="text-xs text-[#F7F4EC]"
+                  className="text-xs text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
-                Every column of <code className="text-[#FFE29E]">A</code> tells you where one unit
-                axis arrow lands in 3D space. When <code className="text-[#FF8563]">det(A) &lt; 0</code>,
+              <p className="text-xs text-ink-2 leading-relaxed">
+                Every column of <code className="text-[var(--gold-starlight)]">A</code> tells you where one unit
+                axis arrow lands in 3D space. When <code className="text-viz-error">det(A) &lt; 0</code>,
                 space flips inside-out like a mirror.
               </p>
             </div>
 
             <div className="aurea-glass-card aurea-sheen-card p-4 space-y-2 min-w-0">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#46D6E8]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-given">
                 B · 3D Vector Fields, Curl &amp; Streamline Integration
               </span>
               <div className="overflow-x-auto max-w-full">
                 <MathTex
                   tex="\mathbf{v}(\mathbf{r}) = \mathbf{F}(x,y,z), \quad \mathbf{r}_{n+1} = \mathbf{r}_n + \mathbf{F}\!\left(\mathbf{r}_n + \tfrac{\Delta t}{2}\mathbf{F}(\mathbf{r}_n)\right)\Delta t"
                   displayMode
-                  className="text-xs text-[#F7F4EC]"
+                  className="text-xs text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Neural gradient flows and fluid vortices obey the same 3D vector calculus: follow
                 local velocity arrows step by step via Runge–Kutta streamlines to trace whole orbits.
               </p>
@@ -462,49 +462,49 @@ export function NeuralMathPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 min-w-0">
             <div className="aurea-glass-card aurea-sheen-card p-4 space-y-2 min-w-0">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-champagne)]">
                 01 · Layered Algebraic Neurons
               </span>
               <div className="overflow-x-auto max-w-full">
                 <MathTex
                   tex="f(x) = (ax + b)^2 \;\Longleftrightarrow\; \text{Linear} \to \text{Nonlinear}"
                   displayMode
-                  className="text-xs text-[#F7F4EC]"
+                  className="text-xs text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
-                Just like a single neuron, the pipeline scales input <code className="text-[#46D6E8]">ax + b</code> first and bends it with a nonlinear curve second.
+              <p className="text-xs text-ink-2 leading-relaxed">
+                Just like a single neuron, the pipeline scales input <code className="text-viz-given">ax + b</code> first and bends it with a nonlinear curve second.
               </p>
             </div>
 
             <div className="aurea-glass-card aurea-sheen-card p-4 space-y-2 min-w-0">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#45E6A6]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-ok">
                 02 · Empirical Confidence &amp; MSE Loss
               </span>
               <div className="overflow-x-auto max-w-full">
                 <MathTex
                   tex="\text{MSE} = \frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2, \quad \pm 2\sigma \approx 95\%"
                   displayMode
-                  className="text-xs text-[#F7F4EC]"
+                  className="text-xs text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
-                Training minimizes squared residuals while the <code className="text-[#45E6A6]">1σ / 2σ / 3σ</code> ribbons visualize natural prediction spread.
+              <p className="text-xs text-ink-2 leading-relaxed">
+                Training minimizes squared residuals while the <code className="text-viz-ok">1σ / 2σ / 3σ</code> ribbons visualize natural prediction spread.
               </p>
             </div>
 
             <div className="aurea-glass-card aurea-sheen-card p-4 space-y-2 min-w-0">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#46D6E8]">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-given">
                 03 · Tensor Grids &amp; Volume Integrals
               </span>
               <div className="overflow-x-auto max-w-full">
                 <MathTex
                   tex="V_N = \sum_{i,j=1}^N f(x_i,y_j)\,\Delta A \to \iint_D f\,dA"
                   displayMode
-                  className="text-xs text-[#F7F4EC]"
+                  className="text-xs text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Discrete 3D tensor prisms approximate continuous curved manifolds—bridging matrix grids directly to multivariable calculus.
               </p>
             </div>
@@ -517,7 +517,7 @@ export function NeuralMathPage() {
           style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#45E6A6]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--course-algebra-2)]">
               Layer 7 · Verified Florida B.E.S.T. Matrix Alignment
             </span>
             <div className="flex flex-wrap items-center gap-2">

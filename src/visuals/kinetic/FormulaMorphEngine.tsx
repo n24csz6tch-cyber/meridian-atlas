@@ -660,10 +660,10 @@ function LogMirrorDiagram({
   return (
     <div className="p-3 rounded-xl bg-[#11131C] border border-[rgba(69,230,166,0.22)] space-y-2.5 min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[#45E6A6]">
+        <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-ok">
           Exponential ↔ Log Mirror
         </span>
-        <span className="font-mono-data text-[10px] text-[#A8B2C6]">
+        <span className="font-mono-data text-micro text-ink-2">
           {base.toFixed(1)}
           <sup>{yLog.toFixed(2)}</sup> = {inputX.toFixed(1)} ⇔ log<sub>{base.toFixed(1)}</sub>({inputX.toFixed(1)}) ={' '}
           <span className="text-[#5CEFB3] font-semibold">{yLog.toFixed(2)}</span>
@@ -744,7 +744,7 @@ function LogMirrorDiagram({
             />
           </label>
 
-          <div className="font-mono-data text-[10px] text-[#A8B2C6] leading-snug">
+          <div className="font-mono-data text-micro text-ink-2 leading-snug">
             Notice how flipping <span className="text-[#FFE29E]">({yLog.toFixed(1)}, {inputX.toFixed(1)})</span> over{' '}
             <span className="text-[#F4C46C]">y=x</span> lands straight on{' '}
             <span className="text-[#67E3F3]">({inputX.toFixed(1)}, {yLog.toFixed(1)})</span>!
@@ -840,10 +840,10 @@ export function FormulaMorphEngine({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: spec.accent, boxShadow: `0 0 10px ${spec.accent}` }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Kinetic Algebra Morph Stage
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             {clampedStepIdx + 1} / {steps.length}
           </span>
         </div>
@@ -907,15 +907,15 @@ export function FormulaMorphEngine({
           })}
         </div>
 
-        <span className="hidden md:inline font-mono-data text-[10px] text-[#727D94]">
+        <span className="hidden md:inline font-mono-data text-micro text-ink-3">
           {spec.subtitle}
         </span>
       </div>
 
       {/* Kinetic Equation Stage */}
-      <div className="p-4 sm:p-6 space-y-4 bg-[#060609] min-w-0">
+      <div className="p-4 sm:p-6 space-y-4 bg-[var(--bg-void)] min-w-0">
         <div className="relative rounded-2xl border border-[rgba(244,196,108,0.22)] bg-[radial-gradient(ellipse_at_center,rgba(244,196,108,0.08)_0%,rgba(6,6,9,0.98)_72%)] px-3 sm:px-6 py-6 sm:py-9 flex flex-col items-center justify-center min-h-[144px] sm:min-h-[176px] min-w-0 overflow-x-auto">
-          <div className="absolute top-2.5 left-3 flex items-center gap-1.5 font-mono-data text-[10px] text-[#F4C46C]">
+          <div className="absolute top-2.5 left-3 flex items-center gap-1.5 font-mono-data text-micro text-[var(--gold-champagne)]">
             <Sparkles className="w-3 h-3" />
             <span>{activeStep.badge} · {activeStep.label}</span>
           </div>
@@ -989,8 +989,8 @@ export function FormulaMorphEngine({
                   />
                   {!compact && (
                     <span
-                      className={`hidden sm:block font-mono-data text-[9px] truncate max-w-full ${
-                        isCurrent ? 'text-[#FFE29E]' : 'text-[#727D94] group-hover:text-[#A8B2C6]'
+                      className={`hidden sm:block font-mono-data text-micro truncate max-w-full ${
+                        isCurrent ? 'text-[var(--gold-starlight)]' : 'text-ink-3 group-hover:text-ink-2'
                       }`}
                     >
                       {step.label}
@@ -1006,17 +1006,17 @@ export function FormulaMorphEngine({
             onClick={goNext}
             disabled={clampedStepIdx === steps.length - 1}
             aria-label="Next step"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono-data border border-[rgba(244,196,108,0.2)] bg-[#11131C] text-[#F7F4EC] disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#F4C46C]/50"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono-data border border-[rgba(244,196,108,0.2)] bg-[var(--bg-panel)] text-ink-1 disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#F4C46C]/50"
           >
             <span>Next</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[#F4C46C]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
           </button>
         </div>
 
         {/* What Just Moved & Why Caption */}
-        <div className="p-3.5 rounded-xl bg-[#0B0C12] border border-[rgba(244,196,108,0.18)] space-y-1 min-w-0">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.18)] space-y-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[#F4C46C]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
               What Just Moved &amp; Why · {activeStep.whyTitle}
             </span>
           </div>

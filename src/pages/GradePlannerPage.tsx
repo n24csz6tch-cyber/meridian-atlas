@@ -43,7 +43,7 @@ const TEMPLATES: Record<string, { label: string; rows: GradeCategory[] }> = {
   },
 };
 
-const SEGMENT_COLORS = ['#F5C25B', '#46D6E8', '#45E6A6', '#FF8563', '#FFE29E', '#B88938'];
+const SEGMENT_COLORS = ['#E89B3C', '#46D6E8', '#45E6A6', '#FF8563', '#FFE29E', '#B589F7'];
 
 export function GradePlannerPage() {
   const [selectedCourse, setSelectedCourse] = useState<CourseId>('algebra-1');
@@ -257,7 +257,7 @@ export function GradePlannerPage() {
                   );
                 })}
               </div>
-              <div className="flex flex-wrap gap-3 font-mono-data text-[10px] text-[#A8B2C6]">
+              <div className="flex flex-wrap gap-3 font-mono-data text-micro text-ink-2">
                 {rows.map((row, i) => (
                   <span key={row.id} className="inline-flex items-center gap-1.5">
                     <span
@@ -277,7 +277,7 @@ export function GradePlannerPage() {
                   className="instrument-panel p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
                 >
                   <div className="sm:col-span-5">
-                    <label className="flex items-center gap-1.5 font-mono-data text-[9px] uppercase text-[#727D94] mb-1">
+                    <label className="flex items-center gap-1.5 font-mono-data text-micro uppercase text-ink-3 mb-1">
                       <span
                         className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: SEGMENT_COLORS[i % SEGMENT_COLORS.length] }}
@@ -288,12 +288,12 @@ export function GradePlannerPage() {
                       type="text"
                       value={row.name}
                       onChange={(e) => updateRow(row.id, { name: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg bg-[#060609] border border-[#F4C46C]/20 text-xs text-[#F7F4EC] focus:border-[#F4C46C]"
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#060609] border border-[#F4C46C]/20 text-xs text-ink-1 focus:border-[#F4C46C]"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block font-mono-data text-[9px] uppercase text-[#727D94] mb-1">
+                    <label className="block font-mono-data text-micro uppercase text-ink-3 mb-1">
                       Weight %
                     </label>
                     <input
@@ -302,12 +302,12 @@ export function GradePlannerPage() {
                       max={100}
                       value={row.weight}
                       onChange={(e) => updateRow(row.id, { weight: Number(e.target.value) })}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-[#F4C46C]/20 text-xs font-mono-data text-[#F7F4EC] focus:border-[#F4C46C]"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-[#F4C46C]/20 text-xs font-mono-data text-ink-1 focus:border-[#F4C46C]"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block font-mono-data text-[9px] uppercase text-[#727D94] mb-1">
+                    <label className="block font-mono-data text-micro uppercase text-ink-3 mb-1">
                       Current %
                     </label>
                     <input
@@ -316,7 +316,7 @@ export function GradePlannerPage() {
                       max={110}
                       value={row.score}
                       onChange={(e) => updateRow(row.id, { score: Number(e.target.value) })}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-[#F4C46C]/20 text-xs font-mono-data text-[#F7F4EC] focus:border-[#F4C46C]"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-[#F4C46C]/20 text-xs font-mono-data text-ink-1 focus:border-[#F4C46C]"
                     />
                   </div>
 
@@ -324,10 +324,10 @@ export function GradePlannerPage() {
                     <button
                       type="button"
                       onClick={() => updateRow(row.id, { isFinal: !row.isFinal })}
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-mono-data border transition-all ${
+                      className={`px-2.5 py-1 rounded-full text-micro font-mono-data border transition-all ${
                         row.isFinal
                           ? 'bg-[#46D6E8]/18 text-[#46D6E8] border-[#46D6E8]/55'
-                          : 'text-[#727D94] border-[#F4C46C]/20 hover:text-[#F7F4EC]'
+                          : 'text-ink-3 border-[#F4C46C]/20 hover:text-ink-1'
                       }`}
                     >
                       {row.isFinal ? 'Final Slot' : 'Term Work'}
@@ -336,7 +336,7 @@ export function GradePlannerPage() {
                       type="button"
                       onClick={() => removeCategory(row.id)}
                       aria-label={`Remove ${row.name}`}
-                      className="p-1.5 rounded-lg text-[#727D94] hover:text-[#FF8563] transition-colors"
+                      className="p-1.5 rounded-lg text-ink-3 hover:text-viz-error transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -469,7 +469,7 @@ export function GradePlannerPage() {
                   <text
                     x="80"
                     y="84"
-                    fill="#727D94"
+                    fill="#7B869E"
                     fontSize="7.5"
                     textAnchor="middle"
                     fontFamily="JetBrains Mono"
@@ -485,12 +485,12 @@ export function GradePlannerPage() {
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {finalStatus.label}
                 </div>
-                <p className="text-xs text-[#A8B2C6] leading-relaxed">{finalStatus.note}</p>
+                <p className="text-xs text-ink-2 leading-relaxed">{finalStatus.note}</p>
               </div>
 
               {/* Live Linear Sensitivity Plot: G(F) vs Final Exam Score F */}
               <div className="rounded-xl bg-[#060609] border border-[#F4C46C]/20 p-3 space-y-1.5">
-                <span className="font-mono-data text-[9.5px] uppercase tracking-wider text-[#727D94] block">
+                <span className="font-mono-data text-micro uppercase tracking-wider text-ink-3 block">
                   Linear Grade Projection · Course Grade G(F) vs Final Score F
                 </span>
                 <svg viewBox="0 0 308 138" className="w-full h-[132px]" role="img" aria-label="Grade sensitivity plot">

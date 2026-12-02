@@ -37,9 +37,9 @@ const resolveRoute = (nodeId: string, fallback = '/map') =>
 
 const STRAND_TABS: { id: HarmonicStrand; label: string; accent: string }[] = [
   { id: 'all', label: 'ALL HARMONICS', accent: '#F4C46C' },
-  { id: 'algebra', label: 'ALGEBRA', accent: '#F5C25B' },
+  { id: 'algebra', label: 'ALGEBRA', accent: '#E89B3C' },
   { id: 'geometry', label: 'GEOMETRY', accent: '#46D6E8' },
-  { id: 'precalculus', label: 'PRECALCULUS', accent: '#FF8563' },
+  { id: 'precalculus', label: 'PRECALCULUS', accent: '#B589F7' },
   { id: 'string', label: 'STRING THEORY', accent: '#FFE29E' },
 ];
 
@@ -49,7 +49,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 0,
     strand: 'algebra',
     courseTag: 'ALGEBRA 1 · A1-01',
-    accent: '#F5C25B',
+    accent: '#E89B3C',
     leftLabel: 'Area Factor (x+p)',
     rightLabel: 'Quadratic Roots Δ',
     title: 'Algebraic Structure to Roots',
@@ -66,7 +66,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 1,
     strand: 'algebra',
     courseTag: 'ALGEBRA 1 · A1-02',
-    accent: '#F5C25B',
+    accent: '#E89B3C',
     leftLabel: 'Linear Rate Δy/Δx',
     rightLabel: 'Least-Squares Fit',
     title: 'Constant Slope to Data Regression',
@@ -83,7 +83,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 2,
     strand: 'algebra',
     courseTag: 'ALGEBRA 1 · A1-04',
-    accent: '#F5C25B',
+    accent: '#E89B3C',
     leftLabel: 'Systems L₁ ∩ L₂',
     rightLabel: 'Neural Matrix W·a',
     title: 'Simultaneous Systems to Neural Nets',
@@ -100,7 +100,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 3,
     strand: 'algebra',
     courseTag: 'ALGEBRA 1 · A1-08',
-    accent: '#F5C25B',
+    accent: '#E89B3C',
     leftLabel: 'Vertex Shift (h,k)',
     rightLabel: 'Conic Parabola Focus',
     title: 'Vertex Form to Focal Geometry',
@@ -117,7 +117,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 4,
     strand: 'algebra',
     courseTag: 'ALGEBRA 1 · A1-07',
-    accent: '#F5C25B',
+    accent: '#E89B3C',
     leftLabel: 'Exp Growth b^x',
     rightLabel: 'Log Inverse log_b(x)',
     title: 'Multiplicative Cascades & Logs',
@@ -134,7 +134,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 5,
     strand: 'algebra',
     courseTag: 'ALGEBRA 2 · A2-04',
-    accent: '#45E6A6',
+    accent: '#5C9DFF',
     leftLabel: 'Logarithm Base b',
     rightLabel: 'Rational Poles 1/x',
     title: 'Asymptotic Barriers & Growth Compression',
@@ -151,7 +151,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 6,
     strand: 'algebra',
     courseTag: 'ALGEBRA 2 · A2-01',
-    accent: '#45E6A6',
+    accent: '#5C9DFF',
     leftLabel: 'Complex i = √(-1)',
     rightLabel: 'Argand Rotation z·e^iθ',
     title: 'Imaginary Axis to 2D Spin',
@@ -270,7 +270,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 13,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-01',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Unit Circle cos/sin',
     rightLabel: 'Harmonic Wave A·sin',
     title: 'Circular Projection to Periodic Waves',
@@ -287,7 +287,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 14,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-02',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Double Angle 2θ',
     rightLabel: 'Lissajous Resonance',
     title: 'Harmonic Identities & Wave Interference',
@@ -304,7 +304,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 15,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-03',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Vector Span ⟨u,v⟩',
     rightLabel: '2×2 Det Area Warp',
     title: 'Linear Operators & Determinant Area',
@@ -321,7 +321,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 16,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-06',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Polar Rose r(nθ)',
     rightLabel: 'Spiral Phase Field',
     title: 'Radial Symmetry & Orbital Roses',
@@ -338,7 +338,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 17,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-08',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Euler e^(iθ)',
     rightLabel: 'Fourier Series Σc_k',
     title: 'Euler Phase to Fourier Decomposition',
@@ -355,7 +355,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 18,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-07',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Conic Focus',
     rightLabel: 'Orbital Eccentricity',
     title: 'Apollonius Conics & Kepler Orbits',
@@ -372,7 +372,7 @@ const HARMONIC_CHANNELS: HarmonicChannel[] = [
     index: 19,
     strand: 'precalculus',
     courseTag: 'PRECALCULUS · PC-09',
-    accent: '#FF8563',
+    accent: '#B589F7',
     leftLabel: 'Limit h → 0',
     rightLabel: 'Tangent Slope f\'(x)',
     title: 'Secant Convergence to Calculus',
@@ -1077,7 +1077,7 @@ export function GoldenHarmonicSpine({
                 key={tab.id}
                 type="button"
                 onClick={() => handleStrandSelect(tab.id)}
-                className="px-2.5 py-1 rounded-full text-[10.5px] font-mono-data tracking-wider border transition-all flex items-center gap-1.5"
+                className="px-2.5 py-1 rounded-full text-micro font-mono-data tracking-wider border transition-all flex items-center gap-1.5"
                 style={{
                   borderColor: active ? tab.accent : 'rgba(244, 196, 108, 0.17)',
                   backgroundColor: active ? `${tab.accent}22` : 'rgba(17, 19, 28, 0.7)',
@@ -1098,24 +1098,24 @@ export function GoldenHarmonicSpine({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#11131C] border border-[rgba(244,196,108,0.17)] font-mono-data text-[10px] text-[#FFE29E]">
-            <Zap className="w-3 h-3 text-[#F4C46C]" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.17)] font-mono-data text-micro text-[var(--gold-starlight)]">
+            <Zap className="w-3 h-3 text-[var(--gold-champagne)]" />
             {activeCount} CHANNELS · {activeFilamentCount} FILAMENTS
           </span>
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause harmonic spine' : 'Resume harmonic spine'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-mono-data bg-[#11131C] border border-[rgba(244,196,108,0.22)] text-[#F7F4EC] hover:border-[#F4C46C]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-micro font-mono-data bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.22)] text-ink-1 hover:border-[#F4C46C]"
           >
-            {playing ? <Pause className="w-3 h-3 text-[#F4C46C]" /> : <Play className="w-3 h-3 text-[#F4C46C]" />}
+            {playing ? <Pause className="w-3 h-3 text-[var(--gold-champagne)]" /> : <Play className="w-3 h-3 text-[var(--gold-champagne)]" />}
             <span>{playing ? 'LIVE' : 'PAUSED'}</span>
           </button>
         </div>
       </div>
 
       {/* Central Golden Harmonic Spine 60fps Canvas */}
-      <div ref={containerRef} className={`relative w-full ${resolvedHeight} bg-[#060609]`}>
+      <div ref={containerRef} className={`relative w-full ${resolvedHeight} bg-[var(--bg-void)]`}>
         <canvas
           ref={canvasRef}
           onPointerMove={handlePointerMove}
@@ -1134,10 +1134,10 @@ export function GoldenHarmonicSpine({
               className="pointer-events-none hidden md:block absolute top-4 left-4 rounded-lg px-3 py-2 bg-[#0B0C12]/85 backdrop-blur-md border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.22)' }}
             >
-              <div className="font-mono-data text-[9px] uppercase tracking-[0.18em] text-[#F4C46C]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 INPUTS
               </div>
-              <div className="font-mono-data text-[10px] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro text-ink-2">
                 {activeCount} Core Foundations · Hover or click
               </div>
             </div>
@@ -1146,10 +1146,10 @@ export function GoldenHarmonicSpine({
               className="pointer-events-none hidden md:block absolute top-4 right-4 rounded-lg px-3 py-2 bg-[#0B0C12]/85 backdrop-blur-md border text-right"
               style={{ borderColor: 'rgba(244, 196, 108, 0.22)' }}
             >
-              <div className="font-mono-data text-[9px] uppercase tracking-[0.18em] text-[#FFE29E]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
                 SYNTHESIS
               </div>
-              <div className="font-mono-data text-[10px] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro text-ink-2">
                 {activeCount} Theorems &amp; Frontiers
               </div>
             </div>
@@ -1171,11 +1171,11 @@ export function GoldenHarmonicSpine({
               boxShadow: `0 0 8px ${activeChannel.accent}`,
             }}
           />
-          <span className="font-mono-data text-[10px] sm:text-[11px] text-[#FFE29E] truncate">
+          <span className="font-mono-data text-micro text-[var(--gold-starlight)] truncate">
             {activeChannel.leftLabel}
           </span>
-          <span className="font-mono-data text-[10px] text-[#B88938]">⇄</span>
-          <span className="font-mono-data text-[10px] sm:text-[11px] text-[#F7F4EC] truncate">
+          <span className="font-mono-data text-micro text-[#B88938]">⇄</span>
+          <span className="font-mono-data text-micro text-ink-1 truncate">
             {activeChannel.rightLabel}
           </span>
         </div>
@@ -1192,11 +1192,11 @@ export function GoldenHarmonicSpine({
           {/* 01 ACTIVE NODE */}
           <div className="p-4 space-y-2.5 border-[rgba(244,196,108,0.12)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 01 ACTIVE NODE
               </span>
               <span
-                className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border"
+                className="font-mono-data text-micro px-2 py-0.5 rounded-full border"
                 style={{
                   color: activeChannel.accent,
                   borderColor: `${activeChannel.accent}55`,
@@ -1206,13 +1206,13 @@ export function GoldenHarmonicSpine({
                 {activeChannel.courseTag}
               </span>
             </div>
-            <h3 className="font-serif-editorial text-lg text-[#F7F4EC] leading-snug">
+            <h3 className="font-serif-editorial text-lg text-ink-1 leading-snug">
               {activeChannel.title}
             </h3>
-            <p className="text-xs text-[#A8B2C6] leading-relaxed">{activeChannel.summary}</p>
+            <p className="text-xs text-ink-2 leading-relaxed">{activeChannel.summary}</p>
             <Link
               to={activeChannel.lessonRoute}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono-data font-semibold text-[#060609] transition-all hover:brightness-110"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-micro font-mono-data font-semibold text-[var(--bg-void)] transition-all hover:brightness-110"
               style={{
                 backgroundColor: activeChannel.accent,
                 boxShadow: `0 0 18px -6px ${activeChannel.accent}`,
@@ -1226,21 +1226,21 @@ export function GoldenHarmonicSpine({
 
           {/* 02 HARMONIC PATHWAY */}
           <div className="p-4 space-y-2.5 border-[rgba(244,196,108,0.12)]">
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#F4C46C] block">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] block">
               02 HARMONIC PATHWAY
             </span>
             <div className="space-y-1.5 text-xs">
-              <div className="rounded-lg p-2 bg-[#11131C] border border-[rgba(244,196,108,0.14)]">
-                <span className="font-mono-data text-[9px] uppercase tracking-wider text-[#B88938] block">
+              <div className="rounded-lg p-2 bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.14)]">
+                <span className="font-mono-data text-micro uppercase tracking-wider text-[#B88938] block">
                   Input Foundation
                 </span>
-                <span className="text-[#F7F4EC] font-medium">{activeChannel.prereqLabel}</span>
+                <span className="text-ink-1 font-medium">{activeChannel.prereqLabel}</span>
               </div>
-              <div className="rounded-lg p-2 bg-[#11131C] border border-[rgba(244,196,108,0.14)]">
-                <span className="font-mono-data text-[9px] uppercase tracking-wider text-[#46D6E8] block">
+              <div className="rounded-lg p-2 bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.14)]">
+                <span className="font-mono-data text-micro uppercase tracking-wider text-viz-given block">
                   Synthesized Destination
                 </span>
-                <span className="text-[#F7F4EC] font-medium">{activeChannel.targetLabel}</span>
+                <span className="text-ink-1 font-medium">{activeChannel.targetLabel}</span>
               </div>
             </div>
             <div className="flex flex-wrap gap-1 pt-0.5">
@@ -1252,7 +1252,7 @@ export function GoldenHarmonicSpine({
                     key={partner.id}
                     type="button"
                     onClick={() => setSelectedIdx(cIdx)}
-                    className="px-2 py-0.5 rounded text-[9.5px] font-mono-data border border-[rgba(244,196,108,0.2)] bg-[#11131C] text-[#FFE29E] hover:border-[#F4C46C]"
+                    className="px-2 py-0.5 rounded text-micro font-mono-data border border-[rgba(244,196,108,0.2)] bg-[var(--bg-panel)] text-[var(--gold-starlight)] hover:border-[#F4C46C]"
                   >
                     → {partner.rightLabel}
                   </button>
@@ -1263,17 +1263,17 @@ export function GoldenHarmonicSpine({
 
           {/* 03 LIVE FORMULA */}
           <div className="p-4 space-y-2.5 border-[rgba(244,196,108,0.12)]">
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#F4C46C] block">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] block">
               03 LIVE FORMULA
             </span>
-            <div className="rounded-lg px-3 py-3 bg-[#060609] border border-[rgba(244,196,108,0.18)] overflow-x-auto min-h-[74px] flex items-center justify-center">
+            <div className="rounded-lg px-3 py-3 bg-[var(--bg-void)] border border-[rgba(244,196,108,0.18)] overflow-x-auto min-h-[74px] flex items-center justify-center">
               <MathTex
                 tex={activeChannel.formulaTex}
                 displayMode
-                className="text-xs sm:text-sm text-[#FFE29E]"
+                className="text-xs sm:text-sm text-[var(--gold-starlight)]"
               />
             </div>
-            <p className="font-mono-data text-[10px] text-[#A8B2C6]">
+            <p className="font-mono-data text-micro text-ink-2">
               Routed via central Harmonic Spine hub · Click any left or right filament node to switch coupling.
             </p>
           </div>
@@ -1281,10 +1281,10 @@ export function GoldenHarmonicSpine({
           {/* 04 RESONANCE MATRIX */}
           <div className="p-4 space-y-2.5 border-[rgba(244,196,108,0.12)]">
             <div className="flex items-center justify-between">
-              <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 04 RESONANCE MATRIX
               </span>
-              <span className="font-mono-data text-[10px] text-[#FFE29E]">
+              <span className="font-mono-data text-micro text-[var(--gold-starlight)]">
                 {(
                   (activeChannel.resonanceWeights.reduce((a, b) => a + b, 0) /
                     activeChannel.resonanceWeights.length) *
@@ -1295,7 +1295,7 @@ export function GoldenHarmonicSpine({
             </div>
 
             {/* 6x4 Animated Coupling Dot/Bar Matrix */}
-            <div className="grid grid-cols-6 gap-1.5 p-2.5 rounded-lg bg-[#060609] border border-[rgba(244,196,108,0.16)]">
+            <div className="grid grid-cols-6 gap-1.5 p-2.5 rounded-lg bg-[var(--bg-void)] border border-[rgba(244,196,108,0.16)]">
               {Array.from({ length: 24 }, (_, cellIdx) => {
                 const baseWeight =
                   activeChannel.resonanceWeights[cellIdx % activeChannel.resonanceWeights.length];
@@ -1332,9 +1332,9 @@ export function GoldenHarmonicSpine({
                   Math.max(0.18, w + 0.04 * Math.sin(matrixTick * 0.7 + bIdx * 1.4))
                 );
                 return (
-                  <div key={bIdx} className="flex items-center gap-2 font-mono-data text-[9.5px]">
-                    <span className="w-10 text-[#A8B2C6]">H{bIdx + 1}</span>
-                    <div className="flex-1 h-1.5 rounded-full bg-[#11131C] overflow-hidden">
+                  <div key={bIdx} className="flex items-center gap-2 font-mono-data text-micro">
+                    <span className="w-10 text-ink-2">H{bIdx + 1}</span>
+                    <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-panel)] overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-300"
                         style={{
@@ -1343,7 +1343,7 @@ export function GoldenHarmonicSpine({
                         }}
                       />
                     </div>
-                    <span className="w-8 text-right text-[#FFE29E]">{liveW.toFixed(2)}</span>
+                    <span className="w-8 text-right text-[var(--gold-starlight)]">{liveW.toFixed(2)}</span>
                   </div>
                 );
               })}

@@ -63,7 +63,7 @@ export function StageController() {
   return (
     <Suspense
       fallback={
-        <div className="fixed inset-0 z-50 bg-[#07090D] flex items-center justify-center font-mono-data text-xs text-[#9CA6B8]">
+        <div className="fixed inset-0 z-50 bg-[#07090D] flex items-center justify-center font-mono-data text-xs text-ink-2">
           Initializing Meridian Stage Mode…
         </div>
       }

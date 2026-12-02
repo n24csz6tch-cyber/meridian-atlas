@@ -147,29 +147,29 @@ export function UnitCircleLessonPage() {
 
           <header className="instrument-frame fiducial-frame p-6 sm:p-7 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-data text-[11px] uppercase tracking-[0.2em] text-[#FF8563]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--course-precalculus)]">
               Precalculus Flagship · Circular Harmonics &amp; Vector Observatory
             </span>
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[11px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <Link
                 to="/textbook"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#FFE29E] hover:border-[#F4C46C]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[#F4C46C]/55 transition-colors"
               >
-                <BookOpen className="w-3 h-3 text-[#F4C46C]" /> FL Textbook
+                <BookOpen className="w-3 h-3 text-[var(--gold-champagne)]" /> FL Textbook
               </Link>
               <Link
                 to="/frontier"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#F4C46C] hover:border-[#FFE29E]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-[var(--gold-champagne)] hover:border-[#FFE29E]/55 transition-colors"
               >
                 <Orbit className="w-3 h-3" /> String 3D
               </Link>
             </div>
           </div>
 
-          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-[#F7F4EC] leading-tight">
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-ink-1 leading-tight">
             Unit Circle Projections, Sinusoids &amp; Vector Addition
           </h1>
-          <p className="text-sm sm:text-base text-[#A8B2C6] leading-relaxed max-w-4xl">
+          <p className="text-sm sm:text-base text-ink-2 leading-relaxed max-w-4xl">
             Sine and cosine are simply the horizontal and vertical shadows of steady circular
             rotation unwrapped along time — forming the language of oscillations, signals, and
             2D directional vectors.
@@ -178,7 +178,7 @@ export function UnitCircleLessonPage() {
 
         {/* LAYER 1: VISUAL INTUITION */}
         <section id="layer-1" className="space-y-4 scroll-mt-24">
-          <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#FF8563]">
+          <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-precalculus)]">
             Layer 01 · Visual Intuition — Live Unit Circle Oscillation
           </span>
           <UnitCircleWaveCanvas />
@@ -187,59 +187,59 @@ export function UnitCircleLessonPage() {
         {/* LAYER 2: MATHEMATICAL FORMALIZATION */}
         <section id="layer-2" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#FF8563]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-precalculus)]">
               Layer 02 · Visualized Circular &amp; Wave Architecture
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Every Harmonic Formula Illustrated Geometrically
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] uppercase text-[#F4C46C]">
+                <span className="font-mono-data text-micro uppercase text-[var(--gold-champagne)]">
                   Circular Coordinates
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 01
                 </span>
               </div>
               <div aria-label="Unit circle projection (cos theta, sin theta)">
-                <EquationMiniVisual kind="unit-circle-proj" accent="#FF8563" />
+                <EquationMiniVisual kind="unit-circle-proj" accent="#B589F7" />
               </div>
               <div className="instrument-panel px-3 py-2 overflow-x-auto">
-                <MathTex tex="P(\theta) = (\cos\theta,\; \sin\theta)" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="P(\theta) = (\cos\theta,\; \sin\theta)" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 By Pythagoras on radius 1: <MathTex tex="\cos^2\theta + \sin^2\theta = 1" /> for all real angles.
               </p>
             </div>
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] uppercase text-[#FF8563]">
+                <span className="font-mono-data text-micro uppercase text-[var(--course-precalculus)]">
                   Sinusoidal Model
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 02
                 </span>
               </div>
               <div aria-label="Amplitude and period identity">
-                <EquationMiniVisual kind="trig-pythag-id" accent="#FF8563" />
+                <EquationMiniVisual kind="trig-pythag-id" accent="#B589F7" />
               </div>
               <div className="instrument-panel px-3 py-2 overflow-x-auto">
-                <MathTex tex="y = A\sin\!\big(B(x - C)\big) + D" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="y = A\sin\!\big(B(x - C)\big) + D" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Amplitude <MathTex tex="|A|" />, angular frequency <MathTex tex="B" />, period{' '}
                 <MathTex tex="T = \frac{2\pi}{|B|}" />.
               </p>
             </div>
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] uppercase text-[#46D6E8]">
+                <span className="font-mono-data text-micro uppercase text-viz-given">
                   Vector Components
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 03
                 </span>
               </div>
@@ -247,9 +247,9 @@ export function UnitCircleLessonPage() {
                 <EquationMiniVisual kind="vector-parallelogram" accent="#46D6E8" />
               </div>
               <div className="instrument-panel px-3 py-2 overflow-x-auto">
-                <MathTex tex="\|\vec{v}\| = \sqrt{v_x^2 + v_y^2},\quad \tan\theta = \frac{v_y}{v_x}" displayMode className="text-[#F7F4EC]" />
+                <MathTex tex="\|\vec{v}\| = \sqrt{v_x^2 + v_y^2},\quad \tan\theta = \frac{v_y}{v_x}" displayMode className="text-ink-1" />
               </div>
-              <p className="text-xs text-[#A8B2C6]">
+              <p className="text-xs text-ink-2">
                 Trigonometry converts magnitude &amp; bearing back into orthogonal <MathTex tex="x, y" /> components.
               </p>
             </div>
@@ -260,10 +260,10 @@ export function UnitCircleLessonPage() {
         <section id="layer-3" className="instrument-frame fiducial-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#FF8563] block">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-precalculus)] block">
                 Layer 03 · Synchronized Guided Step-by-Step Analysis
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Graphing &amp; Evaluating <MathTex tex="y = 3\sin(2x)" />
               </h2>
             </div>
@@ -276,7 +276,7 @@ export function UnitCircleLessonPage() {
                   setStepIdx((prev) => (prev - 1 + TRIG_STEPS.length) % TRIG_STEPS.length);
                 }}
                 aria-label="Previous trig step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -285,9 +285,9 @@ export function UnitCircleLessonPage() {
                 onClick={() => setAutoPlaySteps((p) => !p)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono-data border transition-all"
                 style={{
-                  borderColor: autoPlaySteps ? '#FF8563' : 'rgba(244, 196, 108, 0.28)',
-                  backgroundColor: autoPlaySteps ? 'rgba(255, 133, 99, 0.18)' : '#0B0C12',
-                  color: autoPlaySteps ? '#FF8563' : '#F7F4EC',
+                  borderColor: autoPlaySteps ? '#B589F7' : 'rgba(244, 196, 108, 0.28)',
+                  backgroundColor: autoPlaySteps ? 'rgba(181, 137, 247, 0.18)' : '#0B0B12',
+                  color: autoPlaySteps ? '#B589F7' : '#F7F4EC',
                 }}
               >
                 {autoPlaySteps ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -300,19 +300,19 @@ export function UnitCircleLessonPage() {
                   setStepIdx((prev) => (prev + 1) % TRIG_STEPS.length);
                 }}
                 aria-label="Next trig step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          <div className="h-1 w-full rounded-full bg-[#060609] border border-[#F4C46C]/15 overflow-hidden">
+          <div className="h-1 w-full rounded-full bg-[var(--bg-void)] border border-[#F4C46C]/15 overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{
-                background: 'linear-gradient(90deg, #F4C46C, #FF8563)',
-                boxShadow: '0 0 10px #FF8563',
+                background: 'linear-gradient(90deg, #F4C46C, #B589F7)',
+                boxShadow: '0 0 10px #B589F7',
               }}
               initial={false}
               animate={{ width: `${stepPct}%` }}
@@ -333,11 +333,11 @@ export function UnitCircleLessonPage() {
                     }}
                     className={`p-3 rounded-xl text-left border transition-all ${
                       stepIdx === idxStep
-                        ? 'bg-[#FF8563]/14 border-[#FF8563] text-[#F7F4EC]'
-                        : 'bg-[#0B0C12] border-[#F4C46C]/16 text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/40'
+                        ? 'bg-[#B589F7]/14 border-[#B589F7] text-ink-1'
+                        : 'bg-[var(--bg-surface)] border-[#F4C46C]/16 text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/40'
                     }`}
                   >
-                    <span className="font-mono-data text-[10px] text-[#FF8563] block">STEP 0{idxStep + 1}</span>
+                    <span className="font-mono-data text-micro text-[var(--course-precalculus)] block">STEP 0{idxStep + 1}</span>
                     <span className="text-xs font-medium">{st.title.replace(/^Step \d+ · /, '')}</span>
                   </button>
                 ))}
@@ -352,11 +352,11 @@ export function UnitCircleLessonPage() {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="instrument-panel p-5 space-y-2"
                 >
-                  <p className="font-mono-data text-xs text-[#FF8563]">{TRIG_STEPS[stepIdx].title}</p>
+                  <p className="font-mono-data text-xs text-[var(--course-precalculus)]">{TRIG_STEPS[stepIdx].title}</p>
                   <div className="overflow-x-auto">
-                    <MathTex tex={TRIG_STEPS[stepIdx].tex} displayMode className="text-[#F7F4EC]" />
+                    <MathTex tex={TRIG_STEPS[stepIdx].tex} displayMode className="text-ink-1" />
                   </div>
-                  <p className="text-xs text-[#A8B2C6]">{TRIG_STEPS[stepIdx].note}</p>
+                  <p className="text-xs text-ink-2">{TRIG_STEPS[stepIdx].note}</p>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -367,7 +367,7 @@ export function UnitCircleLessonPage() {
                 stepIndex={stepIdx}
                 totalSteps={TRIG_STEPS.length}
                 stepTitle={TRIG_STEPS[stepIdx].title}
-                accent="#FF8563"
+                accent="#B589F7"
               />
             </div>
           </div>
@@ -376,16 +376,16 @@ export function UnitCircleLessonPage() {
         {/* LAYER 4: PRACTICE */}
         <section id="layer-4" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#FF8563]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-precalculus)]">
               Layer 04 · Interactive Check &amp; Vector Norm Drills
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Test Unit Circle Values, Periods &amp; Vector Magnitudes
             </h2>
           </div>
           <PracticeEngine
             questions={TRIG_PRACTICE}
-            accentColor="#FF8563"
+            accentColor="#B589F7"
             visualKinds={['unit-circle-proj', 'sinusoid-wave', 'trig-pythag-id', 'vector-parallelogram']}
           />
         </section>
@@ -536,14 +536,14 @@ export function UnitCircleLessonPage() {
         {/* LAYER 7: VERIFIED FLORIDA B.E.S.T. STANDARDS + NEXT LESSON */}
         <section id="layer-7" className="instrument-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#FF8563] block">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--course-precalculus)] block">
               Layer 07 · Verified Florida B.E.S.T. Standards (Consulted {CONSULTED_DATE})
             </span>
             <Link
               to="/textbook"
-              className="inline-flex items-center gap-1.5 font-mono-data text-[11px] text-[#FFE29E] hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono-data text-micro text-[var(--gold-starlight)] hover:underline"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#F4C46C]" /> View in FL Textbook Hub
+              <BookOpen className="w-3.5 h-3.5 text-[var(--gold-champagne)]" /> View in FL Textbook Hub
             </Link>
           </div>
 
@@ -554,17 +554,17 @@ export function UnitCircleLessonPage() {
               return (
                 <div key={code} className="instrument-panel p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-data text-xs text-[#FF8563]">{s.code}</span>
+                    <span className="font-mono-data text-xs text-[var(--course-precalculus)]">{s.code}</span>
                     <a
                       href={s.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-mono-data text-[#A8B2C6] hover:text-[#FFE29E]"
+                      className="inline-flex items-center gap-1 text-micro font-mono-data text-ink-2 hover:text-[var(--gold-starlight)]"
                     >
                       {s.sourceLabel} <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-xs text-[#F7F4EC] leading-relaxed">{s.description}</p>
+                  <p className="text-xs text-ink-1 leading-relaxed">{s.description}</p>
                 </div>
               );
             })}
@@ -572,26 +572,26 @@ export function UnitCircleLessonPage() {
 
           {nextNode && (
             <div className="pt-4 border-t hairline-rule flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#A8B2C6]">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+              <div className="text-xs text-ink-2">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Continue Precalculus Honors Sequence
                 </span>
-                <strong className="text-[#F7F4EC] font-serif-editorial text-lg">
+                <strong className="text-ink-1 font-serif-editorial text-lg">
                   {nextNode.code} · {nextNode.title}
                 </strong>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/frontier"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[#0B0C12] text-[#FFE29E] hover:border-[#FFE29E]/65 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 transition-colors"
                 >
-                  <Orbit className="w-3.5 h-3.5 text-[#F4C46C]" />
+                  <Orbit className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
                   String 3D Harmonics
                 </Link>
                 <Link
                   to={nextNode.route}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(255,133,99,0.55)]"
-                  style={{ background: 'linear-gradient(135deg, #FF8563, #FFE29E)' }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[var(--bg-void)] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(181,137,247,0.55)]"
+                  style={{ background: 'linear-gradient(135deg, #B589F7, #FFE29E)' }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Next Visual Lesson

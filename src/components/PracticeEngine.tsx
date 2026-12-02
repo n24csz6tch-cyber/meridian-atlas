@@ -252,18 +252,18 @@ function AnimatedWorkedSolution({
       animate={{ opacity: 1, y: 0 }}
       exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="p-4 sm:p-5 rounded-2xl bg-[#0B0B12] border border-[#F4C46C]/28 space-y-4 overflow-hidden shadow-[inset_0_1px_0_rgba(255,229,163,0.12)]"
+      className="p-4 sm:p-5 rounded-2xl bg-[#0B0B12] border border-[#F4C46C]/28 space-y-4 overflow-hidden shadow-[inset_0_1px_0_rgba(255,226,158,0.12)]"
     >
       {/* Header + Playback Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b hairline-rule">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-[#45E6A6]" />
-          <p className="font-mono-data text-[10.5px] uppercase tracking-wider text-[#45E6A6]">
+          <Sparkles className="w-3.5 h-3.5 text-viz-ok" />
+          <p className="font-mono-data text-micro uppercase tracking-wider text-viz-ok">
             Worked Solution Timeline · Stage {Math.min(visibleCount, totalStages)}/{totalStages}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 font-mono-data text-[10.5px]">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono-data text-micro">
           <button
             type="button"
             onClick={() => {
@@ -389,8 +389,8 @@ function AnimatedWorkedSolution({
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span
-                    className="font-mono-data text-[10px] uppercase tracking-wider"
-                    style={{ color: st.isFinal ? '#45E6A6' : accentColor }}
+                    className="font-mono-data text-micro uppercase tracking-wider"
+                    style={{ color: st.isFinal ? 'var(--viz-ok)' : accentColor }}
                   >
                     Stage 0{sIdx + 1} · {st.label}
                   </span>
@@ -417,10 +417,10 @@ function AnimatedWorkedSolution({
             aria-label={`Worked Visual Stage ${Math.min(visibleCount, totalStages)} of ${totalStages}`}
           >
             <div className="flex items-center justify-between px-1">
-              <span className="font-mono-data text-[10px] uppercase tracking-widest text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[#F4C46C]">
                 Geometric Companion
               </span>
-              <span className="font-mono-data text-[10px] text-[#727D94]">
+              <span className="font-mono-data text-micro text-ink-3">
                 Stage 0{Math.min(visibleCount, totalStages)} / 0{totalStages}
               </span>
             </div>
@@ -431,7 +431,7 @@ function AnimatedWorkedSolution({
               heightClass="h-[158px]"
               showReplay
             />
-            <p className="font-mono-data text-[10px] text-[#727D94] px-1">
+            <p className="font-mono-data text-micro text-ink-3 px-1">
               Vector diagram syncs automatically with each algebraic stage.
             </p>
           </div>
@@ -550,17 +550,17 @@ export function PracticeEngine({
                 }}
               >
                 {allVerified ? (
-                  <Trophy className="w-4 h-4 text-[#45E6A6]" />
+                  <Trophy className="w-4 h-4 text-viz-ok" />
                 ) : (
-                  <Zap className="w-4 h-4 text-[#FFE5A3]" />
+                  <Zap className="w-4 h-4 text-[var(--gold-starlight)]" />
                 )}
               </span>
               <div>
-                <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#F4C46C]/85 block">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]/85 block">
                   Mastery Terminal
                 </span>
-                <span className="font-mono-data text-xs sm:text-sm text-[#F7F4EC]">
-                  <strong style={{ color: allVerified ? '#45E6A6' : '#FFE5A3' }}>
+                <span className="font-mono-data text-xs sm:text-sm text-ink-1">
+                  <strong style={{ color: allVerified ? 'var(--viz-ok)' : 'var(--gold-starlight)' }}>
                     {solvedCount} / {questions.length}
                   </strong>{' '}
                   solved · <span className="text-[#F4C46C]">{masteryPct}%</span>
@@ -570,9 +570,9 @@ export function PracticeEngine({
 
             {/* Golden Mastery Progress Bar */}
             <div className="flex-1 min-w-[160px] max-w-sm space-y-1.5">
-              <div className="flex justify-between font-mono-data text-[10px]">
-                <span className="text-[#FFE5A3]">XP {xpEarned} / {xpTotal}</span>
-                <span className={allVerified ? 'text-[#45E6A6] font-semibold' : 'text-[#A8B2C6]'}>
+              <div className="flex justify-between font-mono-data text-micro">
+                <span className="text-[var(--gold-starlight)]">XP {xpEarned} / {xpTotal}</span>
+                <span className={allVerified ? 'text-viz-ok font-semibold' : 'text-ink-2'}>
                   {allVerified ? '100% LOCKED IN' : masteryPct > 0 ? 'IN PROGRESS' : 'READY'}
                 </span>
               </div>
@@ -581,8 +581,8 @@ export function PracticeEngine({
                   className="h-full rounded-full"
                   style={{
                     background: allVerified
-                      ? 'linear-gradient(90deg, #F4C46C, #FFE5A3, #45E6A6)'
-                      : `linear-gradient(90deg, #B88938, #F4C46C, ${accentColor}, #FFE5A3)`,
+                      ? 'linear-gradient(90deg, var(--gold-champagne), var(--gold-starlight), var(--viz-ok))'
+                      : `linear-gradient(90deg, #B88938, var(--gold-champagne), ${accentColor}, var(--gold-starlight))`,
                     boxShadow: `0 0 14px ${allVerified ? '#45E6A6' : '#F4C46C'}`,
                   }}
                   initial={false}
@@ -598,20 +598,20 @@ export function PracticeEngine({
             <div
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono-data text-xs transition-all"
               style={{
-                borderColor: streak >= 3 ? 'rgba(255, 229, 163, 0.58)' : 'rgba(244, 196, 108, 0.28)',
+                borderColor: streak >= 3 ? 'rgba(255, 226, 158, 0.58)' : 'rgba(244, 196, 108, 0.28)',
                 background:
                   streak >= 3
-                    ? 'linear-gradient(135deg, rgba(244, 196, 108, 0.22), rgba(255, 229, 163, 0.1))'
+                    ? 'linear-gradient(135deg, rgba(244, 196, 108, 0.22), rgba(255, 226, 158, 0.1))'
                     : 'rgba(5, 5, 8, 0.8)',
                 boxShadow: streak >= 3 ? '0 0 18px -6px rgba(244, 196, 108, 0.65)' : undefined,
               }}
             >
               <Flame
                 className={`w-3.5 h-3.5 ${
-                  streak >= 3 ? 'text-[#FFE5A3]' : streak > 0 ? 'text-[#F4C46C]' : 'text-[#727D94]'
+                  streak >= 3 ? 'text-[var(--gold-starlight)]' : streak > 0 ? 'text-[#F4C46C]' : 'text-ink-3'
                 }`}
               />
-              <span className={streak > 0 ? 'text-[#FFE5A3] font-semibold' : 'text-[#A8B2C6]'}>
+              <span className={streak > 0 ? 'text-[var(--gold-starlight)] font-semibold' : 'text-ink-2'}>
                 Streak {streak}
               </span>
               <span className="inline-flex items-center gap-1 pl-1" aria-hidden="true">
@@ -620,14 +620,14 @@ export function PracticeEngine({
                     key={pip}
                     className="w-1.5 h-1.5 rounded-full transition-colors"
                     style={{
-                      backgroundColor: streak >= pip ? '#FFE5A3' : 'rgba(244, 196, 108, 0.2)',
+                      backgroundColor: streak >= pip ? 'var(--gold-starlight)' : 'rgba(244, 196, 108, 0.2)',
                       boxShadow: streak >= pip ? '0 0 6px #F4C46C' : undefined,
                     }}
                   />
                 ))}
               </span>
               {bestStreak > streak && (
-                <span className="text-[10px] text-[#A8B2C6] border-l border-[#F4C46C]/20 pl-1.5">
+                <span className="text-micro text-ink-2 border-l border-[#F4C46C]/20 pl-1.5">
                   Best {bestStreak}
                 </span>
               )}
@@ -637,7 +637,7 @@ export function PracticeEngine({
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#F4C46C]/28 bg-[#050508]/85 text-xs font-mono-data text-[#A8B2C6] hover:text-[#FFE5A3] hover:border-[#F4C46C]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#F4C46C]/28 bg-[#050508]/85 text-xs font-mono-data text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#F4C46C]/55 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset Set
               </button>
@@ -655,26 +655,26 @@ export function PracticeEngine({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="aurea-glass-card p-4 sm:p-5 border-[#FFE5A3]/45 bg-gradient-to-r from-[#12121D]/95 via-[#181827]/90 to-[#F4C46C]/[0.14] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="aurea-glass-card p-4 sm:p-5 border-[#FFE29E]/45 bg-gradient-to-r from-[#12121D]/95 via-[#181827]/90 to-[#F4C46C]/[0.14] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             style={{
               boxShadow:
-                'inset 0 1px 0 rgba(255, 229, 163, 0.28), 0 0 32px -14px rgba(244, 196, 108, 0.55)',
+                'inset 0 1px 0 rgba(255, 226, 158, 0.28), 0 0 32px -14px rgba(244, 196, 108, 0.55)',
             }}
           >
             <div className="flex items-start gap-3 min-w-0">
-              <span className="w-9 h-9 rounded-xl border border-[#FFE5A3]/50 bg-[#F4C46C]/20 flex items-center justify-center shrink-0 mt-0.5">
-                <Trophy className="w-4.5 h-4.5 text-[#FFE5A3]" />
+              <span className="w-9 h-9 rounded-xl border border-[#FFE29E]/50 bg-[#F4C46C]/20 flex items-center justify-center shrink-0 mt-0.5">
+                <Trophy className="w-4.5 h-4.5 text-[var(--gold-starlight)]" />
               </span>
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#FFE5A3] font-semibold">
+                  <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)] font-semibold">
                     Mastery Unlocked
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono-data bg-[#45E6A6]/15 border border-[#45E6A6]/40 text-[#45E6A6]">
+                  <span className="px-2 py-0.5 rounded-full text-micro font-mono-data bg-[#45E6A6]/15 border border-[#45E6A6]/40 text-viz-ok">
                     {allVerified ? '100% Verified' : `${Math.max(streak, bestStreak)}x Streak`}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#F7F4EC] leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-1 leading-relaxed">
                   {allVerified
                     ? 'Awesome job! You nailed every problem in this set.'
                     : 'Momentum locked in — 3+ accurate solves in a row!'}{' '}
@@ -696,13 +696,13 @@ export function PracticeEngine({
                     }}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
                       isNodeMastered
-                        ? 'border-[#45E6A6]/55 bg-[#45E6A6]/18 text-[#45E6A6] hover:bg-[#45E6A6]/25'
-                        : 'text-[#050508] border-[#FFE5A3]/70 hover:brightness-110 shadow-[0_0_22px_-6px_rgba(244,196,108,0.7)]'
+                        ? 'border-[#45E6A6]/55 bg-[#45E6A6]/18 text-viz-ok hover:bg-[#45E6A6]/25'
+                        : 'text-[#050508] border-[#FFE29E]/70 hover:brightness-110 shadow-[0_0_22px_-6px_rgba(244,196,108,0.7)]'
                     }`}
                     style={
                       isNodeMastered
                         ? undefined
-                        : { background: 'linear-gradient(135deg, #F4C46C, #FFE5A3)' }
+                        : { background: 'linear-gradient(135deg, var(--gold-champagne), var(--gold-starlight))' }
                     }
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -711,7 +711,7 @@ export function PracticeEngine({
 
                   <a
                     href="#layer-7"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[#0B0B12] text-[#FFE5A3] hover:border-[#FFE5A3]/65 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[#0B0B12] text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 transition-colors"
                   >
                     <span>Lesson Bridge</span>
                     <ArrowDown className="w-3.5 h-3.5 text-[#F4C46C]" />
@@ -721,7 +721,7 @@ export function PracticeEngine({
                 <Link
                   to="/course/algebra-1"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-[#050508] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(244,196,108,0.65)]"
-                  style={{ background: 'linear-gradient(135deg, #F4C46C, #FFE5A3)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--gold-champagne), var(--gold-starlight))' }}
                 >
                   <span>View Course Hub</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -766,7 +766,7 @@ export function PracticeEngine({
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-2 min-w-0 flex-1">
-                  <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#F4C46C]/85 block">
+                  <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]/85 block">
                     Checkpoint 0{idx + 1} · +25 XP
                   </span>
                   <p className="text-sm sm:text-base text-[#F7F4EC] leading-relaxed">{q.prompt}</p>
@@ -879,7 +879,7 @@ export function PracticeEngine({
                     type="submit"
                     className="px-5 py-2 rounded-full text-xs font-semibold text-[#050508] transition-all hover:brightness-110 shadow-[0_0_20px_-6px_rgba(244,196,108,0.6)]"
                     style={{
-                      background: `linear-gradient(135deg, ${accentColor}, #FFE5A3)`,
+                      background: `linear-gradient(135deg, ${accentColor}, var(--gold-starlight))`,
                     }}
                   >
                     Verify Answer
@@ -898,7 +898,7 @@ export function PracticeEngine({
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono-data transition-all ${
                     nudgeOpen
                       ? 'aurea-pill-active'
-                      : 'border-[#F4C46C]/28 bg-[#12121D]/80 text-[#FFE5A3] hover:border-[#F4C46C]/55'
+                      : 'border-[#F4C46C]/28 bg-[#12121D]/80 text-[var(--gold-starlight)] hover:border-[#F4C46C]/55'
                   }`}
                 >
                   <Lightbulb className="w-3.5 h-3.5 text-[#F4C46C]" />
@@ -911,7 +911,7 @@ export function PracticeEngine({
                   onClick={() =>
                     setOpenHints((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                   }
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent font-mono-data text-[#A8B2C6] hover:text-[#FFE5A3] hover:border-[#F4C46C]/25 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent font-mono-data text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#F4C46C]/25 transition-colors"
                 >
                   <HelpCircle className="w-3.5 h-3.5 text-[#F4C46C]" />
                   <span>{hintOpen ? 'Hide Hint' : 'Show Hint'}</span>
@@ -923,12 +923,12 @@ export function PracticeEngine({
                   onClick={() =>
                     setOpenSolutions((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                   }
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent font-mono-data text-[#A8B2C6] hover:text-[#45E6A6] hover:border-[#45E6A6]/25 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-transparent font-mono-data text-ink-2 hover:text-viz-ok hover:border-[#45E6A6]/25 transition-colors"
                 >
                   {solOpen ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-[#45E6A6]" />
+                    <ChevronUp className="w-3.5 h-3.5 text-viz-ok" />
                   ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-[#45E6A6]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-viz-ok" />
                   )}
                   <span>{solOpen ? 'Hide Step-by-Step Solution' : 'Step-by-Step Solution'}</span>
                 </button>
@@ -945,19 +945,19 @@ export function PracticeEngine({
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#12121D] to-[#0B0B12] border border-[#F4C46C]/38 space-y-2 text-xs shadow-[inset_0_1px_0_rgba(255,229,163,0.12)]">
+                    <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#12121D] to-[#0B0B12] border border-[#F4C46C]/38 space-y-2 text-xs shadow-[inset_0_1px_0_rgba(255,226,158,0.12)]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono-data text-[10.5px] uppercase tracking-wider text-[#FFE5A3]">
+                        <span className="inline-flex items-center gap-1.5 font-mono-data text-micro uppercase tracking-wider text-[var(--gold-starlight)]">
                           <Lightbulb className="w-3.5 h-3.5 text-[#F4C46C]" />
                           Step-1 Strategy Nudge · {nudge.moveLabel}
                         </span>
-                        <span className="font-mono-data text-[10px] text-[#727D94]">
+                        <span className="font-mono-data text-micro text-ink-3">
                           No spoiler
                         </span>
                       </div>
                       {nudge.setupTex && (
                         <div className="px-3 py-2 rounded-lg bg-[#050508] border border-[#F4C46C]/20 overflow-x-auto max-w-full">
-                          <MathTex tex={nudge.setupTex} className="text-[#FFE5A3]" />
+                          <MathTex tex={nudge.setupTex} className="text-[var(--gold-starlight)]" />
                         </div>
                       )}
                       <p className="text-[#F7F4EC]/90 leading-relaxed">{nudge.guidance}</p>

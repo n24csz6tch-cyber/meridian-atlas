@@ -759,10 +759,10 @@ export function SurfaceRevolution3D({
               boxShadow: `0 0 10px ${preset.accent}`,
             }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             3D Surface of Revolution Lab
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             Sweep {sweepDeg}° / 360°
           </span>
         </div>
@@ -872,26 +872,26 @@ export function SurfaceRevolution3D({
 
           {/* Top-Left Formula & Swept Volume Telemetry Overlay */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-3 py-2 border border-[rgba(244,196,108,0.24)] space-y-0.5 max-w-[calc(100%-24px)] overflow-x-auto">
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[10px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <span style={{ color: preset.accent }} className="font-semibold uppercase">
                 {preset.label}
               </span>
-              <span className="text-[#FFE29E]">
+              <span className="text-[var(--gold-starlight)]">
                 · V({sweepDeg}°) = {telemetry.sweptVol.toFixed(2)}
               </span>
-              <span className="text-[#45E6A6]">
+              <span className="text-viz-ok">
                 · {(telemetry.frac * 100).toFixed(0)}% swept
               </span>
             </div>
-            <MathTex tex={preset.formulaTex} className="text-xs text-[#F7F4EC] block" />
+            <MathTex tex={preset.formulaTex} className="text-xs text-ink-1 block" />
           </div>
 
           {/* Top-Right Disk Slice Telemetry Pill (hidden on narrow mobile) */}
-          <div className="pointer-events-none absolute top-3 right-3 hidden sm:block obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(69,230,166,0.32)] font-mono-data text-[10px] space-y-0.5">
-            <div className="text-[#45E6A6]">
+          <div className="pointer-events-none absolute top-3 right-3 hidden sm:block obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(69,230,166,0.32)] font-mono-data text-micro space-y-0.5">
+            <div className="text-viz-ok">
               Disk Slice @ x = {telemetry.xSlice.toFixed(2)}
             </div>
-            <div className="text-[#FFE29E]">
+            <div className="text-[var(--gold-starlight)]">
               r = {telemetry.radiusAtSlice.toFixed(2)} · Area = {telemetry.diskArea.toFixed(2)}
             </div>
           </div>
@@ -909,10 +909,10 @@ export function SurfaceRevolution3D({
                         key={id}
                         type="button"
                         onClick={() => handleSelectCurve(id)}
-                        className={`px-2 py-1 rounded text-[10px] font-mono-data border transition-all ${
+                        className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                           active
-                            ? 'text-[#060609] font-semibold'
-                            : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                            ? 'text-[var(--bg-void)] font-semibold'
+                            : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                         }`}
                         style={
                           active
@@ -925,13 +925,13 @@ export function SurfaceRevolution3D({
                     );
                   })}
                 </div>
-                <span className="pointer-events-none hidden md:inline font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+                <span className="pointer-events-none hidden md:inline font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                   Drag to orbit · Scroll to zoom
                 </span>
               </div>
 
               <div className="obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.2)] flex items-center gap-2.5">
-                <span className="font-mono-data text-[10px] text-[#46D6E8] shrink-0">
+                <span className="font-mono-data text-micro text-viz-given shrink-0">
                   Sweep {sweepDeg}°
                 </span>
                 <input
@@ -950,7 +950,7 @@ export function SurfaceRevolution3D({
           )}
 
           {!compact && (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-[10.5px] font-mono-data text-[#A8B2C6] max-w-[calc(100%-24px)] truncate">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-micro font-mono-data text-ink-2 max-w-[calc(100%-24px)] truncate">
               Drag to orbit · Gold curve = 0° start · Cyan = sweeping edge · Green = disk slice
             </div>
           )}
@@ -958,9 +958,9 @@ export function SurfaceRevolution3D({
 
         {/* Full Interactive Controls & Volume Integral Telemetry Panel */}
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
             <div className="space-y-3 min-w-0">
-              <div className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 2D Generator Curve
               </div>
 
@@ -989,7 +989,7 @@ export function SurfaceRevolution3D({
                       }
                     >
                       <div className="truncate">{p.label}</div>
-                      <div className={`text-[9.5px] ${active ? 'opacity-80' : 'text-[#727D94]'}`}>
+                      <div className={`text-micro ${active ? 'opacity-80' : 'text-ink-3'}`}>
                         x ∈ {p.domainText}
                       </div>
                     </button>
@@ -998,11 +998,11 @@ export function SurfaceRevolution3D({
               </div>
 
               {/* Sweep Angle & Disk Slice Sliders */}
-              <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.16)] space-y-3">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.16)] space-y-3">
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Sweep Angle (θ)</span>
-                    <span className="text-[#46D6E8] font-semibold">{sweepDeg}°</span>
+                    <span className="text-ink-2">Sweep Angle (θ)</span>
+                    <span className="text-viz-given font-semibold">{sweepDeg}°</span>
                   </div>
                   <input
                     type="range"
@@ -1014,7 +1014,7 @@ export function SurfaceRevolution3D({
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#46D6E8' }}
                   />
-                  <div className="flex justify-between font-mono-data text-[9.5px] text-[#727D94]">
+                  <div className="flex justify-between font-mono-data text-micro text-ink-3">
                     <span>15° Sliver</span>
                     <span>180° Half</span>
                     <span>360° Full Solid</span>
@@ -1023,8 +1023,8 @@ export function SurfaceRevolution3D({
 
                 <label className="block space-y-1 text-xs pt-2 border-t border-[rgba(244,196,108,0.12)]">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Disk Cross-Section (x)</span>
-                    <span className="text-[#45E6A6] font-semibold">
+                    <span className="text-ink-2">Disk Cross-Section (x)</span>
+                    <span className="text-viz-ok font-semibold">
                       x = {telemetry.xSlice.toFixed(2)} (r = {telemetry.radiusAtSlice.toFixed(2)})
                     </span>
                   </div>
@@ -1038,12 +1038,12 @@ export function SurfaceRevolution3D({
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#45E6A6' }}
                   />
-                  <div className="flex justify-between items-center font-mono-data text-[9.5px] text-[#727D94]">
+                  <div className="flex justify-between items-center font-mono-data text-micro text-ink-3">
                     <span>Full Disk A(x) = {telemetry.diskArea.toFixed(2)}</span>
                     <button
                       type="button"
                       onClick={() => setAutoSlice((a) => !a)}
-                      className="text-[#45E6A6] hover:underline"
+                      className="text-viz-ok hover:underline"
                     >
                       {autoSlice ? 'Auto-Glide ON' : 'Resume Glide'}
                     </button>
@@ -1053,12 +1053,12 @@ export function SurfaceRevolution3D({
             </div>
 
             {/* Live Disk-Method Volume Integral Readout */}
-            <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.2)] space-y-2.5 min-w-0">
-              <div className="flex items-center justify-between gap-2 font-mono-data text-[10px]">
-                <span className="uppercase tracking-[0.15em] text-[#A8B2C6]">
+            <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.2)] space-y-2.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 font-mono-data text-micro">
+                <span className="uppercase tracking-[0.14em] text-ink-2">
                   Disk Method Volume Integral
                 </span>
-                <span className="text-[#FFE29E]">
+                <span className="text-[var(--gold-starlight)]">
                   {(telemetry.frac * 100).toFixed(1)}% Swept
                 </span>
               </div>
@@ -1066,31 +1066,31 @@ export function SurfaceRevolution3D({
               <div className="overflow-x-auto max-w-full">
                 <MathTex
                   tex="V = \pi \int_a^b [f(x)]^2\,dx"
-                  className="text-xs text-[#A8B2C6] block"
+                  className="text-xs text-ink-2 block"
                 />
                 <MathTex
                   tex={`${preset.integralTex} \\approx ${preset.exactVolume.toFixed(2)}`}
-                  className="text-xs text-[#F7F4EC] block mt-1"
+                  className="text-xs text-ink-1 block mt-1"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2 font-mono-data text-xs">
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(70,214,232,0.2)]">
-                  <div className="text-[9.5px] text-[#727D94]">Swept Volume</div>
-                  <div className="text-[#46D6E8] font-semibold">
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(70,214,232,0.2)]">
+                  <div className="text-micro text-ink-3">Swept Volume</div>
+                  <div className="text-viz-given font-semibold">
                     {telemetry.sweptVol.toFixed(2)} u³
                   </div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(244,196,108,0.24)]">
-                  <div className="text-[9.5px] text-[#727D94]">Full 360° ({preset.exactSymbolic})</div>
-                  <div className="text-[#FFE29E] font-semibold">
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.24)]">
+                  <div className="text-micro text-ink-3">Full 360° ({preset.exactSymbolic})</div>
+                  <div className="text-[var(--gold-starlight)] font-semibold">
                     {preset.exactVolume.toFixed(2)} u³
                   </div>
                 </div>
               </div>
 
               {/* Swept Fraction Progress Bar */}
-              <div className="space-y-1 font-mono-data text-[10px]">
+              <div className="space-y-1 font-mono-data text-micro">
                 <div className="flex justify-between text-[#A8B2C6]">
                   <span>Swept Sector Area: {telemetry.sweptSectorArea.toFixed(2)} u²</span>
                   <span className="text-[#FFE29E]">{sweepDeg}° / 360°</span>

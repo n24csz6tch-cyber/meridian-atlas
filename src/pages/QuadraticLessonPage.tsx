@@ -233,33 +233,33 @@ export function QuadraticLessonPage() {
           {/* Lesson Hero Header */}
         <header className="instrument-frame fiducial-frame p-6 sm:p-7 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-data text-[11px] uppercase tracking-[0.2em] text-[#F5C25B]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--course-algebra-1)]">
               Algebra 1 Flagship · Vertex &amp; Discriminant Observatory
             </span>
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[11px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <Link
                 to="/textbook"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#FFE29E] hover:border-[#F4C46C]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[#F4C46C]/55 transition-colors"
               >
-                <BookOpen className="w-3 h-3 text-[#F4C46C]" /> FL Textbook
+                <BookOpen className="w-3 h-3 text-[var(--gold-champagne)]" /> FL Textbook
               </Link>
               <Link
                 to="/frontier"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#F4C46C] hover:border-[#FFE29E]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-[var(--gold-champagne)] hover:border-[#FFE29E]/55 transition-colors"
               >
                 <Orbit className="w-3 h-3" /> String 3D
               </Link>
             </div>
           </div>
 
-          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-[#F7F4EC] leading-tight">
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-ink-1 leading-tight">
             Quadratic Functions &amp; Parabolic Geometry
           </h1>
-          <p className="text-sm sm:text-base text-[#A8B2C6] leading-relaxed max-w-4xl">
+          <p className="text-sm sm:text-base text-ink-2 leading-relaxed max-w-4xl">
             Every quadratic curve is a geometric balance between curvature{' '}
-            <MathTex tex="a" className="text-[#F5C25B]" />, horizontal shift{' '}
-            <MathTex tex="h" className="text-[#46D6E8]" />, and vertical elevation{' '}
-            <MathTex tex="k" className="text-[#FF8563]" />. Drag the curve below to see how
+            <MathTex tex="a" className="text-[var(--course-algebra-1)]" />, horizontal shift{' '}
+            <MathTex tex="h" className="text-viz-given" />, and vertical elevation{' '}
+            <MathTex tex="k" className="text-viz-error" />. Drag the curve below to see how
             algebraic coefficients sculpt roots and symmetry in real time.
           </p>
         </header>
@@ -268,10 +268,10 @@ export function QuadraticLessonPage() {
         <section id="layer-1" className="space-y-4 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F5C25B]">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-1)]">
                 Layer 01 · Interactive Visual Intuition
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Touch the Vertex, Bend the Curvature
               </h2>
             </div>
@@ -285,7 +285,7 @@ export function QuadraticLessonPage() {
                     setH(p.h);
                     setK(p.k);
                   }}
-                  className="px-3 py-1 rounded-full text-xs font-mono-data bg-[#0B0C12] border border-[#F4C46C]/20 text-[#A8B2C6] hover:text-[#FFE29E] hover:border-[#F5C25B]/60 transition-colors"
+                  className="px-3 py-1 rounded-full text-xs font-mono-data bg-[var(--bg-surface)] border border-[#F4C46C]/20 text-ink-2 hover:text-[var(--gold-starlight)] hover:border-[#E89B3C]/60 transition-colors"
                 >
                   {p.label}
                 </button>
@@ -308,8 +308,8 @@ export function QuadraticLessonPage() {
           <div className="instrument-frame p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="space-y-1.5 text-xs">
               <div className="flex justify-between font-mono-data">
-                <span className="text-[#F5C25B]">a · Curvature &amp; Opening</span>
-                <span className="text-[#F7F4EC]">{a}</span>
+                <span className="text-[var(--course-algebra-1)]">a · Curvature &amp; Opening</span>
+                <span className="text-ink-1">{a}</span>
               </div>
               <input
                 type="range"
@@ -322,7 +322,7 @@ export function QuadraticLessonPage() {
                   setA(Math.abs(v) < 0.2 ? (v >= 0 ? 0.2 : -0.2) : v);
                 }}
                 className="meridian-slider"
-                style={{ ['--slider-accent' as string]: '#F5C25B' }}
+                style={{ ['--slider-accent' as string]: '#E89B3C' }}
               />
             </label>
             <label className="space-y-1.5 text-xs">
@@ -363,10 +363,10 @@ export function QuadraticLessonPage() {
         {/* LAYER 2: Clean Mathematical Formalization */}
         <section id="layer-2" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F5C25B]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-1)]">
               Layer 02 · Visualized Mathematical Equations
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Three Equivalent Algebraic Representations — Seen Geometrically
             </h2>
           </div>
@@ -374,24 +374,24 @@ export function QuadraticLessonPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] text-[#FF8563] uppercase tracking-wider">
+                <span className="font-mono-data text-micro text-viz-error uppercase tracking-wider">
                   Vertex Form (Geometry First)
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 01
                 </span>
               </div>
               <div aria-label="Vertex V(h, k) geometry preview">
-                <EquationMiniVisual kind="parabola-vertex" accent="#F5C25B" />
+                <EquationMiniVisual kind="parabola-vertex" accent="#E89B3C" />
               </div>
               <div className="instrument-panel px-3 py-2 overflow-x-auto">
                 <MathTex
                   tex="f(x) = a(x - h)^2 + k"
                   displayMode
-                  className="text-lg text-[#F7F4EC]"
+                  className="text-lg text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Exposes the extremum <MathTex tex="(h, k)" /> and symmetry axis{' '}
                 <MathTex tex="x = h" /> immediately without extra calculation.
               </p>
@@ -399,24 +399,24 @@ export function QuadraticLessonPage() {
 
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] text-[#F5C25B] uppercase tracking-wider">
+                <span className="font-mono-data text-micro text-[var(--course-algebra-1)] uppercase tracking-wider">
                   Standard Form &amp; Discriminant Δ
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 02
                 </span>
               </div>
               <div aria-label="Discriminant regimes Δ < 0, Δ = 0, Δ > 0">
-                <EquationMiniVisual kind="parabola-discriminant" accent="#F5C25B" />
+                <EquationMiniVisual kind="parabola-discriminant" accent="#E89B3C" />
               </div>
               <div className="instrument-panel px-3 py-2 overflow-x-auto">
                 <MathTex
                   tex="f(x) = ax^2 + bx + c"
                   displayMode
-                  className="text-lg text-[#F7F4EC]"
+                  className="text-lg text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Reveals y-intercept <MathTex tex="(0, c)" /> directly. Vertex abscissa satisfies{' '}
                 <MathTex tex="h = -\frac{b}{2a}" /> and discriminant{' '}
                 <MathTex tex="\Delta = b^2 - 4ac" />.
@@ -425,10 +425,10 @@ export function QuadraticLessonPage() {
 
             <div className="instrument-frame p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10.5px] text-[#45E6A6] uppercase tracking-wider">
+                <span className="font-mono-data text-micro text-viz-ok uppercase tracking-wider">
                   Factored Form (Roots First)
                 </span>
-                <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                   EQ 03
                 </span>
               </div>
@@ -439,10 +439,10 @@ export function QuadraticLessonPage() {
                 <MathTex
                   tex="f(x) = a(x - r_1)(x - r_2)"
                   displayMode
-                  className="text-lg text-[#F7F4EC]"
+                  className="text-lg text-ink-1"
                 />
               </div>
-              <p className="text-xs text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Valid over ℝ when <MathTex tex="\Delta \ge 0" />. Axis of symmetry is the exact
                 midpoint <MathTex tex="h = \frac{r_1 + r_2}{2}" />.
               </p>
@@ -454,10 +454,10 @@ export function QuadraticLessonPage() {
         <section id="layer-3" className="instrument-frame fiducial-frame p-5 sm:p-7 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F5C25B]">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-1)]">
                 Layer 03 · Synchronized Worked Example
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Deconstructing <MathTex tex="f(x) = 2x^2 - 8x + 6" />
               </h2>
             </div>
@@ -470,7 +470,7 @@ export function QuadraticLessonPage() {
                   setWorkedIdx((prev) => (prev - 1 + WORKED_STEPS.length) % WORKED_STEPS.length);
                 }}
                 aria-label="Previous worked step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -479,9 +479,9 @@ export function QuadraticLessonPage() {
                 onClick={() => setAutoPlayWorked((p) => !p)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono-data border transition-all"
                 style={{
-                  borderColor: autoPlayWorked ? '#F5C25B' : 'rgba(244, 196, 108, 0.28)',
-                  backgroundColor: autoPlayWorked ? 'rgba(245, 194, 91, 0.18)' : '#0B0C12',
-                  color: autoPlayWorked ? '#F5C25B' : '#F7F4EC',
+                  borderColor: autoPlayWorked ? '#E89B3C' : 'rgba(244, 196, 108, 0.28)',
+                  backgroundColor: autoPlayWorked ? 'rgba(232, 155, 60, 0.18)' : '#0B0B12',
+                  color: autoPlayWorked ? '#E89B3C' : '#F7F4EC',
                 }}
               >
                 {autoPlayWorked ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -494,19 +494,19 @@ export function QuadraticLessonPage() {
                   setWorkedIdx((prev) => (prev + 1) % WORKED_STEPS.length);
                 }}
                 aria-label="Next worked step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/50 transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          <div className="h-1 w-full rounded-full bg-[#060609] border border-[#F4C46C]/15 overflow-hidden">
+          <div className="h-1 w-full rounded-full bg-[var(--bg-void)] border border-[#F4C46C]/15 overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{
-                background: 'linear-gradient(90deg, #F4C46C, #F5C25B, #45E6A6)',
-                boxShadow: '0 0 10px #F5C25B',
+                background: 'linear-gradient(90deg, #F4C46C, #E89B3C, #45E6A6)',
+                boxShadow: '0 0 10px #E89B3C',
               }}
               initial={false}
               animate={{ width: `${workedPct}%` }}
@@ -529,16 +529,16 @@ export function QuadraticLessonPage() {
                     }}
                     className="w-full text-left p-4 rounded-xl border transition-all space-y-1.5"
                     style={{
-                      backgroundColor: active ? 'rgba(244, 196, 108, 0.1)' : '#0B0C12',
-                      borderColor: active ? '#F5C25B' : 'rgba(244, 196, 108, 0.16)',
-                      boxShadow: active ? '0 0 22px -10px rgba(245, 194, 91, 0.85)' : undefined,
+                      backgroundColor: active ? 'rgba(244, 196, 108, 0.1)' : '#0B0B12',
+                      borderColor: active ? '#E89B3C' : 'rgba(244, 196, 108, 0.16)',
+                      boxShadow: active ? '0 0 22px -10px rgba(232, 155, 60, 0.85)' : undefined,
                     }}
                   >
-                    <p className="font-mono-data text-[11px] text-[#F5C25B]">{st.title}</p>
+                    <p className="font-mono-data text-micro text-[var(--course-algebra-1)]">{st.title}</p>
                     <div className="overflow-x-auto">
-                      <MathTex tex={st.tex} displayMode className="text-sm text-[#F7F4EC]" />
+                      <MathTex tex={st.tex} displayMode className="text-sm text-ink-1" />
                     </div>
-                    <p className="text-xs text-[#A8B2C6] leading-relaxed">{st.note}</p>
+                    <p className="text-xs text-ink-2 leading-relaxed">{st.note}</p>
                   </motion.button>
                 );
               })}
@@ -552,12 +552,12 @@ export function QuadraticLessonPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="instrument-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-[#F5C25B]/35"
+                  className="instrument-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-[#E89B3C]/35"
                 >
-                  <span className="font-mono-data text-[11px] text-[#F5C25B]">
+                  <span className="font-mono-data text-micro text-[var(--course-algebra-1)]">
                     ACTIVE FEATURE · 0{workedIdx + 1} / 0{WORKED_STEPS.length}
                   </span>
-                  <span className="text-xs text-[#F7F4EC]">
+                  <span className="text-xs text-ink-1">
                     {WORKED_STEPS[workedIdx].title.replace(/^Step \d+ · /, '')}
                   </span>
                 </motion.div>
@@ -577,14 +577,14 @@ export function QuadraticLessonPage() {
           <div className="pt-5 border-t hairline-rule space-y-3 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-0.5 min-w-0">
-                <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#F4C46C] block">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] block">
                   Kinetic Step-by-Step Proof · Completing the Square
                 </span>
-                <h3 className="font-serif-editorial text-xl sm:text-2xl text-[#F7F4EC]">
+                <h3 className="font-serif-editorial text-xl sm:text-2xl text-ink-1">
                   Watch <MathTex tex="ax^2 + bx + c = 0" /> Morph Into the Quadratic Formula
                 </h3>
               </div>
-              <span className="font-mono-data text-[10.5px] text-[#45E6A6]">
+              <span className="font-mono-data text-micro text-viz-ok">
                 Follow every color-coded symbol as it moves
               </span>
             </div>
@@ -595,16 +595,16 @@ export function QuadraticLessonPage() {
         {/* LAYER 4: Interactive Practice */}
         <section id="layer-4" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F5C25B]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-1)]">
               Layer 04 · Interactive Mastery Practice
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Verify Concepts with Step-by-Step Solutions
             </h2>
           </div>
           <PracticeEngine
             questions={PRACTICE_QUESTIONS}
-            accentColor="#F5C25B"
+            accentColor="#E89B3C"
             visualKinds={['parabola-vertex', 'parabola-discriminant', 'area-factor', 'parabola-standard']}
           />
         </section>
@@ -719,17 +719,17 @@ export function QuadraticLessonPage() {
         {/* LAYER 6: Real-World Application */}
         <section id="layer-6" className="space-y-4 scroll-mt-24">
           <div>
-            <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F5C25B]">
+            <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-1)]">
               Layer 06 · Real-World Telemetry Application
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Parabolic Fountain Jet &amp; Domain Constraints
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div className="lg:col-span-5 instrument-frame p-5 space-y-4">
-              <p className="text-sm text-[#A8B2C6] leading-relaxed">
+              <p className="text-sm text-ink-2 leading-relaxed">
                 Adjust the nozzle height <MathTex tex="h_0" /> and target apex{' '}
                 <MathTex tex="(t_{\text{peak}}, y_{\max})" />. While the pure mathematical parabola
                 extends infinitely, the physical water stream exists only over the non-negative
@@ -739,8 +739,8 @@ export function QuadraticLessonPage() {
               <div className="space-y-3">
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Nozzle Height (h₀)</span>
-                    <span className="text-[#F5C25B]">{launchH0.toFixed(1)} m</span>
+                    <span className="text-ink-2">Nozzle Height (h₀)</span>
+                    <span className="text-[var(--course-algebra-1)]">{launchH0.toFixed(1)} m</span>
                   </div>
                   <input
                     type="range"
@@ -750,14 +750,14 @@ export function QuadraticLessonPage() {
                     value={launchH0}
                     onChange={(e) => setLaunchH0(parseFloat(e.target.value))}
                     className="meridian-slider"
-                    style={{ ['--slider-accent' as string]: '#F5C25B' }}
+                    style={{ ['--slider-accent' as string]: '#E89B3C' }}
                   />
                 </label>
 
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#46D6E8]">Time to Apex (t_peak)</span>
-                    <span className="text-[#46D6E8]">{peakTime.toFixed(1)} s</span>
+                    <span className="text-viz-given">Time to Apex (t_peak)</span>
+                    <span className="text-viz-given">{peakTime.toFixed(1)} s</span>
                   </div>
                   <input
                     type="range"
@@ -773,8 +773,8 @@ export function QuadraticLessonPage() {
 
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#FF8563]">Apex Height (y_max)</span>
-                    <span className="text-[#FF8563]">{peakHeight.toFixed(1)} m</span>
+                    <span className="text-viz-error">Apex Height (y_max)</span>
+                    <span className="text-viz-error">{peakHeight.toFixed(1)} m</span>
                   </div>
                   <input
                     type="range"
@@ -791,16 +791,16 @@ export function QuadraticLessonPage() {
 
               <div className="instrument-panel p-4 space-y-1.5 text-xs font-mono-data">
                 <div className="flex justify-between">
-                  <span className="text-[#A8B2C6]">Gravity Curvature (a):</span>
-                  <span className="text-[#F5C25B]">{fountain.aJet.toFixed(2)} m/s²</span>
+                  <span className="text-ink-2">Gravity Curvature (a):</span>
+                  <span className="text-[var(--course-algebra-1)]">{fountain.aJet.toFixed(2)} m/s²</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A8B2C6]">Basin Impact (t_land):</span>
-                  <span className="text-[#45E6A6]">{fountain.tLand.toFixed(2)} s</span>
+                  <span className="text-ink-2">Basin Impact (t_land):</span>
+                  <span className="text-viz-ok">{fountain.tLand.toFixed(2)} s</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A8B2C6]">Valid Domain:</span>
-                  <span className="text-[#F7F4EC]">[0, {fountain.tLand.toFixed(2)}] s</span>
+                  <span className="text-ink-2">Valid Domain:</span>
+                  <span className="text-ink-1">[0, {fountain.tLand.toFixed(2)}] s</span>
                 </div>
               </div>
             </div>
@@ -821,16 +821,16 @@ export function QuadraticLessonPage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#F5C25B]" />
-              <h2 className="font-serif-editorial text-2xl text-[#F7F4EC]">
+              <Layers className="w-4 h-4 text-[var(--course-algebra-1)]" />
+              <h2 className="font-serif-editorial text-2xl text-ink-1">
                 Embedded Course Instrument
               </h2>
             </div>
             <Link
               to="/instruments"
-              className="inline-flex items-center gap-1.5 text-xs font-mono-data text-[#FFE29E] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-mono-data text-[var(--gold-starlight)] hover:underline"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#F5C25B]" /> Open Full 3D &amp; Interactive Labs
+              <Sparkles className="w-3.5 h-3.5 text-[var(--course-algebra-1)]" /> Open Full 3D &amp; Interactive Labs
             </Link>
           </div>
           <QuadraticWorkbench />
@@ -840,19 +840,19 @@ export function QuadraticLessonPage() {
         <section id="layer-7" className="instrument-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F5C25B]">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--course-algebra-1)]">
                 Layer 07 · Verified Standards &amp; Official Sources
               </span>
-              <h2 className="font-serif-editorial text-2xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl text-ink-1">
                 Florida B.E.S.T. / CPALMS Alignment
               </h2>
-              <p className="text-xs text-[#A8B2C6] mt-1">
+              <p className="text-xs text-ink-2 mt-1">
                 Algebra 1 Course Code{' '}
                 <a
                   href={FLDOE_SOURCES.cpalmsAlg1.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#FFE29E] underline underline-offset-2"
+                  className="text-[var(--gold-starlight)] underline underline-offset-2"
                 >
                   1200310 (CPALMS)
                 </a>{' '}
@@ -861,7 +861,7 @@ export function QuadraticLessonPage() {
                   href={FLDOE_SOURCES.bestPdf.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#F7F4EC] underline underline-offset-2"
+                  className="text-ink-1 underline underline-offset-2"
                 >
                   FLDOE B.E.S.T. Mathematics PDF
                 </a>{' '}
@@ -870,9 +870,9 @@ export function QuadraticLessonPage() {
             </div>
             <Link
               to="/textbook"
-              className="inline-flex items-center gap-1.5 font-mono-data text-[11px] text-[#FFE29E] hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono-data text-micro text-[var(--gold-starlight)] hover:underline"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#F4C46C]" /> View in FL Textbook Hub
+              <BookOpen className="w-3.5 h-3.5 text-[var(--gold-champagne)]" /> View in FL Textbook Hub
             </Link>
           </div>
 
@@ -883,19 +883,19 @@ export function QuadraticLessonPage() {
               return (
                 <div key={code} className="instrument-panel p-4 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-data text-xs text-[#F5C25B]">{std.code}</span>
+                    <span className="font-mono-data text-xs text-[var(--course-algebra-1)]">{std.code}</span>
                     <a
                       href={std.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono-data text-[11px] text-[#A8B2C6] hover:text-[#FFE29E]"
+                      className="inline-flex items-center gap-1 font-mono-data text-micro text-ink-2 hover:text-[var(--gold-starlight)]"
                     >
                       {std.sourceLabel} <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-xs text-[#F7F4EC] leading-relaxed">{std.description}</p>
+                  <p className="text-xs text-ink-1 leading-relaxed">{std.description}</p>
                   {std.clarification && (
-                    <p className="text-[11px] text-[#727D94] leading-snug">{std.clarification}</p>
+                    <p className="text-micro text-ink-3 leading-snug">{std.clarification}</p>
                   )}
                 </div>
               );
@@ -904,26 +904,26 @@ export function QuadraticLessonPage() {
 
           {nextNode && (
             <div className="pt-4 border-t hairline-rule flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#A8B2C6]">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+              <div className="text-xs text-ink-2">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Continue Algebra 1 Sequence
                 </span>
-                <strong className="text-[#F7F4EC] font-serif-editorial text-lg">
+                <strong className="text-ink-1 font-serif-editorial text-lg">
                   {nextNode.code} · {nextNode.title}
                 </strong>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/frontier"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[#0B0C12] text-[#FFE29E] hover:border-[#FFE29E]/65 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 transition-colors"
                 >
-                  <Orbit className="w-3.5 h-3.5 text-[#F4C46C]" />
+                  <Orbit className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
                   String 3D Bridge
                 </Link>
                 <Link
                   to={nextNode.route}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(244,196,108,0.6)]"
-                  style={{ background: 'linear-gradient(135deg, #F5C25B, #FFE29E)' }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[var(--bg-void)] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(244,196,108,0.6)]"
+                  style={{ background: 'linear-gradient(135deg, #E89B3C, #FFE29E)' }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Next Visual Lesson

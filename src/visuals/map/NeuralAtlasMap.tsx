@@ -22,10 +22,10 @@ export interface NeuralAtlasMapProps {
 const COURSE_ORDER: CourseId[] = ['algebra-1', 'geometry', 'algebra-2', 'precalculus'];
 
 const AUREA_COURSE_ACCENT: Record<CourseId, string> = {
-  'algebra-1': '#F5C25B',
-  geometry: '#46D6E8',
-  'algebra-2': '#45E6A6',
-  precalculus: '#FF8563',
+  'algebra-1': COURSES['algebra-1'].accent,
+  geometry: COURSES.geometry.accent,
+  'algebra-2': COURSES['algebra-2'].accent,
+  precalculus: COURSES.precalculus.accent,
 };
 
 interface EdgeDef {
@@ -419,8 +419,8 @@ export function NeuralAtlasMap({
         // Node title below pearl
         if (!isNarrow || isFocus || isSelected) {
           ctx.font = isFocus
-            ? '600 9.5px "IBM Plex Sans", sans-serif'
-            : '500 8.5px "IBM Plex Sans", sans-serif';
+            ? '600 9.5px "Plus Jakarta Sans", sans-serif'
+            : '500 8.5px "Plus Jakarta Sans", sans-serif';
           ctx.fillStyle = isFocus
             ? '#FFE29E'
             : isRel
@@ -698,14 +698,14 @@ export function NeuralAtlasMap({
             >
               <Minus className="w-3 h-3" />
             </button>
-            <span className="font-mono-data text-[10px] text-[#FFE29E] px-1 min-w-[38px] text-center">
+            <span className="font-mono-data text-micro text-[var(--gold-starlight)] px-1 min-w-[38px] text-center">
               {zoomPct}%
             </span>
             <button
               type="button"
               onClick={() => applyZoom(viewRef.current.zoom + 0.2)}
               aria-label="Zoom in constellation"
-              className="p-1 rounded-full text-[#A8B2C6] hover:text-[#FFE29E] hover:bg-white/[0.06]"
+              className="p-1 rounded-full text-ink-2 hover:text-[var(--gold-starlight)] hover:bg-white/[0.06]"
             >
               <Plus className="w-3 h-3" />
             </button>
@@ -714,7 +714,7 @@ export function NeuralAtlasMap({
               onClick={resetView}
               aria-label="Reset pan and zoom"
               title="Reset view"
-              className="p-1 rounded-full text-[#A8B2C6] hover:text-[#FFE29E] hover:bg-white/[0.06]"
+              className="p-1 rounded-full text-ink-2 hover:text-[var(--gold-starlight)] hover:bg-white/[0.06]"
             >
               <Maximize2 className="w-3 h-3" />
             </button>
@@ -723,7 +723,7 @@ export function NeuralAtlasMap({
 
         {/* Crisp Bottom-Right Legend Pill */}
         <div
-          className="pointer-events-none hidden sm:flex absolute bottom-3 right-3 rounded-full px-3.5 py-1.5 bg-[#0B0C12]/90 backdrop-blur-md border items-center gap-3 text-[10px] font-mono-data text-[#A8B2C6]"
+          className="pointer-events-none hidden sm:flex absolute bottom-3 right-3 rounded-full px-3.5 py-1.5 bg-[#0B0C12]/90 backdrop-blur-md border items-center gap-3 text-micro font-mono-data text-ink-2"
           style={{ borderColor: 'rgba(244, 196, 108, 0.22)' }}
         >
           <span className="flex items-center gap-1.5">
@@ -756,19 +756,19 @@ export function NeuralAtlasMap({
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="font-mono-data text-[10px] uppercase tracking-wider"
+                className="font-mono-data text-micro uppercase tracking-wider"
                 style={{ color: selectedAccent }}
               >
                 {selectedCourse.title} · {selectedNode.code}
               </span>
-              <span className="font-mono-data text-[10px] px-2 py-0.5 rounded-full bg-[#45E6A6]/15 text-[#45E6A6]">
+              <span className="font-mono-data text-micro px-2 py-0.5 rounded-full bg-[#45E6A6]/15 text-viz-ok">
                 7-Layer Lesson Live
               </span>
             </div>
-            <h3 className="font-serif-editorial text-xl sm:text-2xl text-[#F7F4EC] leading-tight">
+            <h3 className="font-serif-editorial text-xl sm:text-2xl text-ink-1 leading-tight">
               {selectedNode.title}
             </h3>
-            <p className="text-xs text-[#A8B2C6] leading-relaxed">{selectedNode.summary}</p>
+            <p className="text-xs text-ink-2 leading-relaxed">{selectedNode.summary}</p>
           </div>
         </div>
 
@@ -777,9 +777,9 @@ export function NeuralAtlasMap({
             className="rounded-lg px-3.5 py-2 overflow-x-auto bg-[#060609] border"
             style={{ borderColor: 'rgba(244, 196, 108, 0.17)' }}
           >
-            <MathTex tex={selectedNode.formulaTex} className="text-xs sm:text-sm text-[#FFE29E]" />
+            <MathTex tex={selectedNode.formulaTex} className="text-xs sm:text-sm text-[var(--gold-starlight)]" />
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono-data">
+          <div className="flex flex-wrap items-center gap-1.5 text-micro font-mono-data">
             {selectedNode.prerequisites.slice(0, 3).map((pid) => {
               const p = nodeMap.get(pid);
               if (!p) return null;

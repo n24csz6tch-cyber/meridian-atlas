@@ -220,7 +220,7 @@ export function QuadraticWorkbench() {
                 setC(p.c);
               }}
               title={p.note}
-              className="px-2.5 py-1 rounded text-xs font-mono-data bg-[#0D121A] border border-[rgba(237,235,228,0.14)] text-[#9CA6B8] hover:text-[#EDEBE4] hover:border-[#E5A94C]/60 transition-colors"
+              className="px-2.5 py-1 rounded text-xs font-mono-data bg-[#0D121A] border border-[rgba(237,235,228,0.14)] text-ink-2 hover:text-[#EDEBE4] hover:border-[#E5A94C]/60 transition-colors"
             >
               {p.label}
             </button>
@@ -287,7 +287,7 @@ export function QuadraticWorkbench() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-5 space-y-3">
           <div className="p-3 rounded bg-[#0D121A] border border-[rgba(237,235,228,0.1)] flex items-center justify-between gap-2">
-            <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#6C7689]">
+            <span className="font-mono-data text-micro uppercase tracking-wider text-ink-3">
               Target Eq.
             </span>
             <MathTex tex={eqTex} className="text-sm text-[#EDEBE4]" />
@@ -306,7 +306,7 @@ export function QuadraticWorkbench() {
                 className={`py-1.5 px-2 rounded text-xs font-medium transition-colors ${
                   tab === t.id
                     ? 'bg-[#E5A94C]/18 text-[#E5A94C] border border-[#E5A94C]/40'
-                    : 'text-[#9CA6B8] hover:text-[#EDEBE4]'
+                    : 'text-ink-2 hover:text-[#EDEBE4]'
                 }`}
               >
                 {t.label}
@@ -327,13 +327,13 @@ export function QuadraticWorkbench() {
                   className="p-3.5 rounded bg-[#0D121A] border border-[rgba(237,235,228,0.1)] hover:border-[#E5A94C]/50 cursor-pointer transition-colors space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-data text-[11px] text-[#E5A94C]">{st.title}</span>
-                    <span className="font-mono-data text-[10px] text-[#6C7689]">
+                    <span className="font-mono-data text-micro text-[#E5A94C]">{st.title}</span>
+                    <span className="font-mono-data text-micro text-ink-3">
                       hover to sync graph
                     </span>
                   </div>
                   <MathTex tex={st.tex} displayMode className="text-sm text-[#EDEBE4]" />
-                  <p className="text-xs text-[#9CA6B8] leading-snug">{st.note}</p>
+                  <p className="text-xs text-ink-2 leading-snug">{st.note}</p>
                 </div>
               ))}
             </div>
@@ -346,7 +346,7 @@ export function QuadraticWorkbench() {
                   onMouseLeave={() => setActiveFeature(null)}
                   className="p-3 rounded bg-[#0D121A] border border-[rgba(237,235,228,0.1)] hover:border-[#E5A94C]/50 flex flex-wrap items-center justify-between gap-2 transition-colors"
                 >
-                  <span className="text-xs font-medium text-[#9CA6B8]">{row.label}</span>
+                  <span className="text-xs font-medium text-ink-2">{row.label}</span>
                   <MathTex tex={row.tex} className="text-xs sm:text-sm text-[#EDEBE4]" />
                 </div>
               ))}

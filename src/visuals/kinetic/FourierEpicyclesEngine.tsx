@@ -820,10 +820,10 @@ export function FourierEpicyclesEngine({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: preset.accent, boxShadow: `0 0 10px ${preset.accent}` }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Fourier Epicycles Workbench
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             N = {harmonicsN} {harmonicsN === 1 ? 'circle' : 'circles'}
           </span>
         </div>
@@ -878,9 +878,9 @@ export function FourierEpicyclesEngine({
           />
 
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.22)]">
-            <div className="font-mono-data text-[10px] text-[#A8B2C6]">
+            <div className="font-mono-data text-micro text-ink-2">
               {preset.label}{' '}
-              <span className="text-[#FFE29E] font-semibold">· {harmonicsN} Epicycles</span>
+              <span className="text-[var(--gold-starlight)] font-semibold">· {harmonicsN} Epicycles</span>
             </div>
           </div>
 
@@ -894,10 +894,10 @@ export function FourierEpicyclesEngine({
                       key={item.id}
                       type="button"
                       onClick={() => setPresetId(item.id)}
-                      className={`px-2 py-1 rounded text-[10px] font-mono-data border transition-all ${
+                      className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
-                          ? 'text-[#060609] font-semibold'
-                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={
                         active ? { backgroundColor: item.accent, borderColor: item.accent } : undefined
@@ -909,7 +909,7 @@ export function FourierEpicyclesEngine({
                 })}
               </div>
               <div className="flex items-center gap-2 bg-[#0B0C12]/85 px-2.5 py-1 rounded border border-[rgba(244,196,108,0.2)]">
-                <span className="font-mono-data text-[10px] text-[#F4C46C]">N={harmonicsN}</span>
+                <span className="font-mono-data text-micro text-[var(--gold-champagne)]">N={harmonicsN}</span>
                 <input
                   type="range"
                   min={1}
@@ -931,10 +931,10 @@ export function FourierEpicyclesEngine({
           <div className="lg:col-span-5 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
             <div className="space-y-3 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                   Curve &amp; Wave Presets
                 </span>
-                <span className="font-mono-data text-[10px] text-[#F4C46C]">{preset.badge}</span>
+                <span className="font-mono-data text-micro text-[var(--gold-champagne)]">{preset.badge}</span>
               </div>
 
               <div className="flex flex-wrap gap-1.5">
@@ -1007,20 +1007,20 @@ export function FourierEpicyclesEngine({
             {/* Live Fourier Sum + Teen-Friendly Explanation */}
             <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.18)] space-y-2.5 min-w-0">
               <div className="flex items-center justify-between">
-                <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[#727D94]">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-3">
                   Live Fourier Partial Sum
                 </span>
-                <span className="font-mono-data text-[10px] text-[#45E6A6]">
+                <span className="font-mono-data text-micro text-viz-ok">
                   Top freq {Math.max(...activeTerms.map((t) => Math.abs(t.freq)))}×
                 </span>
               </div>
 
               <div className="overflow-x-auto max-w-full py-1">
-                <MathTex tex={formulaTex} className="text-xs sm:text-sm text-[#FFE29E]" />
+                <MathTex tex={formulaTex} className="text-xs sm:text-sm text-[var(--gold-starlight)]" />
               </div>
 
               <div className="pt-2 border-t border-[rgba(244,196,108,0.12)] space-y-1">
-                <div className="font-mono-data text-[10px] uppercase tracking-[0.12em] text-[#F4C46C]">
+                <div className="font-mono-data text-micro uppercase tracking-[0.12em] text-[var(--gold-champagne)]">
                   Why More Circles Sharpen Corners
                 </div>
                 <p className="text-xs text-[#A8B2C6] leading-relaxed">

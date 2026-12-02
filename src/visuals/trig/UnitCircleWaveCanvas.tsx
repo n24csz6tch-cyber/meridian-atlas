@@ -410,7 +410,7 @@ export function UnitCircleWaveCanvas({
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: '#FF785A', boxShadow: '0 0 10px #FF785A' }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#A7B3C7]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
             Unit Circle ↔ Harmonic Projection
           </span>
         </div>
@@ -425,7 +425,7 @@ export function UnitCircleWaveCanvas({
                   setPlaying(false);
                   setTheta(sp.rad / frequency);
                 }}
-                className="px-2 py-0.5 rounded text-[11px] font-mono-data border border-[rgba(237,235,228,0.12)] text-[#A7B3C7] hover:text-[#F2F0E8] hover:border-[rgba(237,235,228,0.3)]"
+                className="px-2 py-0.5 rounded text-micro font-mono-data border border-[rgba(237,235,228,0.12)] text-ink-2 hover:text-[#F2F0E8] hover:border-[rgba(237,235,228,0.3)]"
               >
                 {sp.label}
               </button>
@@ -434,10 +434,10 @@ export function UnitCircleWaveCanvas({
           <button
             type="button"
             onClick={() => setShowCosine((v) => !v)}
-            className={`px-2 py-0.5 rounded text-[11px] font-mono-data border ${
+            className={`px-2 py-0.5 rounded text-micro font-mono-data border ${
               showCosine
                 ? 'bg-[#38D4FF]/15 text-[#38D4FF] border-[#38D4FF]/45'
-                : 'text-[#A7B3C7] border-[rgba(237,235,228,0.14)]'
+                : 'text-ink-2 border-[rgba(237,235,228,0.14)]'
             }`}
           >
             cos θ
@@ -475,11 +475,11 @@ export function UnitCircleWaveCanvas({
         />
 
         {/* Telemetry strip bottom-left */}
-        <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded px-3 py-1.5 flex flex-wrap items-center gap-3 text-[11px] font-mono-data">
+        <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded px-3 py-1.5 flex flex-wrap items-center gap-3 text-micro font-mono-data">
           <span className="text-[#F4B956]">θ = {theta.toFixed(2)} rad</span>
           <span className="text-[#FF785A]">A·sin = {sinNum.toFixed(2)}</span>
           <span className="text-[#38D4FF]">A·cos = {cosNum.toFixed(2)}</span>
-          <span className="text-[#34E8A5]">
+          <span className="text-viz-ok">
             tan = {tanNum === null ? 'undef' : tanNum.toFixed(2)}
           </span>
         </div>
@@ -488,7 +488,7 @@ export function UnitCircleWaveCanvas({
       {!compact && (
         <div className="px-4 py-3 border-t hairline-rule bg-[#080C15]/95 flex flex-wrap items-center gap-5 text-xs">
           <label className="flex-1 min-w-[160px] space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A7B3C7]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>Angle θ</span>
               <span className="text-[#F4B956]">
                 {theta.toFixed(2)} rad ({((theta * 180) / Math.PI).toFixed(0)}°)
@@ -510,7 +510,7 @@ export function UnitCircleWaveCanvas({
           </label>
 
           <label className="flex-1 min-w-[140px] space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A7B3C7]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>Amplitude A</span>
               <span className="text-[#FF785A]">{amplitude.toFixed(2)}</span>
             </span>
@@ -527,7 +527,7 @@ export function UnitCircleWaveCanvas({
           </label>
 
           <label className="flex-1 min-w-[140px] space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A7B3C7]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>Frequency B</span>
               <span className="text-[#38D4FF]">{frequency.toFixed(2)}×</span>
             </span>
@@ -543,7 +543,7 @@ export function UnitCircleWaveCanvas({
             />
           </label>
 
-          <div className="text-xs text-[#A7B3C7]">
+          <div className="text-xs text-ink-2">
             <MathTex tex="P(\theta) = (\cos\theta,\; \sin\theta)" className="text-sm text-[#F2F0E8]" />
           </div>
         </div>

@@ -25,6 +25,7 @@ import {
   Waypoints,
 } from 'lucide-react';
 import { AtlasShell } from '../components/AtlasShell';
+import { COURSES } from '../data/curriculumGraph';
 import { CourseId } from '../data/standards';
 import { QuadraticWorkbench } from '../instruments/QuadraticWorkbench';
 import { SolidNetLab } from '../instruments/SolidNetLab';
@@ -167,7 +168,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: '3D Matrix Space Warp',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#FFE29E',
+    accent: COURSES['algebra-2'].accent,
     tag: 'ALGEBRA 2 · THREE.JS 3×3 BASIS & DETERMINANT VOLUME',
     description:
       'Stretch, shear, rotate, and mirror-flip a 3D lattice and unit cube while tracking basis vectors (î, ĵ, k̂) and signed volume det(A).',
@@ -180,7 +181,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: '360° Solid of Revolution',
     category: 'geometry',
     course: 'geometry',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     tag: 'GEOMETRY & CALCULUS · THREE.JS LATHE & DISK VOLUME',
     description:
       'Spin 2D curves 360° into crystal 3D bowls, vases, and cones while sliding a glowing circular cross-section disk along the axis.',
@@ -193,7 +194,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Fourier Epicycles Engine',
     category: 'precalculus',
     course: 'precalculus',
-    accent: '#F4C46C',
+    accent: COURSES.precalculus.accent,
     tag: 'PRECALCULUS · 3B1B PHASOR CIRCLES & DFT CONTOURS',
     description:
       'Link rotating circles tip-to-tail to draw square waves, sawtooth ramps, hearts, 5-point stars, and figure-8 infinity loops live.',
@@ -270,7 +271,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Neural Matrix Engine',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     tag: 'MATRIX CALCULUS · LIVE BACKPROPAGATION',
     description:
       'Watch real matrix multiplication, activation functions, and gradient descent train live firing synapses.',
@@ -283,7 +284,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Vortex & Chaos Theater',
     category: 'precalculus',
     course: 'precalculus',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     tag: 'DYNAMICAL SYSTEMS · LORENZ & FOURIER',
     description:
       'Switch between curl vector fields, Lorenz butterfly chaos, Fourier epicycles, and complex phase streamlines.',
@@ -296,7 +297,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Quadratic Workbench',
     category: 'algebra-1',
     course: 'algebra-1',
-    accent: '#F5C25B',
+    accent: COURSES['algebra-1'].accent,
     tag: 'ALGEBRA 1 · DISCRIMINANT & VERTEX SOLVER',
     description:
       'Drag parabola vertices directly, watch Δ = b² − 4ac flip roots, and step through completing the square.',
@@ -309,7 +310,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Algebraic Dataflow & Wave',
     category: 'algebra-1',
     course: 'algebra-1',
-    accent: '#F5C25B',
+    accent: COURSES['algebra-1'].accent,
     tag: 'ALGEBRA 1 · DATAFLOW CONDUITS & OSCILLOSCOPE',
     description:
       'Stream live numbers through linear scaling ax + b and quadratic warping into a real-time multi-wave oscilloscope.',
@@ -322,7 +323,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Structure, Slope & Growth',
     category: 'algebra-1',
     course: 'algebra-1',
-    accent: '#F5C25B',
+    accent: COURSES['algebra-1'].accent,
     tag: 'ALGEBRA 1 · AREA MODELS, SLOPE & EXPONENTIALS',
     description:
       'Interactive laboratories for algebraic area factorization, secant slope triangles, and exponential asymptotes.',
@@ -335,7 +336,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Abs Value & Radicals',
     category: 'algebra-1',
     course: 'algebra-1',
-    accent: '#F5C25B',
+    accent: COURSES['algebra-1'].accent,
     tag: 'ALGEBRA 1 · PIECEWISE V-SHIFTS & EXPONENTS',
     description:
       'Explore piecewise absolute value shifts alongside rational exponent and square-root domain curves.',
@@ -348,7 +349,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Inequalities & Systems',
     category: 'algebra-1',
     course: 'algebra-1',
-    accent: '#F5C25B',
+    accent: COURSES['algebra-1'].accent,
     tag: 'ALGEBRA 1 · HALF-PLANES & GAUSSIAN PENCILS',
     description:
       'Shade feasible linear inequality wedges and slide intersecting lines across exact solution coordinates.',
@@ -361,7 +362,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Linear Regression & Residuals',
     category: 'algebra-1',
     course: 'algebra-1',
-    accent: '#F5C25B',
+    accent: COURSES['algebra-1'].accent,
     tag: 'ALGEBRA 1 · LEAST-SQUARES SQUARES',
     description:
       'See vertical prediction residuals visualized as glowing squares minimized along the regression line.',
@@ -374,7 +375,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Angles, Congruence & Quads',
     category: 'geometry',
     course: 'geometry',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     tag: 'GEOMETRY · TRANSVERSALS, SIMILARITY & POLYGONS',
     description:
       'Interactive laboratories for parallel transversals, triangle congruence, k² similarity scaling, and quadrilaterals.',
@@ -387,7 +388,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Pythagoras & Rigid Symmetry',
     category: 'geometry',
     course: 'geometry',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     tag: 'GEOMETRY · RIGHT TRIG & TRANSFORMATIONS',
     description:
       'Manipulate right-triangle area proofs, trigonometric ratios, and isometric reflections/rotations.',
@@ -400,7 +401,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Circles & Coordinate Proofs',
     category: 'geometry',
     course: 'geometry',
-    accent: '#46D6E8',
+    accent: COURSES.geometry.accent,
     tag: 'GEOMETRY · ARCS, SECTORS & ANALYTIC DISTANCE',
     description:
       'Inspect inscribed angles, tangent chords, circle sectors, perpendicular slopes, and midpoint bisectors.',
@@ -413,7 +414,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Logarithm & Inverse Lab',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     tag: 'ALGEBRA 2 · LOG LAWS & EXPONENTIAL REFLECTION',
     description:
       'Expand and condense logarithmic expressions interactively across the y = x symmetry mirror.',
@@ -426,7 +427,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Confidence Ribbon & Residuals',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     tag: 'ALGEBRA 2 & ML · 68-95-99.7% PROBABILITY BANDS',
     description:
       'Inspect layered 1σ, 2σ, and 3σ uncertainty ribbons with Monte Carlo residuals, live R², and Empirical Rule coverage.',
@@ -439,7 +440,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Nonlinear Systems & Radicals',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     tag: 'ALGEBRA 2 · PARABOLA INTERSECTIONS & INVERSES',
     description:
       'Track line-parabola tangent transitions and detect extraneous solutions in radical inverse equations.',
@@ -452,7 +453,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Pascal Binomial & Normal Bell',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     tag: 'ALGEBRA 2 · COMBINATORICS & Z-SCORE BANDS',
     description:
       'Generate binomial coefficients along Pascal paths and explore empirical normal distribution bands.',
@@ -465,7 +466,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Polynomials, Complex & Poles',
     category: 'algebra-2',
     course: 'algebra-2',
-    accent: '#45E6A6',
+    accent: COURSES['algebra-2'].accent,
     tag: 'ALGEBRA 2 · ARGAND PLANE, MULTIPLICITY & ASYMPTOTES',
     description:
       'Plot complex rotations, polynomial root bouncing vs. crossing, and rational function vertical poles.',
@@ -478,7 +479,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Unit Circle, Trig & Vectors',
     category: 'precalculus',
     course: 'precalculus',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     tag: 'PRECALCULUS · SINUSOIDS, IDENTITIES & PARALLELOGRAMS',
     description:
       'Connect circular rotation to sine waves, verify Pythagorean & double-angle identities, and drag 2D vectors.',
@@ -491,7 +492,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Parametric, Polar & 2D Conics',
     category: 'precalculus',
     course: 'precalculus',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     tag: 'PRECALCULUS · LISSAJOUS, POLAR ROSES & CONIC FOCI',
     description:
       'Trace Lissajous orbits, multi-petal polar rose blooms, and planar foci/eccentricity envelopes.',
@@ -504,7 +505,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Polar Harmonic Chord Ring',
     category: 'precalculus',
     course: 'precalculus',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     tag: 'PRECALCULUS · POLAR ROSES & GOLDEN CHORDS',
     description:
       'Scrub angle θ on orbital rings, trace sin/cos harmonic chords, and morph between circles, roses, and golden-ratio rosettes.',
@@ -517,7 +518,7 @@ const LAB_ITEMS: LabMeta[] = [
     label: 'Limits & Infinite Series',
     category: 'precalculus',
     course: 'precalculus',
-    accent: '#FF8563',
+    accent: COURSES.precalculus.accent,
     tag: 'PRECALCULUS · SECANT-TO-TANGENT & CONVERGENCE',
     description:
       'Watch h → 0 snap secant chords into calculus tangents and sum geometric series toward finite limits.',
@@ -530,10 +531,10 @@ const LAB_ITEMS: LabMeta[] = [
 const CATEGORY_FILTERS: { id: LabCategory; label: string; accent: string }[] = [
   { id: 'all', label: 'All 33 Labs', accent: '#F4C46C' },
   { id: 'frontier', label: '3D & String Frontier (6)', accent: '#FFE29E' },
-  { id: 'algebra-1', label: 'Algebra 1 (7)', accent: '#F5C25B' },
-  { id: 'geometry', label: 'Geometry (6)', accent: '#46D6E8' },
-  { id: 'algebra-2', label: 'Algebra 2 (7)', accent: '#45E6A6' },
-  { id: 'precalculus', label: 'Precalculus (7)', accent: '#FF8563' },
+  { id: 'algebra-1', label: 'Algebra 1 (7)', accent: COURSES['algebra-1'].accent },
+  { id: 'geometry', label: 'Geometry (6)', accent: COURSES.geometry.accent },
+  { id: 'algebra-2', label: 'Algebra 2 (7)', accent: COURSES['algebra-2'].accent },
+  { id: 'precalculus', label: 'Precalculus (7)', accent: COURSES.precalculus.accent },
 ];
 
 function isLabId(val: string | null): val is LabId {
@@ -575,7 +576,7 @@ export function InstrumentsPage() {
         <header className="space-y-5 border-b border-[rgba(244,196,108,0.16)] pb-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
-              <span className="font-mono-data text-[11px] uppercase tracking-[0.22em] text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 AUREA Precision Observatory · 33 Standalone Lab Suites (3D Shaders, Kinetic Proofs &amp; 35 Topic Engines)
               </span>
               <h1 className="font-serif-editorial text-3xl sm:text-5xl text-[#F7F4EC]">
@@ -671,7 +672,7 @@ export function InstrumentsPage() {
         >
           <div className="space-y-1 max-w-3xl">
             <span
-              className="font-mono-data text-[10px] uppercase tracking-[0.2em] block"
+              className="font-mono-data text-micro uppercase tracking-[0.14em] block"
               style={{ color: activeMeta.accent }}
             >
               {activeMeta.tag}

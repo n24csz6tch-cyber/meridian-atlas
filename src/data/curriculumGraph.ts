@@ -20,8 +20,8 @@ export const COURSES: Record<CourseId, CourseMeta> = {
     shortTitle: 'ALG I',
     cpalmsCode: '1200310',
     cpalmsUrl: FLDOE_SOURCES.cpalmsAlg1.url,
-    accent: '#F5C25B',
-    glow: 'rgba(245, 194, 91, 0.24)',
+    accent: '#E89B3C',
+    glow: 'rgba(232, 155, 60, 0.24)',
     lightName: 'Solar Gold',
     phaseStatus: 'live',
     description:
@@ -46,8 +46,8 @@ export const COURSES: Record<CourseId, CourseMeta> = {
     shortTitle: 'ALG II',
     cpalmsCode: '1200330',
     cpalmsUrl: FLDOE_SOURCES.cpalmsAlg2.url,
-    accent: '#45E6A6',
-    glow: 'rgba(69, 230, 166, 0.24)',
+    accent: '#5C9DFF',
+    glow: 'rgba(92, 157, 255, 0.24)',
     lightName: 'Jade Signal',
     phaseStatus: 'live',
     description:
@@ -59,8 +59,8 @@ export const COURSES: Record<CourseId, CourseMeta> = {
     shortTitle: 'PRECALC',
     cpalmsCode: '1202340',
     cpalmsUrl: FLDOE_SOURCES.cpalmsPrecalc.url,
-    accent: '#FF8563',
-    glow: 'rgba(255, 133, 99, 0.24)',
+    accent: '#B589F7',
+    glow: 'rgba(181, 137, 247, 0.24)',
     lightName: 'Amber-Coral',
     phaseStatus: 'live',
     description:

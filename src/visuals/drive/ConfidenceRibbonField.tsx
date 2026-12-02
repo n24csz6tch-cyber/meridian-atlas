@@ -567,10 +567,10 @@ export function ConfidenceRibbonField({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: activeModel.accent, boxShadow: `0 0 10px ${activeModel.accent}` }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Confidence Ribbon Field
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             R² = {stats.rSquared.toFixed(3)} · σ = {sigma.toFixed(2)}
           </span>
         </div>
@@ -628,10 +628,10 @@ export function ConfidenceRibbonField({
                       key={m.id}
                       type="button"
                       onClick={() => setCurveKind(m.id)}
-                      className={`px-2 py-1 rounded text-[10.5px] font-mono-data border transition-all ${
+                      className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
-                          ? 'text-[#060609] font-semibold'
-                          : 'bg-[#11131C] border-[rgba(244,196,108,0.18)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[var(--bg-panel)] border-[rgba(244,196,108,0.18)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={
                         active ? { backgroundColor: m.accent, borderColor: m.accent } : undefined
@@ -642,7 +642,7 @@ export function ConfidenceRibbonField({
                   );
                 })}
               </div>
-              <span className="font-mono-data text-[10.5px] text-[#FFE29E]">
+              <span className="font-mono-data text-micro text-[var(--gold-starlight)]">
                 R² = {stats.rSquared.toFixed(3)} · s = {stats.sampleStdDev.toFixed(2)}
               </span>
             </div>
@@ -651,9 +651,9 @@ export function ConfidenceRibbonField({
 
         {/* Full Telemetry & Sliders Panel */}
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
             <div className="space-y-3">
-              <div className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                 Regression Curve Model
               </div>
 
@@ -729,41 +729,41 @@ export function ConfidenceRibbonField({
             </div>
 
             {/* R^2, Std Dev, Empirical Rule & Residual Histogram */}
-            <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.18)] space-y-3">
+            <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] space-y-3">
               <div className="grid grid-cols-3 gap-2 font-mono-data text-xs">
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(244,196,108,0.14)]">
-                  <div className="text-[9.5px] text-[#727D94]">Fit R²</div>
-                  <div className="text-[#FFE29E] font-semibold">{stats.rSquared.toFixed(3)}</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.14)]">
+                  <div className="text-micro text-ink-3">Fit R²</div>
+                  <div className="text-[var(--gold-starlight)] font-semibold">{stats.rSquared.toFixed(3)}</div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(70,214,232,0.16)]">
-                  <div className="text-[9.5px] text-[#727D94]">Std Dev s</div>
-                  <div className="text-[#46D6E8] font-semibold">{stats.sampleStdDev.toFixed(2)}</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(70,214,232,0.16)]">
+                  <div className="text-micro text-ink-3">Std Dev s</div>
+                  <div className="text-viz-given font-semibold">{stats.sampleStdDev.toFixed(2)}</div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(255,133,99,0.18)]">
-                  <div className="text-[9.5px] text-[#727D94]">&gt; Gate</div>
-                  <div className="text-[#FF8563] font-semibold">{stats.pctGate.toFixed(0)}%</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(255,133,99,0.18)]">
+                  <div className="text-micro text-ink-3">&gt; Gate</div>
+                  <div className="text-viz-error font-semibold">{stats.pctGate.toFixed(0)}%</div>
                 </div>
               </div>
 
               {/* Empirical Rule Live Coverage */}
-              <div className="space-y-1.5 font-mono-data text-[10px]">
-                <div className="flex justify-between text-[#A8B2C6]">
+              <div className="space-y-1.5 font-mono-data text-micro">
+                <div className="flex justify-between text-ink-2">
                   <span>1σ Band (Target 68%)</span>
-                  <span className="text-[#FFE29E]">{stats.pct1.toFixed(1)}%</span>
+                  <span className="text-[var(--gold-starlight)]">{stats.pct1.toFixed(1)}%</span>
                 </div>
-                <div className="flex justify-between text-[#A8B2C6]">
+                <div className="flex justify-between text-ink-2">
                   <span>2σ Band (Target 95%)</span>
-                  <span className="text-[#46D6E8]">{stats.pct2.toFixed(1)}%</span>
+                  <span className="text-viz-given">{stats.pct2.toFixed(1)}%</span>
                 </div>
-                <div className="flex justify-between text-[#A8B2C6]">
+                <div className="flex justify-between text-ink-2">
                   <span>3σ Band (Target 99.7%)</span>
-                  <span className="text-[#45E6A6]">{stats.pct3.toFixed(1)}%</span>
+                  <span className="text-viz-ok">{stats.pct3.toFixed(1)}%</span>
                 </div>
               </div>
 
               {/* Mini Residual Bell Histogram */}
               <div>
-                <div className="flex justify-between font-mono-data text-[9.5px] text-[#727D94] mb-1">
+                <div className="flex justify-between font-mono-data text-micro text-ink-3 mb-1">
                   <span>−3σ</span>
                   <span>Residual Distribution</span>
                   <span>+3σ</span>

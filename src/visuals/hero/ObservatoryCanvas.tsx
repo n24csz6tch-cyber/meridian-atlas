@@ -160,7 +160,7 @@ export function ObservatoryCanvas({
 
       const degNorm = Math.round((((angle * 180) / Math.PI) % 360 + 360) % 360);
       ctx.font = '11px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#9CA6B8';
+      ctx.fillStyle = '#A8B2C6';
       ctx.textAlign = 'left';
       ctx.fillText(`θ = ${degNorm}°`, 16, 24);
       ctx.fillStyle = '#38BDF8';

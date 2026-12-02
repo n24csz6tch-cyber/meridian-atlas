@@ -678,7 +678,7 @@ export function ApolloniusCone3D({
       {!compact && (
         <div className="px-5 py-3.5 border-b border-[rgba(244,196,108,0.17)] bg-[#0B0C12]/95 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#F4C46C]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
               3D Analytic Geometry · Apollonius of Perga
             </span>
             <h3 className="font-serif-editorial text-2xl text-[#F7F4EC]">
@@ -738,15 +738,15 @@ export function ApolloniusCone3D({
 
           {/* Eccentricity Telemetry Overlay */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-3 py-2 border border-[rgba(244,196,108,0.24)] space-y-0.5">
-            <div className="flex items-center gap-2 font-mono-data text-[10px] uppercase tracking-wider">
+            <div className="flex items-center gap-2 font-mono-data text-micro uppercase tracking-wider">
               <span
                 className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: info.accent, boxShadow: `0 0 10px ${info.accent}` }}
               />
               <span style={{ color: info.accent }}>{info.kind}</span>
-              <span className="text-[#A8B2C6]">· e = {info.eccentricity.toFixed(3)}</span>
+              <span className="text-ink-2">· e = {info.eccentricity.toFixed(3)}</span>
             </div>
-            <MathTex tex={info.tex} className="text-xs text-[#F7F4EC] block" />
+            <MathTex tex={info.tex} className="text-xs text-ink-1 block" />
           </div>
 
           {compact && (
@@ -762,10 +762,10 @@ export function ApolloniusCone3D({
                         setThetaDeg(preset.thetaDeg);
                         setOffsetD(preset.offsetD);
                       }}
-                      className={`px-2.5 py-1 rounded text-[11px] font-mono-data border transition-all ${
+                      className={`px-2.5 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
                           ? 'text-[#06070B] font-semibold'
-                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.22)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.22)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={
                         active
@@ -778,28 +778,28 @@ export function ApolloniusCone3D({
                   );
                 })}
               </div>
-              <span className="pointer-events-none font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+              <span className="pointer-events-none font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                 Drag to orbit · Scroll to zoom
               </span>
             </div>
           )}
 
           {!compact && (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded-md bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.2)] text-[11px] font-mono-data text-[#A8B2C6]">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded-md bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.2)] text-micro font-mono-data text-ink-2">
               Drag to orbit · Scroll to zoom · Cone generator angle = 60°
             </div>
           )}
         </div>
 
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-5 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-5 flex flex-col justify-between gap-4">
             <div className="space-y-4">
               {/* Tilt Angle Slider */}
-              <div className="p-3.5 rounded-lg bg-[#11131C] border border-[rgba(244,196,108,0.17)] space-y-3">
+              <div className="p-3.5 rounded-lg bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.17)] space-y-3">
                 <label className="block space-y-1.5 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Plane Tilt Angle (θ)</span>
-                    <span className="text-[#F4C46C] font-semibold">{thetaDeg.toFixed(1)}°</span>
+                    <span className="text-ink-2">Plane Tilt Angle (θ)</span>
+                    <span className="text-[var(--gold-champagne)] font-semibold">{thetaDeg.toFixed(1)}°</span>
                   </div>
                   <input
                     type="range"
@@ -811,7 +811,7 @@ export function ApolloniusCone3D({
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#F4C46C' }}
                   />
-                  <div className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]/70">
+                  <div className="flex justify-between font-mono-data text-micro text-[#A8B2C6]/70">
                     <span>0° Circle</span>
                     <span className="text-[#F4C46C]">60° Parabola</span>
                     <span>86° Hyperbola</span>

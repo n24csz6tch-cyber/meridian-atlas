@@ -137,7 +137,7 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
           <div
             className="absolute top-0 left-0 right-0 h-[1.5px] opacity-90 pointer-events-none"
             style={{
-              background: `linear-gradient(90deg, transparent 4%, #F4C46C 30%, ${resolvedAccent} 52%, #FFE5A3 74%, transparent 96%)`,
+              background: `linear-gradient(90deg, transparent 4%, #F4C46C 30%, ${resolvedAccent} 52%, var(--gold-starlight) 74%, transparent 96%)`,
             }}
           />
 
@@ -147,17 +147,17 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
               className="w-8 h-8 rounded-xl border flex items-center justify-center transition-all group-hover:scale-105"
               style={{
                 borderColor: 'rgba(244, 196, 108, 0.48)',
-                background: 'radial-gradient(circle at 30% 30%, rgba(255, 229, 163, 0.25), rgba(244, 196, 108, 0.08))',
+                background: 'radial-gradient(circle at 30% 30%, rgba(255, 226, 158, 0.25), rgba(244, 196, 108, 0.08))',
                 boxShadow: `0 0 20px -5px ${resolvedAccent}99`,
               }}
             >
-              <Orbit className="w-4 h-4 text-[#FFE5A3]" />
+              <Orbit className="w-4 h-4 text-[var(--gold-starlight)]" />
             </span>
             <div className="leading-none">
-              <span className="font-serif-editorial text-lg tracking-wide text-[#F7F4EC] block">
+              <span className="font-serif-editorial text-lg tracking-wide text-ink-1 block">
                 AUREA
               </span>
-              <span className="hidden 2xl:block font-mono-data text-[8px] uppercase tracking-[0.24em] text-[#F4C46C]/85">
+              <span className="hidden 2xl:block font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C]/85">
                 Florida B.E.S.T. Atlas
               </span>
             </div>
@@ -177,14 +177,14 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`relative shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap transition-all border ${
+                  className={`relative shrink-0 px-2.5 py-1.5 rounded-full text-micro font-medium whitespace-nowrap transition-all border ${
                     isActive
                       ? 'aurea-pill-active font-semibold'
                       : item.coreGold
-                        ? 'text-[#FFE5A3] border-[#F4C46C]/42 bg-gradient-to-r from-[#F4C46C]/[0.16] to-[#FFE5A3]/[0.08] shadow-[inset_0_1px_0_rgba(255,229,163,0.22),0_0_16px_-8px_rgba(244,196,108,0.55)] hover:border-[#FFE5A3]/70 hover:bg-[#F4C46C]/[0.22]'
+                        ? 'text-[var(--gold-starlight)] border-[#F4C46C]/42 bg-gradient-to-r from-[#F4C46C]/[0.16] to-[#FFE29E]/[0.08] shadow-[inset_0_1px_0_rgba(255,226,158,0.22),0_0_16px_-8px_rgba(244,196,108,0.55)] hover:border-[#FFE29E]/70 hover:bg-[#F4C46C]/[0.22]'
                         : item.highlight
-                          ? 'text-[#FFE5A3]/95 border-[#F4C46C]/25 bg-[#F4C46C]/[0.06] hover:border-[#F4C46C]/50 hover:bg-[#F4C46C]/[0.12]'
-                          : 'text-[#A8B2C6] border-transparent hover:text-[#F7F4EC] hover:bg-white/[0.04] hover:border-[#F4C46C]/22'
+                          ? 'text-[#FFE29E]/95 border-[#F4C46C]/25 bg-[#F4C46C]/[0.06] hover:border-[#F4C46C]/50 hover:bg-[#F4C46C]/[0.12]'
+                          : 'text-ink-2 border-transparent hover:text-ink-1 hover:bg-white/[0.04] hover:border-[#F4C46C]/22'
                   }`}
                 >
                   {isActive ? (
@@ -209,7 +209,7 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
             <Link
               to="/course/algebra-1"
               title="View your mastery progress across all 36 modules"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-mono-data font-medium border border-[#F4C46C]/35 bg-[#12121D]/90 text-[#FFE5A3] hover:border-[#FFE5A3]/65 hover:bg-[#F4C46C]/15 transition-all shadow-[inset_0_1px_0_rgba(255,229,163,0.16)]"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-micro font-mono-data font-medium border border-[#F4C46C]/35 bg-[#12121D]/90 text-[var(--gold-starlight)] hover:border-[#FFE29E]/65 hover:bg-[#F4C46C]/15 transition-all shadow-[inset_0_1px_0_rgba(255,226,158,0.16)]"
             >
               <Trophy className="w-3 h-3 text-[#F4C46C] shrink-0" />
               <span className="sm:hidden">{masteredCount}/{TOTAL_NODES}</span>
@@ -220,11 +220,11 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
 
             <Link
               to="/presentation"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono-data font-medium border transition-all hover:brightness-110"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-micro font-mono-data font-medium border transition-all hover:brightness-110"
               style={{
                 borderColor: 'rgba(244, 196, 108, 0.55)',
-                background: 'linear-gradient(135deg, rgba(244, 196, 108, 0.22), rgba(255, 229, 163, 0.1))',
-                color: '#FFE5A3',
+                background: 'linear-gradient(135deg, rgba(244, 196, 108, 0.22), rgba(255, 226, 158, 0.1))',
+                color: 'var(--gold-starlight)',
                 boxShadow: '0 0 22px -6px rgba(244, 196, 108, 0.65)',
               }}
               title="Open Live Observatory Stage (Alt+P)"
@@ -238,7 +238,7 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="md:hidden p-2 rounded-xl border border-[#F4C46C]/28 bg-[#12121D]/85 text-[#F7F4EC] hover:border-[#F4C46C]/55 transition-colors"
+              className="md:hidden p-2 rounded-xl border border-[#F4C46C]/28 bg-[#12121D]/85 text-ink-1 hover:border-[#F4C46C]/55 transition-colors"
             >
               {mobileOpen ? <X className="w-4 h-4 text-[#F4C46C]" /> : <Menu className="w-4 h-4 text-[#F4C46C]" />}
             </button>
@@ -258,11 +258,11 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
               className="block p-3 rounded-xl border border-[#F4C46C]/35 bg-gradient-to-r from-[#12121D] via-[#12121D] to-[#F4C46C]/[0.1] space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono-data text-xs font-semibold text-[#FFE5A3]">
+                <span className="inline-flex items-center gap-1.5 font-mono-data text-xs font-semibold text-[var(--gold-starlight)]">
                   <Trophy className="w-3.5 h-3.5 text-[#F4C46C]" />
                   {masteredCount} / {TOTAL_NODES} Mastered
                 </span>
-                <span className="font-mono-data text-[10px] text-[#F4C46C]">
+                <span className="font-mono-data text-micro text-[#F4C46C]">
                   Algebra 1 Hub →
                 </span>
               </div>
@@ -271,7 +271,7 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
                   className="h-full rounded-full transition-all duration-300"
                   style={{
                     width: `${masteredPct}%`,
-                    background: 'linear-gradient(90deg, #B88938, #F4C46C, #FFE5A3)',
+                    background: 'linear-gradient(90deg, #B88938, #F4C46C, var(--gold-starlight))',
                   }}
                 />
               </div>
@@ -292,8 +292,8 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
                       isActive
                         ? 'aurea-pill-active font-semibold'
                         : item.coreGold
-                          ? 'text-[#FFE5A3] bg-[#F4C46C]/[0.12] border-[#F4C46C]/40'
-                          : 'text-[#A8B2C6] bg-[#12121D]/70 border-[#F4C46C]/14 hover:text-[#F7F4EC]'
+                          ? 'text-[var(--gold-starlight)] bg-[#F4C46C]/[0.12] border-[#F4C46C]/40'
+                          : 'text-ink-2 bg-[#12121D]/70 border-[#F4C46C]/14 hover:text-ink-1'
                     }`}
                   >
                     {isActive ? (
@@ -313,7 +313,7 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
             <Link
               to="/presentation"
               onClick={() => setMobileOpen(false)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono-data font-semibold inline-flex items-center justify-center gap-2 border border-[#F4C46C]/50 bg-[#F4C46C]/15 text-[#FFE5A3]"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono-data font-semibold inline-flex items-center justify-center gap-2 border border-[#F4C46C]/50 bg-[#F4C46C]/15 text-[var(--gold-starlight)]"
             >
               <Presentation className="w-3.5 h-3.5 text-[#F4C46C]" />
               Launch Observatory Stage Mode
@@ -340,22 +340,22 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
 
       {/* Clean AUREA Observatory Footer (Zero Watermarks) */}
       <footer className="relative z-10 border-t border-[#F4C46C]/16 bg-[#050508]/94 backdrop-blur-md py-10 mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs text-[#727D94]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-xs text-ink-3">
           <div className="space-y-2 max-w-xl">
             <div className="flex items-center gap-2">
               <Orbit className="w-4 h-4 text-[#F4C46C]" />
-              <p className="font-serif-editorial text-lg text-[#F7F4EC] tracking-wide">
+              <p className="font-serif-editorial text-lg text-ink-1 tracking-wide">
                 AUREA — Living Atlas of Mathematics &amp; String Geometry
               </p>
             </div>
-            <p className="leading-relaxed text-[#A8B2C6]">
+            <p className="leading-relaxed text-ink-2">
               36 interactive 7-layer visual modules, 28 Florida B.E.S.T. textbook chapters, and
               3D manifold labs aligned with{' '}
               <a
                 href={FLDOE_SOURCES.bestIndex.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#FFE5A3] underline underline-offset-2 hover:text-[#F7F4EC]"
+                className="text-[var(--gold-starlight)] underline underline-offset-2 hover:text-ink-1"
               >
                 Florida B.E.S.T. Standards (FLDOE / CPALMS)
               </a>{' '}
@@ -363,38 +363,38 @@ export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Ele
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-data text-[11px]">
-            <Link to="/presentation" className="text-[#FFE5A3] hover:opacity-85 inline-flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-data text-micro">
+            <Link to="/presentation" className="text-[var(--gold-starlight)] hover:opacity-85 inline-flex items-center gap-1">
               <Presentation className="w-3 h-3 text-[#F4C46C]" /> Stage
             </Link>
             <Link to="/frontier" className="text-[#F4C46C] hover:opacity-85">
               String 3D
             </Link>
-            <Link to="/textbook" className="text-[#FFE5A3] hover:opacity-85 inline-flex items-center gap-1">
+            <Link to="/textbook" className="text-[var(--gold-starlight)] hover:opacity-85 inline-flex items-center gap-1">
               <BookOpen className="w-3 h-3 text-[#F4C46C]" /> FL Book
             </Link>
-            <Link to="/map" className="text-[#A8B2C6] hover:text-[#F7F4EC]">
+            <Link to="/map" className="text-ink-2 hover:text-ink-1">
               Constellation
             </Link>
             <Link to="/neural" className="text-[#46D6E8] hover:opacity-80">
               Harmonic Spine
             </Link>
-            <Link to="/course/algebra-1" className="text-[#F5C25B] hover:opacity-80">
+            <Link to="/course/algebra-1" className="text-[var(--course-algebra-1)] hover:opacity-80">
               Algebra 1
             </Link>
-            <Link to="/course/geometry" className="text-[#46D6E8] hover:opacity-80">
+            <Link to="/course/geometry" className="text-[var(--course-geometry)] hover:opacity-80">
               Geom
             </Link>
-            <Link to="/course/algebra-2" className="text-[#45E6A6] hover:opacity-80">
+            <Link to="/course/algebra-2" className="text-[var(--course-algebra-2)] hover:opacity-80">
               Alg 2
             </Link>
-            <Link to="/course/precalculus" className="text-[#FF8563] hover:opacity-80">
+            <Link to="/course/precalculus" className="text-[var(--course-precalculus)] hover:opacity-80">
               Precalc
             </Link>
-            <Link to="/instruments" className="text-[#A8B2C6] hover:text-[#F7F4EC]">
+            <Link to="/instruments" className="text-ink-2 hover:text-ink-1">
               3D Labs
             </Link>
-            <Link to="/planner" className="text-[#A8B2C6] hover:text-[#F7F4EC]">
+            <Link to="/planner" className="text-ink-2 hover:text-ink-1">
               Planner
             </Link>
           </div>

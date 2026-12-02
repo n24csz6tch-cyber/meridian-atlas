@@ -201,23 +201,23 @@ export function StringTheoryPage() {
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="space-y-3.5 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#F4C46C]/40 bg-[#F4C46C]/10 text-[11px] font-mono-data uppercase tracking-[0.18em] text-[#FFE29E]">
-                  <Atom className="w-3.5 h-3.5 text-[#F4C46C]" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#F4C46C]/40 bg-[#F4C46C]/10 text-micro font-mono-data uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
+                  <Atom className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
                   10D Frontier Observatory · High School Math to String Theory
                 </div>
 
-                <h1 className="font-serif-editorial text-4xl sm:text-5xl text-[#F7F4EC] leading-[1.12]">
+                <h1 className="font-serif-editorial text-4xl sm:text-5xl text-ink-1 leading-[1.12]">
                   From Trigonometry &amp; Complex Numbers to{' '}
-                  <span className="text-[#F4C46C]">10-Dimensional String Geometry</span>
+                  <span className="text-[var(--gold-champagne)]">10-Dimensional String Geometry</span>
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#A8B2C6] leading-relaxed">
+                <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
                   What if electrons, photons, and gravity aren’t zero-size dots—but microscopic
                   vibrating filaments of energy? The exact tools you study in high school math (
                   <MathTex tex="a+bi" />, <MathTex tex="e^{i\theta}" />,{' '}
                   <MathTex tex="\sin(n\omega t)" />, and 3D curvature) are the real blueprint behind{' '}
-                  <strong className="text-[#FFE29E]">Calabi-Yau manifolds</strong> and{' '}
-                  <strong className="text-[#46D6E8]">string vibrations</strong>.
+                  <strong className="text-[var(--gold-starlight)]">Calabi-Yau manifolds</strong> and{' '}
+                  <strong className="text-viz-given">string vibrations</strong>.
                 </p>
               </div>
 
@@ -225,25 +225,25 @@ export function StringTheoryPage() {
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <a
                   href="#manifold-lab"
-                  className="px-3 py-1.5 rounded-full font-mono-data text-[11px] bg-[#F4C46C] text-[#060609] font-semibold"
+                  className="px-3 py-1.5 rounded-full font-mono-data text-micro bg-[var(--gold-champagne)] text-[var(--bg-void)] font-semibold"
                 >
                   01 · Manifold Lab
                 </a>
                 <a
                   href="#orbital-flux"
-                  className="px-3 py-1.5 rounded-full font-mono-data text-[11px] bg-[#11131C] text-[#A8B2C6] hover:text-[#F7F4EC] border border-[#F4C46C]/20"
+                  className="px-3 py-1.5 rounded-full font-mono-data text-micro bg-[var(--bg-panel)] text-ink-2 hover:text-ink-1 border border-[#F4C46C]/20"
                 >
                   02 · 60k Flux Engine
                 </a>
                 <a
                   href="#math-bridge"
-                  className="px-3 py-1.5 rounded-full font-mono-data text-[11px] bg-[#11131C] text-[#A8B2C6] hover:text-[#F7F4EC] border border-[#F4C46C]/20"
+                  className="px-3 py-1.5 rounded-full font-mono-data text-micro bg-[var(--bg-panel)] text-ink-2 hover:text-ink-1 border border-[#F4C46C]/20"
                 >
                   03 · Math Bridge
                 </a>
                 <a
                   href="#practice-deck"
-                  className="px-3 py-1.5 rounded-full font-mono-data text-[11px] bg-[#11131C] text-[#A8B2C6] hover:text-[#F7F4EC] border border-[#F4C46C]/20"
+                  className="px-3 py-1.5 rounded-full font-mono-data text-micro bg-[var(--bg-panel)] text-ink-2 hover:text-ink-1 border border-[#F4C46C]/20"
                 >
                   04 · Mastery Check
                 </a>
@@ -253,24 +253,24 @@ export function StringTheoryPage() {
             {/* Dimension Breakdown Strip */}
             <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-[#F4C46C]/15 font-mono-data text-xs">
               <div className="p-3 rounded-xl bg-[#11131C]/90 border border-[#F4C46C]/15">
-                <span className="text-[10px] text-[#A8B2C6] uppercase block">Macro Space</span>
-                <span className="text-base text-[#F7F4EC] font-semibold">3 Dimensions</span>
-                <span className="text-[10.5px] text-[#FFE29E] block mt-0.5">x, y, z we move in</span>
+                <span className="text-micro text-ink-2 uppercase block">Macro Space</span>
+                <span className="text-base text-ink-1 font-semibold">3 Dimensions</span>
+                <span className="text-micro text-[var(--gold-starlight)] block mt-0.5">x, y, z we move in</span>
               </div>
               <div className="p-3 rounded-xl bg-[#11131C]/90 border border-[#F4C46C]/15">
-                <span className="text-[10px] text-[#A8B2C6] uppercase block">Flowing Time</span>
-                <span className="text-base text-[#F7F4EC] font-semibold">+ 1 Dimension</span>
-                <span className="text-[10.5px] text-[#46D6E8] block mt-0.5">Worldsheet coordinate τ</span>
+                <span className="text-micro text-ink-2 uppercase block">Flowing Time</span>
+                <span className="text-base text-ink-1 font-semibold">+ 1 Dimension</span>
+                <span className="text-micro text-viz-given block mt-0.5">Worldsheet coordinate τ</span>
               </div>
               <div className="p-3 rounded-xl bg-[#11131C]/90 border border-[#F4C46C]/15">
-                <span className="text-[10px] text-[#A8B2C6] uppercase block">Calabi-Yau Fold</span>
-                <span className="text-base text-[#F4C46C] font-semibold">+ 6 Compact</span>
-                <span className="text-[10.5px] text-[#FF8563] block mt-0.5">Curled at ~10⁻³⁵ m</span>
+                <span className="text-micro text-ink-2 uppercase block">Calabi-Yau Fold</span>
+                <span className="text-base text-[var(--gold-champagne)] font-semibold">+ 6 Compact</span>
+                <span className="text-micro text-viz-error block mt-0.5">Curled at ~10⁻³⁵ m</span>
               </div>
               <div className="p-3 rounded-xl bg-[#11131C]/90 border border-[#F4C46C]/15">
-                <span className="text-[10px] text-[#A8B2C6] uppercase block">Superstring Total</span>
-                <span className="text-base text-[#45E6A6] font-semibold">= 10D Spacetime</span>
-                <span className="text-[10.5px] text-[#A8B2C6] block mt-0.5">Consistent quantum waves</span>
+                <span className="text-micro text-ink-2 uppercase block">Superstring Total</span>
+                <span className="text-base text-viz-ok font-semibold">= 10D Spacetime</span>
+                <span className="text-micro text-ink-2 block mt-0.5">Consistent quantum waves</span>
               </div>
             </div>
           </div>
@@ -282,7 +282,7 @@ export function StringTheoryPage() {
         <section id="orbital-flux" className="space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#F4C46C]/20 pb-3">
             <div className="space-y-1 max-w-3xl">
-              <span className="font-mono-data text-[10.5px] uppercase tracking-[0.2em] text-[#F4C46C] flex items-center gap-1.5">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] flex items-center gap-1.5">
                 <Orbit className="w-3.5 h-3.5" />
                 Layer 02 · 60,000-Particle String Flux Explorer
               </span>
@@ -310,21 +310,21 @@ export function StringTheoryPage() {
         <section id="math-bridge" className="space-y-6 scroll-mt-24">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#F4C46C]/20 pb-3">
             <div className="space-y-1 max-w-3xl">
-              <span className="font-mono-data text-[10.5px] uppercase tracking-[0.2em] text-[#46D6E8] flex items-center gap-1.5">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-given flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" />
                 Layer 03 · Conceptual Bridge
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 From High School Math to 10 Dimensions
               </h2>
-              <p className="text-xs sm:text-sm text-[#A8B2C6]">
+              <p className="text-xs sm:text-sm text-ink-2">
                 Every frontier equation in theoretical physics builds directly on ideas you already
                 know—exponents, complex circles, standing sine waves, and geometric invariants.
               </p>
             </div>
             <Link
               to="/map"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono-data text-[11px] bg-[#11131C] border border-[#46D6E8]/35 text-[#46D6E8] hover:border-[#46D6E8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono-data text-micro bg-[var(--bg-panel)] border border-[#46D6E8]/35 text-viz-given hover:border-[#46D6E8]"
             >
               <Compass className="w-3.5 h-3.5" /> Explore 36-Topic Atlas
             </Link>
@@ -344,36 +344,36 @@ export function StringTheoryPage() {
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className="font-mono-data text-[10.5px] uppercase tracking-wider"
+                      className="font-mono-data text-micro uppercase tracking-wider"
                       style={{ color: card.accent }}
                     >
                       {card.tag}
                     </span>
                     <Link
                       to={card.courseRoute}
-                      className="px-2.5 py-0.5 rounded-full font-mono-data text-[10px] bg-[#11131C] border border-[#F4C46C]/20 text-[#A8B2C6] hover:text-[#F7F4EC]"
+                      className="px-2.5 py-0.5 rounded-full font-mono-data text-micro bg-[var(--bg-panel)] border border-[#F4C46C]/20 text-ink-2 hover:text-ink-1"
                     >
                       {card.courseLabel} →
                     </Link>
                   </div>
 
-                  <h3 className="font-serif-editorial text-xl sm:text-2xl text-[#F7F4EC]">
+                  <h3 className="font-serif-editorial text-xl sm:text-2xl text-ink-1">
                     {card.title}
                   </h3>
 
                   <div
-                    className="p-3 rounded-xl bg-[#11131C] overflow-x-auto"
+                    className="p-3 rounded-xl bg-[var(--bg-panel)] overflow-x-auto"
                     style={{ border: '1px solid rgba(244, 196, 108, 0.17)' }}
                   >
-                    <MathTex tex={card.tex} displayMode className="text-[#FFE29E]" />
+                    <MathTex tex={card.tex} displayMode className="text-[var(--gold-starlight)]" />
                   </div>
 
                   <p className="text-xs sm:text-sm text-[#F7F4EC]/90 leading-relaxed">
                     <strong style={{ color: card.accent }}>High School Core:</strong>{' '}
                     {card.insight}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
-                    <strong className="text-[#45E6A6]">10D Leap:</strong> {card.connection}
+                  <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
+                    <strong className="text-viz-ok">10D Leap:</strong> {card.connection}
                   </p>
                 </div>
               </article>
@@ -385,11 +385,11 @@ export function StringTheoryPage() {
         <section id="practice-deck" className="space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#F4C46C]/20 pb-3">
             <div className="space-y-1">
-              <span className="font-mono-data text-[10.5px] uppercase tracking-[0.2em] text-[#F4C46C] flex items-center gap-1.5">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Layer 04 · Interactive Frontier Mastery Check
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Test Your Intuition: Harmonics, Roots of Unity, Euler Topology &amp; 6D Scaling
               </h2>
             </div>

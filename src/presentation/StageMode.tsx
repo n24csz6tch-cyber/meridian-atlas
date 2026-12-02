@@ -340,7 +340,7 @@ export function StageMode({ onExit }: StageModeProps) {
               className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
             >
               <div className="lg:col-span-5 space-y-5">
-                <p className="font-mono-data text-xs uppercase tracking-[0.24em] text-[#F4C46C]">
+                <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                   AUREA · GOLDEN OBSERVATORY KEYNOTE
                 </p>
                 <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl text-[#F7F4EC] leading-[1.04]">
@@ -460,12 +460,12 @@ export function StageMode({ onExit }: StageModeProps) {
               className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
             >
               <div className="lg:col-span-5 space-y-4">
-                <span className="font-mono-data text-xs uppercase tracking-wider text-[#F5C25B]">
+                <span className="font-mono-data text-xs uppercase tracking-wider text-[var(--course-algebra-1)]">
                   {parabolaFrame.badge}
                 </span>
-                <div className="instrument-frame p-5 border-[#F5C25B]/40 space-y-3">
-                  <MathTex tex={parabolaFrame.tex} displayMode className="text-2xl text-[#F7F4EC]" />
-                  <p className="text-sm text-[#A8B2C6] leading-relaxed">{parabolaFrame.note}</p>
+                <div className="instrument-frame p-5 border-[#E89B3C]/40 space-y-3">
+                  <MathTex tex={parabolaFrame.tex} displayMode className="text-2xl text-ink-1" />
+                  <p className="text-sm text-ink-2 leading-relaxed">{parabolaFrame.note}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {PARABOLA_KEYFRAMES.map((kf) => (
@@ -476,10 +476,10 @@ export function StageMode({ onExit }: StageModeProps) {
                       className="p-2.5 rounded-lg border text-left text-xs font-mono-data transition-colors"
                       style={{
                         borderColor:
-                          kf.badge === parabolaFrame.badge ? '#F5C25B' : 'rgba(244,196,108,0.14)',
+                          kf.badge === parabolaFrame.badge ? '#E89B3C' : 'rgba(244,196,108,0.14)',
                         backgroundColor:
-                          kf.badge === parabolaFrame.badge ? 'rgba(245,194,91,0.14)' : '#0B0C12',
-                        color: kf.badge === parabolaFrame.badge ? '#F7F4EC' : '#727D94',
+                          kf.badge === parabolaFrame.badge ? 'rgba(232,155,60,0.14)' : '#0B0C12',
+                        color: kf.badge === parabolaFrame.badge ? '#F7F4EC' : '#7B869E',
                       }}
                     >
                       {kf.badge.split('·')[0]}
@@ -731,13 +731,13 @@ export function StageMode({ onExit }: StageModeProps) {
                   />
                 </div>
                 <div className="instrument-frame p-4 border-[#F4C46C]/40 space-y-1.5">
-                  <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F4C46C]">
+                  <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-champagne)]">
                     {proofFrame.solvedBadge}
                   </span>
                   <div className="overflow-x-auto">
-                    <MathTex tex={proofFrame.solvedTex} displayMode className="text-[#F7F4EC]" />
+                    <MathTex tex={proofFrame.solvedTex} displayMode className="text-ink-1" />
                   </div>
-                  <p className="text-xs text-[#A8B2C6] leading-relaxed">{proofFrame.note}</p>
+                  <p className="text-xs text-ink-2 leading-relaxed">{proofFrame.note}</p>
                 </div>
               </div>
             </motion.div>
@@ -765,17 +765,17 @@ export function StageMode({ onExit }: StageModeProps) {
                 >
                   <div className="space-y-1 min-w-0">
                     <span
-                      className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] block"
+                      className="font-mono-data text-micro uppercase tracking-[0.14em] block"
                       style={{ color: act.accent }}
                     >
                       {note.courseBridge}
                     </span>
-                    <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                       {note.takeaway}
                     </p>
                   </div>
                   <div className="rounded-xl bg-[#060609]/95 border border-[#F4C46C]/22 px-3 py-2 overflow-x-auto max-w-full shrink-0">
-                    <MathTex tex={note.tex} className="text-xs sm:text-sm text-[#FFE29E]" />
+                    <MathTex tex={note.tex} className="text-xs sm:text-sm text-[var(--gold-starlight)]" />
                   </div>
                 </div>
 
@@ -792,7 +792,7 @@ export function StageMode({ onExit }: StageModeProps) {
                   {driveId === 'tensor-riemann' && (
                     <Suspense
                       fallback={
-                        <div className="instrument-frame h-[340px] flex items-center justify-center font-mono-data text-xs text-[#A8B2C6]">
+                        <div className="instrument-frame h-[340px] flex items-center justify-center font-mono-data text-xs text-ink-2">
                           Initializing 3D Tensor &amp; Riemann Manifold…
                         </div>
                       }
@@ -827,7 +827,7 @@ export function StageMode({ onExit }: StageModeProps) {
                 >
                   <div className="space-y-1 min-w-0">
                     <span
-                      className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] block"
+                      className="font-mono-data text-micro uppercase tracking-[0.14em] block"
                       style={{ color: act.accent }}
                     >
                       {note.courseBridge}
@@ -974,7 +974,7 @@ export function StageMode({ onExit }: StageModeProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   className="max-w-3xl mx-auto text-center space-y-6 py-12"
                 >
-                  <p className="font-mono-data text-xs uppercase tracking-[0.28em] text-[#F4C46C]">
+                  <p className="font-mono-data text-xs uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                     AUREA · LIVING 3D ATLAS OF MATHEMATICS
                   </p>
                   <h2 className="font-serif-editorial text-5xl sm:text-6xl text-[#F7F4EC] leading-tight">
@@ -1033,7 +1033,7 @@ export function StageMode({ onExit }: StageModeProps) {
           >
             <SkipForward className="w-3.5 h-3.5" />
           </button>
-          <span className="ml-1 sm:ml-2 font-mono-data text-[11px] text-[#727D94]">
+          <span className="ml-1 sm:ml-2 font-mono-data text-micro text-ink-3">
             {String(Math.floor(elapsedTick)).padStart(2, '0')}s / {act.durationSec}s
           </span>
         </div>
@@ -1062,7 +1062,7 @@ export function StageMode({ onExit }: StageModeProps) {
                 aria-selected={active}
                 onClick={() => jumpToAct(idx)}
                 title={`${item.number}: ${item.title} (${keyHint})`}
-                className="px-2 py-1 rounded-full font-mono-data text-[10.5px] sm:text-[11px] border transition-all shrink-0"
+                className="px-2 py-1 rounded-full font-mono-data text-micro border transition-all shrink-0"
                 style={{
                   borderColor: active ? item.accent : 'rgba(244,196,108,0.18)',
                   backgroundColor: active ? `${item.accent}26` : '#0B0C12',
@@ -1119,14 +1119,14 @@ export function StageMode({ onExit }: StageModeProps) {
       {showIndex && (
         <div className="fixed bottom-24 sm:bottom-20 right-4 sm:right-8 z-50 w-80 max-w-[calc(100vw-2rem)] max-h-[68vh] overflow-y-auto p-3 rounded-xl bg-[#0B0C12]/95 backdrop-blur-md border border-[rgba(244,196,108,0.28)] space-y-2 shadow-2xl">
           <div className="flex items-center justify-between pb-1.5 border-b border-[rgba(244,196,108,0.16)] gap-2">
-            <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F4C46C] truncate">
+            <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-champagne)] truncate">
               {STAGE_ACTS.length} Acts (1–0 · ⇧1–7 · ←/→ · Esc)
             </span>
             <button
               type="button"
               onClick={() => setShowIndex(false)}
               aria-label="Close index drawer"
-              className="p-1 rounded hover:bg-[#171A26] text-[#A8B2C6] shrink-0"
+              className="p-1 rounded hover:bg-[#171A26] text-ink-2 shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -1153,8 +1153,8 @@ export function StageMode({ onExit }: StageModeProps) {
                   <span className="truncate pr-1">
                     {item.number} · {item.title.split('·')[0]}
                   </span>
-                  <span className="flex items-center gap-1.5 font-mono-data text-[10px] shrink-0">
-                    <kbd className="px-1.5 py-0.5 rounded bg-[#060609] border border-[rgba(244,196,108,0.18)] text-[#727D94]">
+                  <span className="flex items-center gap-1.5 font-mono-data text-micro shrink-0">
+                    <kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-void)] border border-[rgba(244,196,108,0.18)] text-ink-3">
                       {shortcut}
                     </kbd>
                     <span>{item.durationSec}s</span>

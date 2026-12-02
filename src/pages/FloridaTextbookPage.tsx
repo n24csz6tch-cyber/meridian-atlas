@@ -266,7 +266,7 @@ export function FloridaTextbookPage() {
                   </button>
                 )}
               </div>
-              <p className="font-mono-data text-[10.5px] text-[#727D94] px-2">
+              <p className="font-mono-data text-micro text-ink-3 px-2">
                 {textbookMeta.audience} · Consulted {CONSULTED_DATE}
               </p>
             </div>
@@ -296,12 +296,12 @@ export function FloridaTextbookPage() {
                 </div>
 
                 {searchResults.length === 0 ? (
-                  <p className="text-xs text-[#A8B2C6]">
+                  <p className="text-xs text-ink-2">
                     No chapters matched &ldquo;{searchQuery}&rdquo;. Try keywords like{' '}
-                    <span className="text-[#FFE29E]">quadratics</span>,{' '}
+                    <span className="text-[var(--gold-starlight)]">quadratics</span>,{' '}
                     <span className="text-[#46D6E8]">triangles</span>,{' '}
-                    <span className="text-[#45E6A6]">logarithms</span>, or{' '}
-                    <span className="text-[#FF8563]">MA.912.T.1.3</span>.
+                    <span className="text-[var(--course-algebra-2)]">logarithms</span>, or{' '}
+                    <span className="text-[var(--course-precalculus)]">MA.912.T.1.3</span>.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-64 overflow-y-auto pr-1">
@@ -323,28 +323,28 @@ export function FloridaTextbookPage() {
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span
-                                className="font-mono-data text-[10px] uppercase"
+                                className="font-mono-data text-micro uppercase"
                                 style={{ color: rc.accent }}
                               >
                                 {rc.shortTitle} · Ch {res.chapterNumber}
                               </span>
-                              <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/25 bg-[#F4C46C]/10 text-[#FFE29E]">
+                              <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[#F4C46C]/25 bg-[#F4C46C]/10 text-[var(--gold-starlight)]">
                                 Stage {resStage.stageNumber}
                               </span>
                             </div>
-                            <p className="text-xs font-semibold text-[#F7F4EC] line-clamp-1">
+                            <p className="text-xs font-semibold text-ink-1 line-clamp-1">
                               {res.title}
                             </p>
-                            <p className="text-[11px] text-[#A8B2C6] line-clamp-1">{res.subtitle}</p>
+                            <p className="text-micro text-ink-2 line-clamp-1">{res.subtitle}</p>
                           </button>
 
                           <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#F4C46C]/15">
-                            <span className="font-mono-data text-[10px] text-[#727D94]">
+                            <span className="font-mono-data text-micro text-ink-3">
                               {res.benchmarks[0]}
                             </span>
                             <Link
                               to={res.linkedLessonRoute}
-                              className="inline-flex items-center gap-1 font-mono-data text-[10px] text-[#FFE29E] hover:underline"
+                              className="inline-flex items-center gap-1 font-mono-data text-micro text-[var(--gold-starlight)] hover:underline"
                             >
                               Open Lesson <ArrowRight className="w-3 h-3" />
                             </Link>
@@ -385,7 +385,7 @@ export function FloridaTextbookPage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="font-mono-data text-[10.5px] uppercase tracking-wider font-semibold"
+                      className="font-mono-data text-micro uppercase tracking-wider font-semibold"
                       style={{ color: c.accent }}
                     >
                       {c.shortTitle} · {meta.cpalmsCode}
@@ -421,14 +421,14 @@ export function FloridaTextbookPage() {
           }}
         >
           <div className="space-y-1.5 max-w-3xl">
-            <div className="inline-flex items-center gap-2 font-mono-data text-[10.5px] uppercase tracking-[0.2em] text-[#FFE29E]">
+            <div className="inline-flex items-center gap-2 font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
               <Sparkles className="w-3.5 h-3.5 text-[#F4C46C]" />
               <span>Unified Guided Path · Algebra 1 &amp; Full 4-Year Sequence</span>
             </div>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Keep Every Algebra 1 Unit, Survival Formula &amp; Symbol Guide Together
             </h2>
-            <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
               Every textbook chapter below powers a specific stage in the guided 9-unit path. Open
               the docked side hub anytime to track mastery, preview prerequisites, and translate math
               symbols into plain English.
@@ -439,7 +439,7 @@ export function FloridaTextbookPage() {
             <Link
               to="/course/algebra-1"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(244,196,108,0.7)]"
-              style={{ background: 'linear-gradient(135deg, #F5C25B, #FFE29E)' }}
+              style={{ background: 'linear-gradient(135deg, var(--course-algebra-1), var(--gold-starlight))' }}
             >
               <span>Algebra 1 Guided Hub</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -503,23 +503,23 @@ export function FloridaTextbookPage() {
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span
-                        className="font-mono-data text-[10px] uppercase tracking-wider"
+                        className="font-mono-data text-micro uppercase tracking-wider"
                         style={{ color: active ? course.accent : '#F4C46C' }}
                       >
                         Ch 0{ch.chapterNumber}
                       </span>
-                      <span className="font-mono-data text-[9px] px-1.5 py-0.5 rounded-full border border-[#F4C46C]/30 bg-[#F4C46C]/10 text-[#FFE29E]">
+                      <span className="font-mono-data text-micro px-1.5 py-0.5 rounded-full border border-[#F4C46C]/30 bg-[#F4C46C]/10 text-[var(--gold-starlight)]">
                         Stage {chStage.stageNumber}
                       </span>
                     </div>
-                    <span className="text-xs font-medium leading-snug line-clamp-2 block text-[#F7F4EC]">
+                    <span className="text-xs font-medium leading-snug line-clamp-2 block text-ink-1">
                       {ch.title}
                     </span>
                   </button>
 
                   <Link
                     to={ch.linkedLessonRoute}
-                    className="pt-2 border-t border-[#F4C46C]/15 flex items-center justify-between gap-1 font-mono-data text-[10px] hover:underline"
+                    className="pt-2 border-t border-[#F4C46C]/15 flex items-center justify-between gap-1 font-mono-data text-micro hover:underline"
                     style={{ color: course.accent }}
                   >
                     <span className="truncate">
@@ -604,10 +604,10 @@ export function FloridaTextbookPage() {
 
               {/* Big Idea Card */}
               <div className="instrument-panel p-4 sm:p-5 rounded-xl border-[#F4C46C]/28 space-y-1.5">
-                <span className="font-mono-data text-[10.5px] uppercase tracking-widest text-[#F4C46C] block">
+                <span className="font-mono-data text-micro uppercase tracking-widest text-[#F4C46C] block">
                   Core Chapter Intuition · Why It All Fits Together
                 </span>
-                <p className="text-sm sm:text-base text-[#F7F4EC] leading-relaxed">
+                <p className="text-sm sm:text-base text-ink-1 leading-relaxed">
                   {activeChapter.bigIdea}
                 </p>
               </div>
@@ -616,8 +616,8 @@ export function FloridaTextbookPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-[#0B0C12]/95 border border-[#FF8563]/35 space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-[#FF8563]" />
-                    <span className="font-mono-data text-[10.5px] uppercase tracking-wider text-[#FF8563]">
+                    <AlertTriangle className="w-4 h-4 text-viz-error" />
+                    <span className="font-mono-data text-micro uppercase tracking-wider text-viz-error">
                       Florida EOC &amp; Exam Trap Watch
                     </span>
                   </div>
@@ -629,11 +629,11 @@ export function FloridaTextbookPage() {
                 <div className="p-4 rounded-xl bg-[#0B0C12]/95 border border-[#F4C46C]/35 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <Compass className="w-4 h-4 text-[#F4C46C]" />
-                    <span className="font-mono-data text-[10.5px] uppercase tracking-wider text-[#FFE29E]">
+                    <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-starlight)]">
                       Beyond to String Theory, AI &amp; Frontier Physics
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                     {activeChapter.frontierConnection}
                   </p>
                 </div>
@@ -641,7 +641,7 @@ export function FloridaTextbookPage() {
 
               {/* Verified Benchmarks */}
               <div className="space-y-2.5">
-                <span className="font-mono-data text-[10.5px] uppercase tracking-widest text-[#727D94] block">
+                <span className="font-mono-data text-micro uppercase tracking-widest text-ink-3 block">
                   Official Florida B.E.S.T. Benchmarks Covered ({activeChapter.benchmarks.length})
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -664,12 +664,12 @@ export function FloridaTextbookPage() {
                             href={std.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono-data text-[10.5px] text-[#A8B2C6] hover:text-[#F7F4EC]"
+                            className="inline-flex items-center gap-1 font-mono-data text-micro text-ink-2 hover:text-ink-1"
                           >
                             {std.strand} <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
-                        <p className="text-xs text-[#A8B2C6] leading-relaxed">{std.description}</p>
+                        <p className="text-xs text-ink-2 leading-relaxed">{std.description}</p>
                       </div>
                     );
                   })}
@@ -708,7 +708,7 @@ export function FloridaTextbookPage() {
                     className="instrument-frame p-4 flex flex-col justify-between gap-3"
                   >
                     <span
-                      className="font-mono-data text-[10.5px] uppercase tracking-wider"
+                      className="font-mono-data text-micro uppercase tracking-wider"
                       style={{ color: course.accent }}
                     >
                       {kf.label}
@@ -792,17 +792,17 @@ export function FloridaTextbookPage() {
               </div>
 
               <div className="p-4 sm:p-5 rounded-xl bg-[#0B0C12] border border-[#F4C46C]/20 space-y-2">
-                <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#727D94]">
+                <span className="font-mono-data text-micro uppercase tracking-wider text-ink-3">
                   Problem Statement
                 </span>
-                <p className="text-sm sm:text-base text-[#F7F4EC] leading-relaxed">
+                <p className="text-sm sm:text-base text-ink-1 leading-relaxed">
                   {activeChapter.workedExample.problem}
                 </p>
                 <div className="overflow-x-auto pt-1">
                   <MathTex
                     tex={activeChapter.workedExample.problemTex}
                     displayMode
-                    className="text-[#FFE29E]"
+                    className="text-[var(--gold-starlight)]"
                   />
                 </div>
               </div>
@@ -821,8 +821,8 @@ export function FloridaTextbookPage() {
                       }}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         isCurrent
-                          ? 'bg-[#141724] text-[#F7F4EC]'
-                          : 'bg-[#0B0C12] border-[#F4C46C]/18 text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/40'
+                          ? 'bg-[#141724] text-ink-1'
+                          : 'bg-[#0B0C12] border-[#F4C46C]/18 text-ink-2 hover:text-ink-1 hover:border-[#F4C46C]/40'
                       }`}
                       style={
                         isCurrent
@@ -834,7 +834,7 @@ export function FloridaTextbookPage() {
                       }
                     >
                       <span
-                        className="font-mono-data text-[10px] uppercase block"
+                        className="font-mono-data text-micro uppercase block"
                         style={{ color: course.accent }}
                       >
                         Step 0{idx + 1}
@@ -860,7 +860,7 @@ export function FloridaTextbookPage() {
                       <span className="font-mono-data text-xs" style={{ color: course.accent }}>
                         Step 0{safeStepIdx + 1} · {currentWorkedStep.title}
                       </span>
-                      <span className="font-mono-data text-[10px] text-[#727D94]">
+                      <span className="font-mono-data text-micro text-ink-3">
                         {Math.round(((safeStepIdx + 1) / totalExampleSteps) * 100)}% complete
                       </span>
                     </div>
@@ -964,7 +964,7 @@ export function FloridaTextbookPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono-data text-[10px] text-[#F4C46C]">
+                    <span className="font-mono-data text-micro text-[#F4C46C]">
                       MTR.{mtr.number}.1
                     </span>
                     {isChapterFocus && (
@@ -989,7 +989,7 @@ export function FloridaTextbookPage() {
                 </span>
                 {activeChapter.mtrFocus.includes(activeMtrHabit.code) && (
                   <span
-                    className="px-2.5 py-0.5 rounded-full font-mono-data text-[10px]"
+                    className="px-2.5 py-0.5 rounded-full font-mono-data text-micro"
                     style={{
                       backgroundColor: `${course.accent}20`,
                       color: course.accent,
@@ -999,16 +999,16 @@ export function FloridaTextbookPage() {
                   </span>
                 )}
               </div>
-              <h3 className="font-serif-editorial text-xl sm:text-2xl text-[#F7F4EC]">
+              <h3 className="font-serif-editorial text-xl sm:text-2xl text-ink-1">
                 {activeMtrHabit.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                 {activeMtrHabit.teenHook}
               </p>
             </div>
 
             <div className="lg:col-span-6 space-y-2">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#727D94] block">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-ink-3 block">
                 Action Moves When Solving Problems
               </span>
               <ul className="space-y-2">

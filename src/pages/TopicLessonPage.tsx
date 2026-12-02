@@ -1531,31 +1531,31 @@ export function TopicLessonPage() {
                   {nodeMeta.symbol}
                 </span>
               )}
-              <span className="font-mono-data text-xs text-[#A8B2C6]">
+              <span className="font-mono-data text-xs text-ink-2">
                 {mergedQuestions.length} Interactive Drills · Visual Proof on Every Equation
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[11px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <Link
                 to="/textbook"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#FFE29E] hover:border-[#F4C46C]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[color-mix(in_srgb,var(--gold-champagne)_25%,transparent)] bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[color-mix(in_srgb,var(--gold-champagne)_55%,transparent)] transition-colors"
               >
-                <BookOpen className="w-3 h-3 text-[#F4C46C]" /> FL Textbook
+                <BookOpen className="w-3 h-3 text-[var(--gold-champagne)]" /> FL Textbook
               </Link>
               <Link
                 to="/frontier"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#F4C46C] hover:border-[#FFE29E]/55 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[color-mix(in_srgb,var(--gold-champagne)_25%,transparent)] bg-[var(--bg-surface)] text-[var(--gold-champagne)] hover:border-[color-mix(in_srgb,var(--gold-starlight)_55%,transparent)] transition-colors"
               >
                 <Orbit className="w-3 h-3" /> String 3D
               </Link>
             </div>
           </div>
 
-          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-[#F7F4EC] leading-tight">
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl text-ink-1 leading-tight">
             {spec.title}
           </h1>
-          <p className="text-sm sm:text-base text-[#A8B2C6] leading-relaxed max-w-4xl">{spec.lead}</p>
+          <p className="text-sm sm:text-base text-ink-2 leading-relaxed max-w-4xl">{spec.lead}</p>
         </header>
 
         {/* LAYER 1: 60FPS VISUAL INTUITION */}
@@ -1563,12 +1563,12 @@ export function TopicLessonPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span
-                className="font-mono-data text-[11px] uppercase tracking-widest block"
+                className="font-mono-data text-micro uppercase tracking-widest block"
                 style={{ color: course.accent }}
               >
                 Layer 01 · 60fps Visual Intuition &amp; Live Manipulation
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Drag Parameters &amp; Watch the Geometry Respond
               </h2>
             </div>
@@ -1581,12 +1581,12 @@ export function TopicLessonPage() {
         <section id="layer-2" className="space-y-4 scroll-mt-24">
           <div>
             <span
-              className="font-mono-data text-[11px] uppercase tracking-widest block"
+              className="font-mono-data text-micro uppercase tracking-widest block"
               style={{ color: course.accent }}
             >
               Layer 02 · Visualized Mathematical Equations &amp; Invariants
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Every Formula Paired With Its Geometric Meaning
             </h2>
           </div>
@@ -1597,12 +1597,12 @@ export function TopicLessonPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="font-mono-data text-[10.5px] uppercase tracking-wider"
+                      className="font-mono-data text-micro uppercase tracking-wider"
                       style={{ color: course.accent }}
                     >
                       {ax.label}
                     </span>
-                    <span className="font-mono-data text-[9.5px] px-2 py-0.5 rounded-full border border-[#F4C46C]/20 bg-[#0B0C12] text-[#F4C46C]">
+                    <span className="font-mono-data text-micro px-2 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--gold-champagne)_20%,transparent)] bg-[var(--bg-surface)] text-[var(--gold-champagne)]">
                       EQ 0{idx + 1}
                     </span>
                   </div>
@@ -1615,10 +1615,10 @@ export function TopicLessonPage() {
                   </div>
 
                   <div className="instrument-panel px-3 py-2.5 overflow-x-auto">
-                    <MathTex tex={ax.tex} displayMode className="text-[#F7F4EC]" />
+                    <MathTex tex={ax.tex} displayMode className="text-ink-1" />
                   </div>
                 </div>
-                <p className="text-xs text-[#A8B2C6] leading-relaxed">{ax.note}</p>
+                <p className="text-xs text-ink-2 leading-relaxed">{ax.note}</p>
               </div>
             ))}
           </div>
@@ -1629,12 +1629,12 @@ export function TopicLessonPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span
-                className="font-mono-data text-[11px] uppercase tracking-widest block"
+                className="font-mono-data text-micro uppercase tracking-widest block"
                 style={{ color: course.accent }}
               >
                 Layer 03 · Synchronized Step-by-Step Visual Derivation
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 Follow Each Algebraic Move Alongside Its Live Diagram
               </h2>
             </div>
@@ -1647,7 +1647,7 @@ export function TopicLessonPage() {
                   setStepIdx((prev) => (prev - 1 + stepCount) % stepCount);
                 }}
                 aria-label="Previous derivation step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[color-mix(in_srgb,var(--gold-champagne)_25%,transparent)] bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[color-mix(in_srgb,var(--gold-champagne)_50%,transparent)] transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -1658,8 +1658,8 @@ export function TopicLessonPage() {
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono-data border transition-all"
                 style={{
                   borderColor: autoPlaySteps ? course.accent : 'rgba(244, 196, 108, 0.28)',
-                  backgroundColor: autoPlaySteps ? `${course.accent}22` : '#0B0C12',
-                  color: autoPlaySteps ? course.accent : '#F7F4EC',
+                  backgroundColor: autoPlaySteps ? `${course.accent}22` : 'var(--bg-surface)',
+                  color: autoPlaySteps ? course.accent : 'var(--ink-1)',
                 }}
               >
                 {autoPlaySteps ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -1673,7 +1673,7 @@ export function TopicLessonPage() {
                   setStepIdx((prev) => (prev + 1) % stepCount);
                 }}
                 aria-label="Next derivation step"
-                className="p-1.5 rounded-full border border-[#F4C46C]/25 bg-[#0B0C12] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/50 transition-colors"
+                className="p-1.5 rounded-full border border-[color-mix(in_srgb,var(--gold-champagne)_25%,transparent)] bg-[var(--bg-surface)] text-ink-2 hover:text-ink-1 hover:border-[color-mix(in_srgb,var(--gold-champagne)_50%,transparent)] transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -1681,11 +1681,11 @@ export function TopicLessonPage() {
           </div>
 
           {/* Synchronized Layer 3 Progress Track */}
-          <div className="h-1 w-full rounded-full bg-[#060609] border border-[#F4C46C]/15 overflow-hidden">
+          <div className="h-1 w-full rounded-full bg-[var(--bg-void)] border border-[color-mix(in_srgb,var(--gold-champagne)_15%,transparent)] overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{
-                background: `linear-gradient(90deg, #F4C46C, ${course.accent})`,
+                background: `linear-gradient(90deg, var(--gold-champagne), ${course.accent})`,
                 boxShadow: `0 0 10px ${course.accent}`,
               }}
               initial={false}
@@ -1707,8 +1707,8 @@ export function TopicLessonPage() {
                     }}
                     className={`p-3 rounded-xl text-left border transition-all ${
                       safeStep === idx
-                        ? 'bg-[#F4C46C]/[0.1] text-[#F7F4EC]'
-                        : 'bg-[#0B0C12] border-[#F4C46C]/15 text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[#F4C46C]/35'
+                        ? 'bg-[color-mix(in_srgb,var(--gold-champagne)_10%,transparent)] text-ink-1'
+                        : 'bg-[var(--bg-surface)] border-[color-mix(in_srgb,var(--gold-champagne)_15%,transparent)] text-ink-2 hover:text-ink-1 hover:border-[color-mix(in_srgb,var(--gold-champagne)_35%,transparent)]'
                     }`}
                     style={
                       safeStep === idx
@@ -1717,7 +1717,7 @@ export function TopicLessonPage() {
                     }
                   >
                     <span
-                      className="font-mono-data text-[10px] block"
+                      className="font-mono-data text-micro block"
                       style={{ color: course.accent }}
                     >
                       STEP 0{idx + 1}
@@ -1742,9 +1742,9 @@ export function TopicLessonPage() {
                     {spec.steps[safeStep].title}
                   </p>
                   <div className="overflow-x-auto py-1">
-                    <MathTex tex={spec.steps[safeStep].tex} displayMode className="text-[#F7F4EC]" />
+                    <MathTex tex={spec.steps[safeStep].tex} displayMode className="text-ink-1" />
                   </div>
-                  <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                     {spec.steps[safeStep].note}
                   </p>
                 </motion.div>
@@ -1767,12 +1767,12 @@ export function TopicLessonPage() {
         <section id="layer-4" className="space-y-4 scroll-mt-24">
           <div>
             <span
-              className="font-mono-data text-[11px] uppercase tracking-widest block"
+              className="font-mono-data text-micro uppercase tracking-widest block"
               style={{ color: course.accent }}
             >
               Layer 04 · Interactive Verification &amp; Worked Solutions
             </span>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
               Test Your Intuition With Instant Step-by-Step Feedback
             </h2>
           </div>
@@ -1790,15 +1790,15 @@ export function TopicLessonPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="instrument-frame p-5 sm:p-7 space-y-5 border-[#FF8563]/40 scroll-mt-24"
+          className="instrument-frame p-5 sm:p-7 space-y-5 border-[color-mix(in_srgb,var(--viz-error)_40%,transparent)] scroll-mt-24"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#FF8563] shrink-0 mt-1" />
+            <AlertTriangle className="w-5 h-5 text-viz-error shrink-0 mt-1" />
             <div>
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#FF8563] block">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-viz-error block">
                 Layer 05 · Typical Error Visually Proven
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 {spec.misconception.title}
               </h2>
             </div>
@@ -1810,23 +1810,23 @@ export function TopicLessonPage() {
             </div>
 
             <div className="lg:col-span-6 space-y-3">
-              <div className="instrument-panel p-4 border-[#FF8563]/40 bg-[#FF8563]/[0.05]">
-                <span className="font-mono-data text-[10px] text-[#FF8563] uppercase block mb-1">
+              <div className="instrument-panel p-4 border-[color-mix(in_srgb,var(--viz-error)_40%,transparent)] bg-[color-mix(in_srgb,var(--viz-error)_5%,transparent)]">
+                <span className="font-mono-data text-micro text-viz-error uppercase block mb-1">
                   Common Fallacy (Fails Geometrically)
                 </span>
                 <div className="overflow-x-auto">
-                  <MathTex tex={spec.misconception.falseTex} displayMode className="text-[#FF8563]" />
+                  <MathTex tex={spec.misconception.falseTex} displayMode className="text-viz-error" />
                 </div>
               </div>
-              <div className="instrument-panel p-4 border-[#45E6A6]/40 bg-[#45E6A6]/[0.05]">
-                <span className="font-mono-data text-[10px] text-[#45E6A6] uppercase block mb-1">
+              <div className="instrument-panel p-4 border-[color-mix(in_srgb,var(--viz-ok)_40%,transparent)] bg-[color-mix(in_srgb,var(--viz-ok)_5%,transparent)]">
+                <span className="font-mono-data text-micro text-viz-ok uppercase block mb-1">
                   Verified Mathematical Law
                 </span>
                 <div className="overflow-x-auto">
-                  <MathTex tex={spec.misconception.trueTex} displayMode className="text-[#45E6A6]" />
+                  <MathTex tex={spec.misconception.trueTex} displayMode className="text-viz-ok" />
                 </div>
               </div>
-              <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                 {spec.misconception.explanation}
               </p>
             </div>
@@ -1837,17 +1837,17 @@ export function TopicLessonPage() {
         <section id="layer-6" className="instrument-frame p-5 sm:p-7 space-y-5 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-3">
-              <span className="font-mono-data text-[11px] uppercase tracking-widest text-[#F4C46C] block">
+              <span className="font-mono-data text-micro uppercase tracking-widest text-[var(--gold-champagne)] block">
                 Layer 06 · Real-World Scientific &amp; Engineering Application
               </span>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#F7F4EC]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl text-ink-1">
                 {spec.application.title}
               </h2>
-              <p className="text-xs sm:text-sm text-[#A8B2C6] leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
                 {spec.application.context}
               </p>
               <div className="instrument-panel p-4 overflow-x-auto">
-                <MathTex tex={spec.application.formulaTex} displayMode className="text-[#F7F4EC]" />
+                <MathTex tex={spec.application.formulaTex} displayMode className="text-ink-1" />
               </div>
             </div>
 
@@ -1865,16 +1865,16 @@ export function TopicLessonPage() {
         <section id="layer-7" className="instrument-frame p-5 sm:p-6 space-y-5 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
-              className="font-mono-data text-[10px] uppercase tracking-[0.18em] block"
+              className="font-mono-data text-micro uppercase tracking-[0.14em] block"
               style={{ color: course.accent }}
             >
               Layer 07 · Verified Florida B.E.S.T. Standards (Consulted {CONSULTED_DATE})
             </span>
             <Link
               to="/textbook"
-              className="inline-flex items-center gap-1.5 font-mono-data text-[11px] text-[#FFE29E] hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono-data text-micro text-[var(--gold-starlight)] hover:underline"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#F4C46C]" /> View in FL Textbook Hub
+              <BookOpen className="w-3.5 h-3.5 text-[var(--gold-champagne)]" /> View in FL Textbook Hub
             </Link>
           </div>
 
@@ -1892,12 +1892,12 @@ export function TopicLessonPage() {
                       href={s.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-mono-data text-[#A8B2C6] hover:text-[#FFE29E]"
+                      className="inline-flex items-center gap-1 text-micro font-mono-data text-ink-2 hover:text-[var(--gold-starlight)]"
                     >
                       {s.sourceLabel} <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-xs text-[#F7F4EC] leading-relaxed">{s.description}</p>
+                  <p className="text-xs text-ink-1 leading-relaxed">{s.description}</p>
                 </div>
               );
             })}
@@ -1905,27 +1905,27 @@ export function TopicLessonPage() {
 
           {nextNode && (
             <div className="pt-4 border-t hairline-rule flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#A8B2C6]">
-                <span className="font-mono-data text-[10px] uppercase text-[#727D94] block">
+              <div className="text-xs text-ink-2">
+                <span className="font-mono-data text-micro uppercase text-ink-3 block">
                   Continue {course.title} Sequence
                 </span>
-                <strong className="text-[#F7F4EC] font-serif-editorial text-lg">
+                <strong className="text-ink-1 font-serif-editorial text-lg">
                   {nextNode.code} · {nextNode.title}
                 </strong>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/frontier"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[#F4C46C]/35 bg-[#0B0C12] text-[#FFE29E] hover:border-[#FFE29E]/65 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono-data border border-[color-mix(in_srgb,var(--gold-champagne)_35%,transparent)] bg-[var(--bg-surface)] text-[var(--gold-starlight)] hover:border-[color-mix(in_srgb,var(--gold-starlight)_65%,transparent)] transition-colors"
                 >
-                  <Orbit className="w-3.5 h-3.5 text-[#F4C46C]" />
+                  <Orbit className="w-3.5 h-3.5 text-[var(--gold-champagne)]" />
                   String 3D Bridge
                 </Link>
                 <Link
                   to={nextNode.route}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#060609] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(244,196,108,0.6)]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[var(--bg-void)] hover:brightness-110 transition-all shadow-[0_0_22px_-6px_rgba(244,196,108,0.6)]"
                   style={{
-                    background: `linear-gradient(135deg, ${course.accent}, #FFE29E)`,
+                    background: `linear-gradient(135deg, ${course.accent}, var(--gold-starlight))`,
                   }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />

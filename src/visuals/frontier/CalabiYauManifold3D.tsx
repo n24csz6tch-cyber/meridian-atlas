@@ -896,7 +896,7 @@ export function CalabiYauManifold3D({
       >
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#FFE29E] shadow-[0_0_10px_#FFE29E]" />
-          <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#FFE29E]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
             Extra-Dimensional Geometry Lab
           </span>
         </div>
@@ -915,10 +915,10 @@ export function CalabiYauManifold3D({
                 key={item.id}
                 type="button"
                 onClick={() => setMode(item.id)}
-                className={`px-3 py-1 rounded-full font-mono-data text-[10.5px] border transition-all ${
+                className={`px-3 py-1 rounded-full font-mono-data text-micro border transition-all ${
                   active
-                    ? 'text-[#060609] font-semibold'
-                    : 'bg-[#11131C]/85 text-[#A8B2C6] hover:text-[#F7F4EC]'
+                    ? 'text-[var(--bg-void)] font-semibold'
+                    : 'bg-[#11131C]/85 text-ink-2 hover:text-ink-1'
                 }`}
                 style={{
                   backgroundColor: active ? '#F4C46C' : undefined,
@@ -992,37 +992,37 @@ export function CalabiYauManifold3D({
         >
           {mode === 'calabi-yau' && (
             <div className="space-y-0.5">
-              <span className="font-mono-data text-[9.5px] uppercase tracking-wider text-[#F4C46C] block">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-[var(--gold-champagne)] block">
                 Complex Algebraic Patch · {sheetCount} Sheets
               </span>
               <MathTex
                 tex={`z_1^{${symmetryN}} + z_2^{${symmetryN}} = 1,\\; \\alpha = ${alpha.toFixed(2)}\\text{ rad}`}
-                className="text-xs text-[#F7F4EC]"
+                className="text-xs text-ink-1"
               />
             </div>
           )}
           {mode === 'hopf' && (
             <div className="space-y-0.5">
-              <span className="font-mono-data text-[9.5px] uppercase tracking-wider text-[#46D6E8] block">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-viz-given block">
                 Stereographic Fiber Bundle · 32 Linked Loops
               </span>
               <MathTex
                 tex="S^1 \hookrightarrow S^3 \xrightarrow{\pi} S^2"
-                className="text-xs text-[#F7F4EC]"
+                className="text-xs text-ink-1"
               />
             </div>
           )}
           {mode === 'worldsheet' && (
             <div className="space-y-0.5">
               <span
-                className="font-mono-data text-[9.5px] uppercase tracking-wider block"
+                className="font-mono-data text-micro uppercase tracking-wider block"
                 style={{ color: activeHarmonic.accent }}
               >
                 {activeHarmonic.particle} · {activeHarmonic.spin}
               </span>
               <MathTex
                 tex={`y(\\sigma,\\tau) = A\\sin(${harmonicN}\\sigma)\\cos(\\omega\\tau),\\; E_${harmonicN}\\propto ${worldsheetEnergy}`}
-                className="text-xs text-[#F7F4EC]"
+                className="text-xs text-ink-1"
               />
             </div>
           )}
@@ -1030,7 +1030,7 @@ export function CalabiYauManifold3D({
 
         {/* Bottom Drag Hint */}
         <div
-          className="pointer-events-none absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0B0C12]/82 font-mono-data text-[10px] text-[#A8B2C6]"
+          className="pointer-events-none absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0B0C12]/82 font-mono-data text-micro text-ink-2"
           style={{ border: '1px solid rgba(244, 196, 108, 0.18)' }}
         >
           Drag to orbit · Scroll to zoom · Right-drag to pan

@@ -208,7 +208,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
     // Asymptotes: y = h (horizontal for b^x + h) & x = h (vertical for log_b(x - h))
     const [axX] = toPx(h, 0);
     const [, axY] = toPx(0, h);
-    ctx.strokeStyle = 'rgba(52, 232, 165, 0.42)';
+    ctx.strokeStyle = 'rgba(69, 230, 166, 0.42)';
     ctx.beginPath();
     ctx.moveTo(axX, 0);
     ctx.lineTo(axX, height);
@@ -245,7 +245,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
     ctx.stroke();
 
     // Logarithm curve y = log_b(x - h)
-    ctx.strokeStyle = '#34E8A5';
+    ctx.strokeStyle = '#45E6A6';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     let startedLog = false;
@@ -298,16 +298,16 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
     };
 
     drawDot(p1x, p1y, '#F4B956', `(${tVal.toFixed(2)}, ${expY.toFixed(2)})`, true);
-    drawDot(p2x, p2y, '#34E8A5', `(${expY.toFixed(2)}, ${tVal.toFixed(2)})`, false);
+    drawDot(p2x, p2y, '#45E6A6', `(${expY.toFixed(2)}, ${tVal.toFixed(2)})`, false);
 
     // Non-overlapping subtle corner annotations
-    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.font = '11px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(52, 232, 165, 0.85)';
+    ctx.fillStyle = 'rgba(69, 230, 166, 0.85)';
     ctx.fillText(`x = ${h.toFixed(1)} asymptote`, axX - 8, 22);
     const [blX, blY] = toPx(-2.6, -2.6);
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(167, 179, 199, 0.85)';
+    ctx.fillStyle = 'rgba(168, 178, 198, 0.85)';
     ctx.fillText('y = x mirror', blX + 8, blY + 12);
 
     ctx.restore();
@@ -348,9 +348,9 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
           <div className="flex items-center gap-2.5">
             <span
               className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: '#34E8A5', boxShadow: '0 0 10px #34E8A5' }}
+              style={{ backgroundColor: '#45E6A6', boxShadow: '0 0 10px #45E6A6' }}
             />
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#A7B3C7]">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
               Inverse Reflection Manifold · y = x Symmetry
             </span>
           </div>
@@ -359,7 +359,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
               f(x) = {base.toFixed(2)}ˣ{Math.abs(shiftH) < 0.05 ? '' : shiftH > 0 ? ` + ${shiftH.toFixed(1)}` : ` − ${Math.abs(shiftH).toFixed(1)}`}
             </span>
             <span className="text-[#707D94]">↔</span>
-            <span className="text-[#34E8A5]">
+            <span className="text-viz-ok">
               f⁻¹(x) = log_{base.toFixed(2)}({Math.abs(shiftH) < 0.05 ? 'x' : shiftH > 0 ? `x − ${shiftH.toFixed(1)}` : `x + ${Math.abs(shiftH).toFixed(1)}`})
             </span>
           </div>
@@ -367,7 +367,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
 
         <div ref={containerRef} className={`relative w-full ${heightClass} bg-[#05070C]`}>
           <canvas ref={canvasRef} className="block w-full h-full" />
-          <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded px-3 py-1.5 text-[11px] font-mono-data text-[#A7B3C7]">
+          <div className="pointer-events-none absolute bottom-3 left-3 obsidian-glass rounded px-3 py-1.5 text-micro font-mono-data text-ink-2">
             Input ↔ Output Swap: ({probeT.toFixed(2)}, {probeY.toFixed(2)}) ⇄ ({probeY.toFixed(2)},{' '}
             {probeT.toFixed(2)})
           </div>
@@ -375,9 +375,9 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
 
         <div className="px-4 py-3 border-t hairline-rule bg-[#080C15]/95 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <label className="space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A7B3C7]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>Base b</span>
-              <span className="text-[#34E8A5]">
+              <span className="text-viz-ok">
                 b = {base.toFixed(2)} {Math.abs(base - Math.E) < 0.04 ? '(≈ e)' : ''}
               </span>
             </span>
@@ -389,12 +389,12 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
               value={base}
               onChange={(e) => setBase(Number(e.target.value))}
               className="meridian-slider"
-              style={{ ['--slider-accent' as string]: '#34E8A5' }}
+              style={{ ['--slider-accent' as string]: '#45E6A6' }}
             />
           </label>
 
           <label className="space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A7B3C7]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>Asymptote Shift h</span>
               <span className="text-[#F4B956]">x &gt; {shiftH.toFixed(1)}</span>
             </span>
@@ -411,7 +411,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
           </label>
 
           <label className="space-y-1">
-            <span className="flex justify-between font-mono-data text-[10px] text-[#A7B3C7]">
+            <span className="flex justify-between font-mono-data text-micro text-ink-2">
               <span>Reflection Probe t</span>
               <span className="text-[#38D4FF]">t = {probeT.toFixed(2)}</span>
             </span>
@@ -433,7 +433,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
       <div className="instrument-frame p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#34E8A5] block">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-ok block">
               Logarithm Laws Morph Engine
             </span>
             <h3 className="font-serif-editorial text-lg text-[#F2F0E8]">
@@ -447,10 +447,10 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
                 key={ex.id}
                 type="button"
                 onClick={() => setExprIdx(i)}
-                className={`px-2.5 py-1 rounded text-[11px] font-mono-data border ${
+                className={`px-2.5 py-1 rounded text-micro font-mono-data border ${
                   exprIdx === i
-                    ? 'bg-[#34E8A5]/15 text-[#34E8A5] border-[#34E8A5]/50'
-                    : 'text-[#A7B3C7] border-[rgba(237,235,228,0.14)] hover:text-[#F2F0E8]'
+                    ? 'bg-[#45E6A6]/15 text-viz-ok border-[#45E6A6]/50'
+                    : 'text-ink-2 border-[rgba(237,235,228,0.14)] hover:text-[#F2F0E8]'
                 }`}
               >
                 {ex.label}
@@ -468,8 +468,8 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
               onClick={() => setStage(s)}
               className={`px-3 py-1.5 rounded text-xs font-medium capitalize border transition-colors ${
                 stage === s
-                  ? 'bg-[#34E8A5] text-[#05070C] border-[#34E8A5] font-semibold'
-                  : 'bg-[#0C111C] text-[#A7B3C7] border-[rgba(237,235,228,0.14)] hover:text-[#F2F0E8]'
+                  ? 'bg-[#45E6A6] text-[#05070C] border-[#45E6A6] font-semibold'
+                  : 'bg-[#0C111C] text-ink-2 border-[rgba(237,235,228,0.14)] hover:text-[#F2F0E8]'
               }`}
             >
               {s === 'condensed'
@@ -482,9 +482,9 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
           <button
             type="button"
             onClick={() => setStage((s) => (s === 'expanded' ? 'condensed' : 'expanded'))}
-            className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono-data border border-[rgba(237,235,228,0.18)] text-[#F2F0E8] hover:border-[#34E8A5]"
+            className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono-data border border-[rgba(237,235,228,0.18)] text-[#F2F0E8] hover:border-[#45E6A6]"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#34E8A5]" />
+            <ArrowLeftRight className="w-3.5 h-3.5 text-viz-ok" />
             {stage === 'expanded' ? 'Condense All' : 'Expand All'}
           </button>
         </div>
@@ -501,10 +501,10 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
                 transition={{ duration: 0.18 }}
                 className="text-center space-y-2"
               >
-                <div className="inline-block px-5 py-3 rounded bg-[#05070C] border border-[#34E8A5]/45 shadow-[0_0_24px_-8px_rgba(52,232,165,0.4)]">
+                <div className="inline-block px-5 py-3 rounded bg-[#05070C] border border-[#45E6A6]/45 shadow-[0_0_24px_-8px_rgba(69,230,166,0.4)]">
                   <MathTex tex={activeExpr.condensedTex} displayMode className="text-[#F2F0E8]" />
                 </div>
-                <p className="text-xs text-[#A7B3C7]">
+                <p className="text-xs text-ink-2">
                   Unified logarithmic expression: multiplication, division, and exponents sit inside one argument.
                 </p>
               </motion.div>
@@ -525,11 +525,11 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
                       className="rounded p-3 bg-[#05070C] border border-[rgba(237,235,228,0.14)] space-y-1.5"
                     >
                       <span
-                        className="inline-block font-mono-data text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded"
+                        className="inline-block font-mono-data text-micro uppercase tracking-wider px-1.5 py-0.5 rounded"
                         style={{
                           backgroundColor:
-                            tok.sign === '-' ? 'rgba(255,120,90,0.16)' : 'rgba(52,232,165,0.16)',
-                          color: tok.sign === '-' ? '#FF785A' : '#34E8A5',
+                            tok.sign === '-' ? 'rgba(255,120,90,0.16)' : 'rgba(69,230,166,0.16)',
+                          color: tok.sign === '-' ? '#FF785A' : '#45E6A6',
                         }}
                       >
                         {tok.coef}
@@ -544,7 +544,7 @@ export function LogarithmLab({ heightClass = 'h-[320px] sm:h-[360px]' }: Logarit
                 <div className="text-center pt-1">
                   <MathTex
                     tex={stage === 'split' ? activeExpr.splitTex : activeExpr.expandedTex}
-                    className="text-sm text-[#34E8A5]"
+                    className="text-sm text-viz-ok"
                   />
                 </div>
               </motion.div>

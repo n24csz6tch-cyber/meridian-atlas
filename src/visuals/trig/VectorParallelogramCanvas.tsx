@@ -219,10 +219,10 @@ export function VectorParallelogramCanvas({
   return (
     <div className="instrument-frame fiducial-frame overflow-hidden">
       <div className="px-4 py-2.5 border-b hairline-rule bg-[#080C15]/90 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#A7B3C7]">
+        <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
           Vector Addition · Parallelogram Law (Drag Vector Tips)
         </span>
-        <span className="font-mono-data text-[10px] text-[#FF785A]">
+        <span className="font-mono-data text-micro text-[#FF785A]">
           ∥u + v∥ = {magR.toFixed(2)} · θ = {dirDeg.toFixed(1)}°
         </span>
       </div>
@@ -243,7 +243,7 @@ export function VectorParallelogramCanvas({
           tex={`\\vec{u}+\\vec{v} = \\langle ${rx.toFixed(2)},\\; ${ry.toFixed(2)} \\rangle \\quad\\|\\vec{u}+\\vec{v}\\|=${magR.toFixed(2)}`}
           className="text-[#F2F0E8]"
         />
-        <span className="font-mono-data text-[11px] text-[#A7B3C7]">
+        <span className="font-mono-data text-micro text-ink-2">
           u · v = {dotUV.toFixed(2)} {Math.abs(dotUV) < 0.05 ? '(Orthogonal!)' : ''}
         </span>
       </div>

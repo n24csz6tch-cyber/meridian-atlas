@@ -13,7 +13,7 @@ export function MapPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <header className="instrument-frame fiducial-frame p-6 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-2">
-            <span className="font-mono-data text-[11px] uppercase tracking-[0.22em] text-[#F4C46C] block">
+            <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C] block">
               Observatory Constellation · 36 Interconnected Mathematical Nodes
             </span>
             <h1 className="font-serif-editorial text-3xl sm:text-5xl text-[#F7F4EC]">

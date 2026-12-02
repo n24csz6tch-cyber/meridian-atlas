@@ -501,10 +501,10 @@ export function PolarHarmonicRingEngine({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: '#45E6A6', boxShadow: '0 0 10px #45E6A6' }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Polar Harmonic Ring Engine
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             p:q = {pVal}:{qVal}
           </span>
         </div>
@@ -574,9 +574,9 @@ export function PolarHarmonicRingEngine({
 
           {/* Compact Overlay Presets & Live Coordinate Pill */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.22)]">
-            <div className="font-mono-data text-[10px] text-[#A8B2C6]">
+            <div className="font-mono-data text-micro text-ink-2">
               (r cos θ, r sin θ) ={' '}
-              <span className="text-[#FFE29E] font-semibold">
+              <span className="text-[var(--gold-starlight)] font-semibold">
                 ({coordX.toFixed(2)}, {coordY.toFixed(2)})
               </span>
             </div>
@@ -595,10 +595,10 @@ export function PolarHarmonicRingEngine({
                         setPVal(preset.p);
                         setQVal(preset.q);
                       }}
-                      className={`px-2.5 py-1 rounded text-[11px] font-mono-data border transition-all ${
+                      className={`px-2.5 py-1 rounded text-micro font-mono-data border transition-all ${
                         active
-                          ? 'text-[#060609] font-semibold'
-                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                       }`}
                       style={
                         active
@@ -611,7 +611,7 @@ export function PolarHarmonicRingEngine({
                   );
                 })}
               </div>
-              <span className="pointer-events-none hidden sm:inline font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+              <span className="pointer-events-none hidden sm:inline font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                 Drag ring to set θ = {thetaDeg}°
               </span>
             </div>
@@ -620,14 +620,14 @@ export function PolarHarmonicRingEngine({
 
         {/* Full Lab Controls & Telemetry */}
         {!compact && (
-          <div className="lg:col-span-5 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
+          <div className="lg:col-span-5 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
             {/* Presets */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                   Harmony Presets
                 </span>
-                <span className="font-mono-data text-[10px] text-[#F4C46C]">
+                <span className="font-mono-data text-micro text-[var(--gold-champagne)]">
                   Ratio {ratio.toFixed(3)}
                 </span>
               </div>
@@ -645,8 +645,8 @@ export function PolarHarmonicRingEngine({
                       }}
                       className={`px-3 py-2 rounded-lg text-left text-xs font-mono-data border transition-all ${
                         active
-                          ? 'text-[#060609] font-semibold'
-                          : 'bg-[#11131C] border-[rgba(244,196,108,0.16)] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[rgba(244,196,108,0.36)]'
+                          ? 'text-[var(--bg-void)] font-semibold'
+                          : 'bg-[var(--bg-panel)] border-[rgba(244,196,108,0.16)] text-ink-2 hover:text-ink-1 hover:border-[rgba(244,196,108,0.36)]'
                       }`}
                       style={
                         active
@@ -660,7 +660,7 @@ export function PolarHarmonicRingEngine({
                     >
                       <div className="flex items-center justify-between">
                         <span>{preset.label}</span>
-                        <span className="text-[10px] opacity-80">
+                        <span className="text-micro opacity-80">
                           {preset.id === 'golden' ? 'φ:1' : `${preset.p}:${preset.q}`}
                         </span>
                       </div>
@@ -731,19 +731,19 @@ export function PolarHarmonicRingEngine({
             </div>
 
             {/* Live Polar & Cartesian Readout Card */}
-            <div className="p-3.5 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.18)] space-y-2.5">
+            <div className="p-3.5 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] space-y-2.5">
               <div className="grid grid-cols-3 gap-2 font-mono-data text-xs">
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(244,196,108,0.12)]">
-                  <div className="text-[9.5px] text-[#727D94]">r(θ)</div>
-                  <div className="text-[#FFE29E] font-semibold">{rVal.toFixed(3)}</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.12)]">
+                  <div className="text-micro text-ink-3">r(θ)</div>
+                  <div className="text-[var(--gold-starlight)] font-semibold">{rVal.toFixed(3)}</div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(70,214,232,0.18)]">
-                  <div className="text-[9.5px] text-[#727D94]">r cos θ</div>
-                  <div className="text-[#46D6E8] font-semibold">{coordX.toFixed(3)}</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(70,214,232,0.18)]">
+                  <div className="text-micro text-ink-3">r cos θ</div>
+                  <div className="text-viz-given font-semibold">{coordX.toFixed(3)}</div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(255,133,99,0.18)]">
-                  <div className="text-[9.5px] text-[#727D94]">r sin θ</div>
-                  <div className="text-[#FF8563] font-semibold">{coordY.toFixed(3)}</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(255,133,99,0.18)]">
+                  <div className="text-micro text-ink-3">r sin θ</div>
+                  <div className="text-viz-error font-semibold">{coordY.toFixed(3)}</div>
                 </div>
               </div>
 

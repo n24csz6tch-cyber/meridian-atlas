@@ -36,7 +36,7 @@ export function ParabolaSandbox() {
                 className={`px-2.5 py-1 rounded text-xs font-mono-data border ${
                   highlight === f
                     ? 'border-[#E5A94C] bg-[#E5A94C]/15 text-[#E5A94C]'
-                    : 'border-[rgba(237,235,228,0.14)] text-[#9CA6B8]'
+                    : 'border-[rgba(237,235,228,0.14)] text-ink-2'
                 }`}
               >
                 {f}
@@ -48,7 +48,7 @@ export function ParabolaSandbox() {
               className={`px-2.5 py-1 rounded text-xs font-mono-data border ${
                 showGhost
                   ? 'border-[#F9735B] bg-[#F9735B]/15 text-[#F9735B]'
-                  : 'border-[rgba(237,235,228,0.14)] text-[#9CA6B8]'
+                  : 'border-[rgba(237,235,228,0.14)] text-ink-2'
               }`}
             >
               Sign-Flip Ghost
@@ -160,7 +160,7 @@ export function SolidsSandbox() {
                 className={`px-3 py-1 rounded text-xs font-mono-data border ${
                   solid === s
                     ? 'border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]'
-                    : 'border-[rgba(237,235,228,0.14)] text-[#9CA6B8]'
+                    : 'border-[rgba(237,235,228,0.14)] text-ink-2'
                 }`}
               >
                 {s}
@@ -172,7 +172,7 @@ export function SolidsSandbox() {
         <div className="instrument-frame overflow-hidden">
           <Suspense
             fallback={
-              <div className="h-[440px] flex items-center justify-center text-xs font-mono-data text-[#9CA6B8]">
+              <div className="h-[440px] flex items-center justify-center text-xs font-mono-data text-ink-2">
                 Initializing 3D Solid Viewport…
               </div>
             }
@@ -225,7 +225,7 @@ export function SolidsSandbox() {
                   className={`px-2.5 py-1 rounded text-xs font-mono-data border ${
                     highlightPart === part
                       ? 'border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]'
-                      : 'border-[rgba(237,235,228,0.14)] text-[#9CA6B8]'
+                      : 'border-[rgba(237,235,228,0.14)] text-ink-2'
                   }`}
                 >
                   {part}
@@ -237,7 +237,7 @@ export function SolidsSandbox() {
                 className={`px-2.5 py-1 rounded text-xs font-mono-data border ${
                   sliceOn
                     ? 'border-[#F9735B] bg-[#F9735B]/15 text-[#F9735B]'
-                    : 'border-[rgba(237,235,228,0.14)] text-[#9CA6B8]'
+                    : 'border-[rgba(237,235,228,0.14)] text-ink-2'
                 }`}
               >
                 Cross-Section
@@ -248,7 +248,7 @@ export function SolidsSandbox() {
                 className={`px-2.5 py-1 rounded text-xs font-mono-data border ${
                   showInternal
                     ? 'border-[#34D399] bg-[#34D399]/15 text-[#34D399]'
-                    : 'border-[rgba(237,235,228,0.14)] text-[#9CA6B8]'
+                    : 'border-[rgba(237,235,228,0.14)] text-ink-2'
                 }`}
               >
                 Slant Triangle
@@ -350,7 +350,7 @@ export function LogsSandbox() {
     <div className="min-h-screen bg-[#05070C] text-[#F2F0E8] p-6 space-y-4 cartographic-grid">
       <div className="max-w-6xl mx-auto space-y-4">
         <div className="border-b hairline-rule pb-3">
-          <p className="font-mono-data text-xs uppercase tracking-widest text-[#34E8A5]">
+          <p className="font-mono-data text-xs uppercase tracking-widest text-viz-ok">
             QA Sandbox · PEAK Engine 4
           </p>
           <h1 className="font-serif-editorial text-2xl">Inverse Manifold &amp; Logarithm Expander</h1>

@@ -162,7 +162,7 @@ export function SolidNetLab({
       {/* Header Bar */}
       <div className="px-5 py-3.5 border-b border-[rgba(244,196,108,0.17)] bg-[#0B0C12] flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-mono-data text-[10.5px] uppercase tracking-[0.18em] text-[#F4C46C]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
             Integrated 3D Instrument · Geometry Observatory
           </span>
           <h3 className="font-serif-editorial text-2xl text-[#F7F4EC]">
@@ -222,16 +222,16 @@ export function SolidNetLab({
 
           {/* Live Surface-Area / Volume Decomposition Pill Badges */}
           <div className="pointer-events-none absolute top-3 left-3 right-3 flex flex-wrap gap-1.5">
-            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(244,196,108,0.28)] font-mono-data text-[10.5px] text-[#FFE29E]">
+            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(244,196,108,0.28)] font-mono-data text-micro text-[var(--gold-starlight)]">
               {metrics.baseCount === 1 ? 'Base B' : '2 Bases (2B)'}: {fmt(metrics.baseTotal)} u²
             </span>
-            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(70,214,232,0.28)] font-mono-data text-[10.5px] text-[#46D6E8]">
+            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(70,214,232,0.28)] font-mono-data text-micro text-viz-given">
               Side Walls (L): {fmt(metrics.L)} u²
             </span>
-            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(69,230,166,0.28)] font-mono-data text-[10.5px] text-[#45E6A6]">
+            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(69,230,166,0.28)] font-mono-data text-micro text-viz-ok">
               Total SA: {fmt(metrics.SA)} u²
             </span>
-            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(244,196,108,0.22)] font-mono-data text-[10.5px] text-[#F7F4EC]">
+            <span className="obsidian-glass px-2.5 py-1 rounded-md border border-[rgba(244,196,108,0.22)] font-mono-data text-micro text-ink-1">
               Volume V: {fmt(metrics.V)} u³
             </span>
           </div>
@@ -289,10 +289,10 @@ export function SolidNetLab({
                       setUnfold(snap.val);
                       if (snap.val > 0.1) setSliceOn(false);
                     }}
-                    className={`flex-1 py-1 rounded text-[10px] font-mono-data border transition-colors ${
+                    className={`flex-1 py-1 rounded text-micro font-mono-data border transition-colors ${
                       Math.abs(unfold - snap.val) < 0.04
-                        ? 'border-[#F4C46C]/60 bg-[#F4C46C]/15 text-[#FFE29E]'
-                        : 'border-[rgba(244,196,108,0.12)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                        ? 'border-[#F4C46C]/60 bg-[#F4C46C]/15 text-[var(--gold-starlight)]'
+                        : 'border-[rgba(244,196,108,0.12)] text-ink-2 hover:text-ink-1'
                     }`}
                   >
                     {snap.label}
@@ -361,7 +361,7 @@ export function SolidNetLab({
 
             {/* Face Highlight Sync + Cross Section Slicer */}
             <div className="space-y-2">
-              <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#A8B2C6] block">
+              <span className="font-mono-data text-micro uppercase tracking-wider text-ink-2 block">
                 Inspect Surface Parts &amp; Laser Slice
               </span>
               <div className="flex flex-wrap gap-1.5">

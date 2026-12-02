@@ -832,10 +832,10 @@ export function MatrixTransform3D({
               boxShadow: `0 0 10px ${activePreset?.accent ?? '#F4C46C'}`,
             }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             3D Matrix Linear Transformation
           </span>
-          <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+          <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
             det(A) = {targetDet.toFixed(2)}
           </span>
         </div>
@@ -923,32 +923,32 @@ export function MatrixTransform3D({
 
           {/* Top-Left HUD Overlay */}
           <div className="pointer-events-none absolute top-3 left-3 obsidian-glass rounded-lg px-3 py-2 border border-[rgba(244,196,108,0.24)] space-y-1 max-w-[calc(100%-24px)] overflow-x-auto">
-            <div className="flex flex-wrap items-center gap-2 font-mono-data text-[10px]">
+            <div className="flex flex-wrap items-center gap-2 font-mono-data text-micro">
               <span
                 style={{ color: activePreset?.accent ?? '#F4C46C' }}
                 className="font-semibold uppercase"
               >
                 {activePreset?.label ?? 'Custom Matrix'}
               </span>
-              <span className="text-[#A8B2C6]">· t = {morphT.toFixed(2)}</span>
+              <span className="text-ink-2">· t = {morphT.toFixed(2)}</span>
               <span style={{ color: detStatus.color }}>
                 · det(M) = {currentDet.toFixed(2)}
               </span>
             </div>
             <div className="hidden sm:block overflow-x-auto">
-              <MathTex tex={matrixTex} className="text-[11px] text-[#F7F4EC]" />
+              <MathTex tex={matrixTex} className="text-micro text-ink-1" />
             </div>
           </div>
 
           {/* Basis Vector Legend Pill (top-right on sm+) */}
-          <div className="pointer-events-none absolute top-3 right-3 hidden sm:flex items-center gap-2.5 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.2)] font-mono-data text-[10px]">
-            <span className="inline-flex items-center gap-1 text-[#FF8563]">
+          <div className="pointer-events-none absolute top-3 right-3 hidden sm:flex items-center gap-2.5 obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.2)] font-mono-data text-micro">
+            <span className="inline-flex items-center gap-1 text-viz-error">
               <span className="w-2 h-2 rounded-full bg-[#FF8563]" /> î Col 1
             </span>
-            <span className="inline-flex items-center gap-1 text-[#45E6A6]">
+            <span className="inline-flex items-center gap-1 text-viz-ok">
               <span className="w-2 h-2 rounded-full bg-[#45E6A6]" /> ĵ Col 2
             </span>
-            <span className="inline-flex items-center gap-1 text-[#46D6E8]">
+            <span className="inline-flex items-center gap-1 text-viz-given">
               <span className="w-2 h-2 rounded-full bg-[#46D6E8]" /> k̂ Col 3
             </span>
           </div>
@@ -965,10 +965,10 @@ export function MatrixTransform3D({
                         key={p.id}
                         type="button"
                         onClick={() => selectPreset(p)}
-                        className={`px-2 py-1 rounded text-[10px] font-mono-data border transition-all ${
+                        className={`px-2 py-1 rounded text-micro font-mono-data border transition-all ${
                           active
-                            ? 'text-[#060609] font-semibold'
-                            : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-[#A8B2C6] hover:text-[#F7F4EC]'
+                            ? 'text-[var(--bg-void)] font-semibold'
+                            : 'bg-[#0B0C12]/85 border-[rgba(244,196,108,0.2)] text-ink-2 hover:text-ink-1'
                         }`}
                         style={
                           active
@@ -981,13 +981,13 @@ export function MatrixTransform3D({
                     );
                   })}
                 </div>
-                <span className="pointer-events-none hidden md:inline font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
+                <span className="pointer-events-none hidden md:inline font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-1 rounded border border-[rgba(244,196,108,0.16)]">
                   Drag to orbit · Scroll to zoom
                 </span>
               </div>
 
               <div className="obsidian-glass rounded-lg px-2.5 py-1.5 border border-[rgba(244,196,108,0.2)] flex items-center gap-2.5">
-                <span className="font-mono-data text-[10px] text-[#FFE29E] shrink-0">
+                <span className="font-mono-data text-micro text-[var(--gold-starlight)] shrink-0">
                   Morph t={morphT.toFixed(2)}
                 </span>
                 <input
@@ -1006,7 +1006,7 @@ export function MatrixTransform3D({
           )}
 
           {!compact && (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-[10.5px] font-mono-data text-[#A8B2C6] max-w-[calc(100%-24px)] truncate">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded bg-[#0B0C12]/85 border border-[rgba(244,196,108,0.18)] text-micro font-mono-data text-ink-2 max-w-[calc(100%-24px)] truncate">
               Drag to orbit · Scroll to zoom · Columns of A show where î, ĵ, k̂ land
             </div>
           )}
@@ -1014,11 +1014,11 @@ export function MatrixTransform3D({
 
         {/* Full Interactive Control Panel */}
         {!compact && (
-          <div className="lg:col-span-4 bg-[#0B0C12] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
+          <div className="lg:col-span-4 bg-[var(--bg-surface)] p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
             <div className="space-y-3 min-w-0">
               {/* Preset Selector */}
               <div className="space-y-1.5">
-                <div className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#A8B2C6]">
+                <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                   3D Transformation Presets
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -1048,7 +1048,7 @@ export function MatrixTransform3D({
                       >
                         <div className="flex items-center justify-between gap-1">
                           <span className="truncate">{p.label}</span>
-                          <span className="opacity-75 text-[9.5px] shrink-0">{p.badge}</span>
+                          <span className="opacity-75 text-micro shrink-0">{p.badge}</span>
                         </div>
                       </button>
                     );
@@ -1057,11 +1057,11 @@ export function MatrixTransform3D({
               </div>
 
               {/* Morph Progress Scrub Slider */}
-              <div className="p-3 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.16)] space-y-2.5">
+              <div className="p-3 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.16)] space-y-2.5">
                 <label className="block space-y-1 text-xs">
                   <div className="flex justify-between font-mono-data">
-                    <span className="text-[#A8B2C6]">Morph Progress (I → A)</span>
-                    <span className="text-[#FFE29E] font-semibold">t = {morphT.toFixed(2)}</span>
+                    <span className="text-ink-2">Morph Progress (I → A)</span>
+                    <span className="text-[var(--gold-starlight)] font-semibold">t = {morphT.toFixed(2)}</span>
                   </div>
                   <input
                     type="range"
@@ -1073,7 +1073,7 @@ export function MatrixTransform3D({
                     className="meridian-slider"
                     style={{ ['--slider-accent' as string]: '#F4C46C' }}
                   />
-                  <div className="flex justify-between font-mono-data text-[9.5px] text-[#727D94]">
+                  <div className="flex justify-between font-mono-data text-micro text-ink-3">
                     <span>0.00 Identity I</span>
                     <span>1.00 Target A</span>
                   </div>
@@ -1081,9 +1081,9 @@ export function MatrixTransform3D({
               </div>
 
               {/* Live Diagonal & Shear Matrix Sliders */}
-              <div className="p-3 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.16)] space-y-2">
+              <div className="p-3 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.16)] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-data text-[10px] uppercase tracking-[0.14em] text-[#A8B2C6]">
+                  <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
                     Customize Matrix Entries
                   </span>
                   <button
@@ -1093,7 +1093,7 @@ export function MatrixTransform3D({
                       setMorphT(1);
                       setTargetMatrix(IDENTITY_MAT3);
                     }}
-                    className="font-mono-data text-[10px] text-[#F4C46C] hover:underline"
+                    className="font-mono-data text-micro text-[var(--gold-champagne)] hover:underline"
                   >
                     Set Identity I
                   </button>
@@ -1106,9 +1106,9 @@ export function MatrixTransform3D({
                     { idx: 4, label: 'a₂₂ (Y)', color: '#45E6A6' },
                     { idx: 8, label: 'a₃₃ (Z)', color: '#46D6E8' },
                   ].map((s) => (
-                    <label key={s.idx} className="block space-y-1 text-[10.5px]">
+                    <label key={s.idx} className="block space-y-1 text-micro">
                       <div className="flex justify-between font-mono-data">
-                        <span className="text-[#A8B2C6]">{s.label}</span>
+                        <span className="text-ink-2">{s.label}</span>
                         <span style={{ color: s.color }}>{targetMatrix[s.idx].toFixed(2)}</span>
                       </div>
                       <input
@@ -1132,9 +1132,9 @@ export function MatrixTransform3D({
                     { idx: 2, label: 'a₁₃ Shear', color: '#FFE29E' },
                     { idx: 3, label: 'a₂₁ Shear', color: '#F4C46C' },
                   ].map((s) => (
-                    <label key={s.idx} className="block space-y-1 text-[10.5px]">
+                    <label key={s.idx} className="block space-y-1 text-micro">
                       <div className="flex justify-between font-mono-data">
-                        <span className="text-[#A8B2C6]">{s.label}</span>
+                        <span className="text-ink-2">{s.label}</span>
                         <span style={{ color: s.color }}>{targetMatrix[s.idx].toFixed(2)}</span>
                       </div>
                       <input
@@ -1154,9 +1154,9 @@ export function MatrixTransform3D({
             </div>
 
             {/* Live MathTex Matrix & Determinant Volume-Scale Readout */}
-            <div className="p-3 rounded-xl bg-[#11131C] border border-[rgba(244,196,108,0.2)] space-y-2 min-w-0">
-              <div className="flex items-center justify-between gap-2 font-mono-data text-[10px]">
-                <span className="uppercase tracking-[0.14em] text-[#A8B2C6]">
+            <div className="p-3 rounded-xl bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.2)] space-y-2 min-w-0">
+              <div className="flex items-center justify-between gap-2 font-mono-data text-micro">
+                <span className="uppercase tracking-[0.14em] text-ink-2">
                   Live Matrix &amp; Volume Scale
                 </span>
                 <span style={{ color: detStatus.color }} className="font-semibold">
@@ -1167,17 +1167,17 @@ export function MatrixTransform3D({
               <div className="overflow-x-auto py-0.5 max-w-full">
                 <MathTex
                   tex={`${matrixTex} \\qquad \\det(A) = ${targetDet.toFixed(2)}`}
-                  className="text-xs text-[#F7F4EC]"
+                  className="text-xs text-ink-1"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2 font-mono-data text-xs">
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(244,196,108,0.18)]">
-                  <div className="text-[9.5px] text-[#727D94]">Target det(A)</div>
-                  <div className="text-[#FFE29E] font-semibold">{targetDet.toFixed(3)}×</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(244,196,108,0.18)]">
+                  <div className="text-micro text-ink-3">Target det(A)</div>
+                  <div className="text-[var(--gold-starlight)] font-semibold">{targetDet.toFixed(3)}×</div>
                 </div>
-                <div className="p-2 rounded bg-[#0B0C12] border border-[rgba(70,214,232,0.2)]">
-                  <div className="text-[9.5px] text-[#727D94]">Current Vol (t)</div>
+                <div className="p-2 rounded bg-[var(--bg-surface)] border border-[rgba(70,214,232,0.2)]">
+                  <div className="text-micro text-ink-3">Current Vol (t)</div>
                   <div style={{ color: detStatus.color }} className="font-semibold">
                     {currentDet.toFixed(3)}×
                   </div>

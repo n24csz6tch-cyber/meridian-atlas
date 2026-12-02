@@ -1223,7 +1223,7 @@ export function MathVortexCanvas({
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: meta.accent, boxShadow: `0 0 10px ${meta.accent}` }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#FFE29E]">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
             {meta.badge}
           </span>
           {!compact && (
@@ -1306,7 +1306,7 @@ export function MathVortexCanvas({
                 tex={`\\mathbf{F}(x,y) = \\langle ${lambda.toFixed(2)}x ${omega >= 0 ? '-' : '+'} ${Math.abs(omega).toFixed(2)}y,\\; ${omega.toFixed(2)}x ${lambda >= 0 ? '+' : '-'} ${Math.abs(lambda).toFixed(2)}y \\rangle`}
                 className="text-[#F7F4EC]"
               />
-              <div className="font-mono-data text-[10px] text-[#F4C46C]">
+              <div className="font-mono-data text-micro text-[var(--gold-champagne)]">
                 {dipole ? 'Counter-Rotating Vortex Dipole' : vortexClassification}
               </div>
             </div>
@@ -1315,9 +1315,9 @@ export function MathVortexCanvas({
             <div className="space-y-0.5">
               <MathTex
                 tex={`\\dot{x}=10(y-x),\\quad \\dot{y}=x(${rho}-z)-y,\\quad \\dot{z}=xy-\\tfrac{8}{3}z`}
-                className="text-[#F7F4EC]"
+                className="text-ink-1"
               />
-              <div className="font-mono-data text-[10px] text-[#FFE29E]">
+              <div className="font-mono-data text-micro text-[var(--gold-starlight)]">
                 Orbit Separation δ(t) = {lorenzDelta.toFixed(3)} · Initial Δx₀ = 0.002
               </div>
             </div>
@@ -1326,9 +1326,9 @@ export function MathVortexCanvas({
             <div className="space-y-0.5">
               <MathTex
                 tex={`z(t) \\approx \\sum_{k=1}^{${harmonics}} c_k e^{i n_k t}`}
-                className="text-[#F7F4EC]"
+                className="text-ink-1"
               />
-              <div className="font-mono-data text-[10px] text-[#45E6A6]">
+              <div className="font-mono-data text-micro text-viz-ok">
                 Active rotating phasors: {harmonics} · Shape: {fourierShape}
               </div>
             </div>
@@ -1337,9 +1337,9 @@ export function MathVortexCanvas({
             <div className="space-y-0.5">
               <MathTex
                 tex="f(z) = \dfrac{(z - z_1)(z - z_2)}{z - p_1}"
-                className="text-[#F7F4EC]"
+                className="text-ink-1"
               />
-              <div className="font-mono-data text-[10px] text-[#FF8563]">
+              <div className="font-mono-data text-micro text-viz-error">
                 Holomorphic phase trajectories · 2 zeros (jade), 1 pole (coral)
               </div>
             </div>
@@ -1356,9 +1356,9 @@ export function MathVortexCanvas({
           {activeMode === 'vortex' && (
             <>
               <label className="flex-1 min-w-[160px] space-y-1">
-                <span className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]">
+                <span className="flex justify-between font-mono-data text-micro text-ink-2">
                   <span>Curl Ω (Rotation)</span>
-                  <span className="text-[#FFE29E]">{omega.toFixed(2)} rad/s</span>
+                  <span className="text-[var(--gold-starlight)]">{omega.toFixed(2)} rad/s</span>
                 </span>
                 <input
                   type="range"
@@ -1373,9 +1373,9 @@ export function MathVortexCanvas({
               </label>
 
               <label className="flex-1 min-w-[160px] space-y-1">
-                <span className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]">
+                <span className="flex justify-between font-mono-data text-micro text-ink-2">
                   <span>Divergence λ</span>
-                  <span className="text-[#FF8563]">{lambda.toFixed(2)}</span>
+                  <span className="text-viz-error">{lambda.toFixed(2)}</span>
                 </span>
                 <input
                   type="range"
@@ -1394,8 +1394,8 @@ export function MathVortexCanvas({
                 onClick={() => setDipole((d) => !d)}
                 className={`px-3 py-1.5 rounded-full text-xs font-mono-data border transition-colors ${
                   dipole
-                    ? 'bg-[#46D6E8]/15 text-[#46D6E8] border-[#46D6E8]/50'
-                    : 'bg-[#11131C] text-[#A8B2C6] border-[rgba(244,196,108,0.2)]'
+                    ? 'bg-[#46D6E8]/15 text-viz-given border-[#46D6E8]/50'
+                    : 'bg-[var(--bg-panel)] text-ink-2 border-[rgba(244,196,108,0.2)]'
                 }`}
               >
                 {dipole ? 'Topology: Twin Dipole' : 'Topology: Single Core'}
@@ -1406,9 +1406,9 @@ export function MathVortexCanvas({
           {activeMode === 'lorenz' && (
             <>
               <label className="flex-1 min-w-[200px] space-y-1">
-                <span className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]">
+                <span className="flex justify-between font-mono-data text-micro text-ink-2">
                   <span>Rayleigh Parameter ρ</span>
-                  <span className="text-[#FFE29E]">{rho.toFixed(1)}</span>
+                  <span className="text-[var(--gold-starlight)]">{rho.toFixed(1)}</span>
                 </span>
                 <input
                   type="range"
@@ -1427,7 +1427,7 @@ export function MathVortexCanvas({
                   resetLorenz();
                   drawFrame(true, false);
                 }}
-                className="px-3 py-1.5 rounded-full text-xs font-mono-data bg-[#F4C46C]/15 text-[#FFE29E] border border-[#F4C46C]/40 hover:bg-[#F4C46C]/25"
+                className="px-3 py-1.5 rounded-full text-xs font-mono-data bg-[#F4C46C]/15 text-[var(--gold-starlight)] border border-[#F4C46C]/40 hover:bg-[#F4C46C]/25"
               >
                 Re-seed Perturbation (Δx₀ = 0.002)
               </button>
@@ -1442,10 +1442,10 @@ export function MathVortexCanvas({
                     key={sh}
                     type="button"
                     onClick={() => setFourierShape(sh)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-mono-data capitalize border ${
+                    className={`px-2.5 py-1 rounded-full text-micro font-mono-data capitalize border ${
                       fourierShape === sh
-                        ? 'bg-[#45E6A6]/15 text-[#45E6A6] border-[#45E6A6]/50'
-                        : 'bg-[#11131C] text-[#A8B2C6] border-[rgba(244,196,108,0.17)]'
+                        ? 'bg-[#45E6A6]/15 text-viz-ok border-[#45E6A6]/50'
+                        : 'bg-[var(--bg-panel)] text-ink-2 border-[rgba(244,196,108,0.17)]'
                     }`}
                   >
                     {sh}
@@ -1453,9 +1453,9 @@ export function MathVortexCanvas({
                 ))}
               </div>
               <label className="flex-1 min-w-[180px] space-y-1">
-                <span className="flex justify-between font-mono-data text-[10px] text-[#A8B2C6]">
+                <span className="flex justify-between font-mono-data text-micro text-ink-2">
                   <span>Rotating Epicycles N</span>
-                  <span className="text-[#45E6A6]">{harmonics} terms</span>
+                  <span className="text-viz-ok">{harmonics} terms</span>
                 </span>
                 <input
                   type="range"

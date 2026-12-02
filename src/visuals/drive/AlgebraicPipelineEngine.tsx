@@ -604,11 +604,11 @@ export function AlgebraicPipelineEngine({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: '#F4C46C', boxShadow: '0 0 10px #F4C46C' }}
           />
-          <span className="font-mono-data text-[10px] uppercase tracking-[0.16em] text-[#F4C46C] truncate">
+          <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)] truncate">
             Algebraic Pipeline Engine
           </span>
           {!compact && (
-            <span className="hidden sm:inline font-mono-data text-[10px] px-2 py-0.5 rounded bg-[#11131C] border border-[rgba(244,196,108,0.18)] text-[#A8B2C6]">
+            <span className="hidden sm:inline font-mono-data text-micro px-2 py-0.5 rounded bg-[var(--bg-panel)] border border-[rgba(244,196,108,0.18)] text-ink-2">
               x → ax+b → x² → f(x)
             </span>
           )}
@@ -650,34 +650,34 @@ export function AlgebraicPipelineEngine({
       {!compact && (
         <div className="px-4 py-2.5 border-b hairline-rule bg-[#0B0C12]/70 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div className="rounded-lg bg-[#11131C]/90 border border-[rgba(244,196,108,0.14)] px-3 py-2">
-            <div className="font-mono-data text-[9.5px] uppercase tracking-[0.14em] text-[#A8B2C6]">
+            <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
               Input Signal x
             </div>
-            <div className="font-mono-data text-base sm:text-lg font-semibold text-[#FFE29E]">
+            <div className="font-mono-data text-base sm:text-lg font-semibold text-[var(--gold-starlight)]">
               {xVal.toFixed(2)}
             </div>
           </div>
           <div className="rounded-lg bg-[#11131C]/90 border border-[rgba(70,214,232,0.22)] px-3 py-2">
-            <div className="font-mono-data text-[9.5px] uppercase tracking-[0.14em] text-[#A8B2C6]">
+            <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
               Linear Scale ax+b
             </div>
-            <div className="font-mono-data text-base sm:text-lg font-semibold text-[#46D6E8]">
+            <div className="font-mono-data text-base sm:text-lg font-semibold text-viz-given">
               {stages.linear.toFixed(2)}
             </div>
           </div>
           <div className="rounded-lg bg-[#11131C]/90 border border-[rgba(69,230,166,0.22)] px-3 py-2">
-            <div className="font-mono-data text-[9.5px] uppercase tracking-[0.14em] text-[#A8B2C6]">
+            <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
               Quadratic Warp x²
             </div>
-            <div className="font-mono-data text-base sm:text-lg font-semibold text-[#45E6A6]">
+            <div className="font-mono-data text-base sm:text-lg font-semibold text-viz-ok">
               {stages.xSquared.toFixed(2)}
             </div>
           </div>
           <div className="rounded-lg bg-[#11131C]/90 border border-[rgba(244,196,108,0.3)] px-3 py-2">
-            <div className="font-mono-data text-[9.5px] uppercase tracking-[0.14em] text-[#A8B2C6]">
+            <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-ink-2">
               Output f(x) · Slope {stages.slope.toFixed(1)}
             </div>
-            <div className="font-mono-data text-base sm:text-lg font-semibold text-[#F4C46C]">
+            <div className="font-mono-data text-base sm:text-lg font-semibold text-[var(--gold-champagne)]">
               {stages.composite.toFixed(2)}
             </div>
           </div>
@@ -703,17 +703,17 @@ export function AlgebraicPipelineEngine({
             className="obsidian-glass rounded-xl p-3 border border-[rgba(255,226,158,0.28)] shadow-[0_0_24px_-12px_rgba(255,226,158,0.45)] min-w-0"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-mono-data text-[9.5px] uppercase tracking-[0.15em] text-[#FFE29E]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
                 Stage 01 · Input
               </span>
               <span className="w-2 h-2 rounded-full bg-[#FFE29E] shadow-[0_0_8px_#FFE29E]" />
             </div>
-            <div className="font-serif-editorial text-lg text-[#F7F4EC] leading-tight">
-              Input <span className="font-mono-data text-[#FFE29E]">x</span>
+            <div className="font-serif-editorial text-lg text-ink-1 leading-tight">
+              Input <span className="font-mono-data text-[var(--gold-starlight)]">x</span>
             </div>
             <div className="mt-2 flex items-baseline justify-between font-mono-data">
-              <span className="text-[11px] text-[#A8B2C6]">x =</span>
-              <span className="text-base font-semibold text-[#FFE29E]">{xVal.toFixed(2)}</span>
+              <span className="text-micro text-ink-2">x =</span>
+              <span className="text-base font-semibold text-[var(--gold-starlight)]">{xVal.toFixed(2)}</span>
             </div>
             <div className="mt-2 h-1 rounded-full bg-[#171A26] overflow-hidden">
               <div
@@ -731,19 +731,19 @@ export function AlgebraicPipelineEngine({
             className="obsidian-glass rounded-xl p-3 border border-[rgba(70,214,232,0.3)] shadow-[0_0_24px_-12px_rgba(70,214,232,0.45)] min-w-0"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-mono-data text-[9.5px] uppercase tracking-[0.15em] text-[#46D6E8]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-given">
                 Stage 02 · Linear
               </span>
               <span className="w-2 h-2 rounded-full bg-[#46D6E8] shadow-[0_0_8px_#46D6E8]" />
             </div>
-            <div className="font-serif-editorial text-lg text-[#F7F4EC] leading-tight">
-              Linear Scale <span className="font-mono-data text-[#46D6E8]">ax+b</span>
+            <div className="font-serif-editorial text-lg text-ink-1 leading-tight">
+              Linear Scale <span className="font-mono-data text-viz-given">ax+b</span>
             </div>
             <div className="mt-2 flex items-baseline justify-between font-mono-data">
-              <span className="text-[10.5px] text-[#A8B2C6] truncate mr-1">
+              <span className="text-micro text-ink-2 truncate mr-1">
                 {aVal.toFixed(1)}({xVal.toFixed(1)}){fmtSigned(bVal, 1)}
               </span>
-              <span className="text-base font-semibold text-[#46D6E8] shrink-0">
+              <span className="text-base font-semibold text-viz-given shrink-0">
                 {stages.linear.toFixed(2)}
               </span>
             </div>
@@ -763,21 +763,21 @@ export function AlgebraicPipelineEngine({
             className="obsidian-glass rounded-xl p-3 border border-[rgba(69,230,166,0.3)] shadow-[0_0_24px_-12px_rgba(69,230,166,0.45)] min-w-0"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-mono-data text-[9.5px] uppercase tracking-[0.15em] text-[#45E6A6]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-viz-ok">
                 Stage 03 · Quadratic
               </span>
               <span className="w-2 h-2 rounded-full bg-[#45E6A6] shadow-[0_0_8px_#45E6A6]" />
             </div>
-            <div className="font-serif-editorial text-lg text-[#F7F4EC] leading-tight">
-              Quadratic Warp <span className="font-mono-data text-[#45E6A6]">x²</span>
+            <div className="font-serif-editorial text-lg text-ink-1 leading-tight">
+              Quadratic Warp <span className="font-mono-data text-viz-ok">x²</span>
             </div>
             <div className="mt-2 flex items-baseline justify-between font-mono-data">
-              <span className="text-[10.5px] text-[#A8B2C6] truncate mr-1">
+              <span className="text-micro text-ink-2 truncate mr-1">
                 {mode === 'compose'
                   ? `(${stages.linear.toFixed(1)})²`
                   : `(${xVal.toFixed(1)})²`}
               </span>
-              <span className="text-base font-semibold text-[#45E6A6] shrink-0">
+              <span className="text-base font-semibold text-viz-ok shrink-0">
                 {(mode === 'compose' ? stages.warpedSquare : stages.xSquared).toFixed(2)}
               </span>
             </div>
@@ -802,19 +802,19 @@ export function AlgebraicPipelineEngine({
             className="obsidian-glass rounded-xl p-3 border border-[rgba(244,196,108,0.45)] shadow-[0_0_28px_-10px_rgba(244,196,108,0.55)] min-w-0"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-mono-data text-[9.5px] uppercase tracking-[0.15em] text-[#F4C46C]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 Stage 04 · Output
               </span>
               <span className="w-2 h-2 rounded-full bg-[#F4C46C] shadow-[0_0_8px_#F4C46C]" />
             </div>
-            <div className="font-serif-editorial text-lg text-[#F7F4EC] leading-tight">
-              Output <span className="font-mono-data text-[#F4C46C]">f(x)</span>
+            <div className="font-serif-editorial text-lg text-ink-1 leading-tight">
+              Output <span className="font-mono-data text-[var(--gold-champagne)]">f(x)</span>
             </div>
             <div className="mt-2 flex items-baseline justify-between font-mono-data">
-              <span className="text-[10.5px] text-[#A8B2C6] truncate mr-1">
+              <span className="text-micro text-ink-2 truncate mr-1">
                 {mode === 'compose' ? '(ax+b)² =' : 'x²+ax+b ='}
               </span>
-              <span className="text-base font-semibold text-[#F4C46C] shrink-0">
+              <span className="text-base font-semibold text-[var(--gold-champagne)] shrink-0">
                 {stages.composite.toFixed(2)}
               </span>
             </div>
@@ -829,7 +829,7 @@ export function AlgebraicPipelineEngine({
       </div>
 
       {/* Live Multi-Wave Oscilloscope */}
-      <div className="relative bg-[#060609]">
+      <div className="relative bg-[var(--bg-void)]">
         <div className={`w-full ${scopeHeight} relative`}>
           <canvas
             ref={scopeCanvasRef}
@@ -848,7 +848,7 @@ export function AlgebraicPipelineEngine({
             }}
             className="block w-full h-full cursor-ew-resize touch-none"
           />
-          <div className="pointer-events-none absolute bottom-2 right-3 hidden sm:flex items-center gap-1.5 font-mono-data text-[10px] text-[#A8B2C6] bg-[#0B0C12]/80 px-2 py-0.5 rounded border border-[rgba(244,196,108,0.16)]">
+          <div className="pointer-events-none absolute bottom-2 right-3 hidden sm:flex items-center gap-1.5 font-mono-data text-micro text-ink-2 bg-[#0B0C12]/80 px-2 py-0.5 rounded border border-[rgba(244,196,108,0.16)]">
             <Sparkles className="w-3 h-3 text-[#F4C46C]" />
             <span>Drag waveform to probe x</span>
           </div>
@@ -950,7 +950,7 @@ export function AlgebraicPipelineEngine({
                     setMode(p.mode);
                     setAutoSweep(false);
                   }}
-                  className="px-2 py-1 rounded text-[10.5px] font-mono-data border border-[rgba(244,196,108,0.14)] bg-[#11131C] text-[#A8B2C6] hover:text-[#F7F4EC] hover:border-[rgba(244,196,108,0.36)]"
+                  className="px-2 py-1 rounded text-micro font-mono-data border border-[rgba(244,196,108,0.14)] bg-[var(--bg-panel)] text-ink-2 hover:text-ink-1 hover:border-[rgba(244,196,108,0.36)]"
                 >
                   {p.label}
                 </button>

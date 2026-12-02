@@ -141,7 +141,7 @@ export function CourseJourneySidebar({
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2">
               <span
-                className="px-2 py-0.5 rounded-full font-mono-data text-[10px] font-semibold border shrink-0"
+                className="px-2 py-0.5 rounded-full font-mono-data text-micro font-semibold border shrink-0"
                 style={{
                   color: selectedCourse.accent,
                   borderColor: `${selectedCourse.accent}55`,
@@ -193,13 +193,13 @@ export function CourseJourneySidebar({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Compass className="w-3.5 h-3.5 text-[#F4C46C] shrink-0" />
-                <span className="font-mono-data text-[10px] uppercase tracking-[0.18em] text-[#F4C46C] truncate">
+                <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[#F4C46C] truncate">
                   Course Navigator
                 </span>
               </div>
               <Link
                 to={`/course/${selectedCourseId}`}
-                className="inline-flex items-center gap-1 text-[10.5px] font-mono-data text-[#FFE29E] hover:text-[#F7F4EC] hover:underline shrink-0"
+                className="inline-flex items-center gap-1 text-micro font-mono-data text-[var(--gold-starlight)] hover:text-ink-1 hover:underline shrink-0"
               >
                 <span>{selectedCourse.shortTitle} Hub</span>
                 <ArrowRight className="w-3 h-3" />
@@ -220,10 +220,10 @@ export function CourseJourneySidebar({
                     key={cid}
                     type="button"
                     onClick={() => setSelectedCourseId(cid)}
-                    className={`px-1.5 py-1.5 rounded-lg text-[10.5px] font-mono-data text-center transition-all border truncate ${
+                    className={`px-1.5 py-1.5 rounded-lg text-micro font-mono-data text-center transition-all border truncate ${
                       isSelected
                         ? 'text-[#060609] font-semibold'
-                        : 'bg-[#060609]/80 text-[#A8B2C6] border-[#F4C46C]/15 hover:text-[#F7F4EC] hover:border-[#F4C46C]/40'
+                        : 'bg-[#060609]/80 text-ink-2 border-[#F4C46C]/15 hover:text-ink-1 hover:border-[#F4C46C]/40'
                     }`}
                     style={
                       isSelected
@@ -335,43 +335,43 @@ export function CourseJourneySidebar({
                 {/* Micro-Breadcrumbs Orientation Card: From X -> Here -> Next Y */}
                 {focusNode && focusGuidance && (
                   <div className="instrument-panel p-2.5 space-y-1.5 border-[#F4C46C]/25 bg-[#11131C]/90">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono-data uppercase tracking-wider text-[#F4C46C]">
+                    <div className="flex items-center gap-1.5 text-micro font-mono-data uppercase tracking-wider text-[#F4C46C]">
                       <MapPin className="w-3 h-3 shrink-0" />
                       <span>Where You Fit</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1 text-[11px] leading-snug">
-                      <span className="text-[#727D94]">From</span>
+                    <div className="flex flex-wrap items-center gap-1 text-micro leading-snug">
+                      <span className="text-ink-3">From</span>
                       {prereqNode ? (
                         <Link
                           to={prereqNode.route}
-                          className="text-[#A8B2C6] hover:text-[#FFE29E] underline decoration-[#F4C46C]/30 underline-offset-2"
+                          className="text-ink-2 hover:text-[var(--gold-starlight)] underline decoration-[#F4C46C]/30 underline-offset-2"
                         >
                           {prereqNode.title}
                         </Link>
                       ) : (
-                        <span className="text-[#A8B2C6]">
+                        <span className="text-ink-2">
                           {focusGuidance.prerequisiteTitle}
                         </span>
                       )}
                       <span className="text-[#F4C46C]">→</span>
                       <span
-                        className="font-semibold px-1.5 py-0.5 rounded bg-[#F4C46C]/15 text-[#FFE29E]"
+                        className="font-semibold px-1.5 py-0.5 rounded bg-[#F4C46C]/15 text-[var(--gold-starlight)]"
                       >
                         Here: {focusNode.title}
                       </span>
                       <span className="text-[#F4C46C]">→</span>
-                      <span className="text-[#727D94]">Next</span>
+                      <span className="text-ink-3">Next</span>
                       {nextNode ? (
                         <Link
                           to={nextNode.route}
-                          className="text-[#45E6A6] hover:underline underline-offset-2"
+                          className="text-viz-ok hover:underline underline-offset-2"
                         >
                           {nextNode.title}
                         </Link>
                       ) : (
                         <Link
                           to="/frontier"
-                          className="text-[#FFE29E] hover:underline underline-offset-2"
+                          className="text-[var(--gold-starlight)] hover:underline underline-offset-2"
                         >
                           String 3D Frontier
                         </Link>
@@ -440,7 +440,7 @@ export function CourseJourneySidebar({
                             <div className="flex items-center justify-between gap-1.5">
                               <div className="flex items-center gap-1.5 min-w-0">
                                 <span
-                                  className="font-mono-data text-[10px] font-semibold shrink-0"
+                                  className="font-mono-data text-micro font-semibold shrink-0"
                                   style={{
                                     color: isActive ? selectedCourse.accent : '#F4C46C',
                                   }}
@@ -450,22 +450,22 @@ export function CourseJourneySidebar({
                                 <span
                                   className={`text-xs font-medium truncate transition-colors ${
                                     isActive
-                                      ? 'text-[#F7F4EC] font-semibold'
-                                      : 'text-[#F7F4EC]/90 group-hover:text-[#FFE29E]'
+                                      ? 'text-ink-1 font-semibold'
+                                      : 'text-[#F7F4EC]/90 group-hover:text-[var(--gold-starlight)]'
                                   }`}
                                 >
                                   {node.title}
                                 </span>
                               </div>
-                              <span className="font-mono-data text-[9.5px] text-[#727D94] shrink-0">
+                              <span className="font-mono-data text-micro text-ink-3 shrink-0">
                                 {node.symbol}
                               </span>
                             </div>
 
                             {isActive && (
-                              <p className="mt-1 text-[10.5px] font-mono-data text-[#A8B2C6] leading-snug">
+                              <p className="mt-1 text-micro font-mono-data text-ink-2 leading-snug">
                                 From {prevUnit ? prevUnit.title : 'Foundations'} →{' '}
-                                <span className="text-[#FFE29E]">Here</span> → Next{' '}
+                                <span className="text-[var(--gold-starlight)]">Here</span> → Next{' '}
                                 {nextUnit ? nextUnit.title : 'String 3D Frontier'}
                               </p>
                             )}
@@ -504,7 +504,7 @@ export function CourseJourneySidebar({
                     Fast formulas &amp; trap-dodgers for{' '}
                     <strong className="text-[#FFE29E]">{selectedCourse.title}</strong>.
                   </p>
-                  <span className="font-mono-data text-[10px] text-[#F4C46C] shrink-0">
+                  <span className="font-mono-data text-micro text-[#F4C46C] shrink-0">
                     {survivalRules.length} Keys
                   </span>
                 </div>
@@ -515,11 +515,11 @@ export function CourseJourneySidebar({
                     className="instrument-panel p-3 space-y-2 border-[#F4C46C]/20"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-xs font-semibold text-[#F7F4EC] leading-snug">
+                      <h4 className="text-xs font-semibold text-ink-1 leading-snug">
                         {rule.title}
                       </h4>
                       <span
-                        className="px-2 py-0.5 rounded-full text-[9.5px] font-mono-data border shrink-0"
+                        className="px-2 py-0.5 rounded-full text-micro font-mono-data border shrink-0"
                         style={{
                           color: selectedCourse.accent,
                           borderColor: `${selectedCourse.accent}45`,
@@ -531,14 +531,14 @@ export function CourseJourneySidebar({
                     </div>
 
                     <div className="rounded-lg bg-[#060609]/95 border border-[#F4C46C]/15 px-2.5 py-2 overflow-x-auto no-scrollbar max-w-full">
-                      <MathTex tex={rule.tex} className="text-[11.5px] text-[#FFE29E]" />
+                      <MathTex tex={rule.tex} className="text-[11.5px] text-[var(--gold-starlight)]" />
                     </div>
 
-                    <p className="text-[11.5px] text-[#A8B2C6] leading-relaxed">
+                    <p className="text-micro text-ink-2 leading-relaxed">
                       {rule.plainEnglish}
                     </p>
 
-                    <p className="text-[10.5px] font-mono-data text-[#45E6A6] bg-[#45E6A6]/[0.06] border border-[#45E6A6]/20 rounded-lg px-2 py-1 leading-snug">
+                    <p className="text-micro font-mono-data text-viz-ok bg-[#45E6A6]/[0.06] border border-[#45E6A6]/20 rounded-lg px-2 py-1 leading-snug">
                       Tip: {rule.quickNote}
                     </p>
                   </div>
@@ -551,7 +551,7 @@ export function CourseJourneySidebar({
               <div role="tabpanel" aria-label="Plain-English symbol decoder" className="space-y-3">
                 {activeLessonSymbols && (
                   <div className="space-y-2">
-                    <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#F4C46C] block">
+                    <span className="font-mono-data text-micro uppercase tracking-wider text-[#F4C46C] block">
                       In This Lesson ({activeNodeRecord?.code})
                     </span>
                     {activeLessonSymbols.map((sym) => (
@@ -560,19 +560,19 @@ export function CourseJourneySidebar({
                         className="instrument-panel p-2.5 space-y-1.5 border-[#F4C46C]/35 bg-[#F4C46C]/[0.05]"
                       >
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="px-2 py-1 rounded-lg bg-[#060609] border border-[#F4C46C]/30 text-[#FFE29E] text-xs shrink-0 max-w-[140px] overflow-x-auto no-scrollbar">
+                          <span className="px-2 py-1 rounded-lg bg-[#060609] border border-[#F4C46C]/30 text-[var(--gold-starlight)] text-xs shrink-0 max-w-[140px] overflow-x-auto no-scrollbar">
                             <MathTex tex={sym.symbolTex} />
                           </span>
-                          <span className="text-xs font-semibold text-[#F7F4EC] leading-tight">
+                          <span className="text-xs font-semibold text-ink-1 leading-tight">
                             {sym.name}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#A8B2C6] leading-relaxed">
+                        <p className="text-micro text-ink-2 leading-relaxed">
                           {sym.meaning}
                         </p>
                         <div className="rounded-md bg-[#060609]/85 border border-[#F4C46C]/12 px-2 py-1.5 space-y-0.5 overflow-x-auto no-scrollbar max-w-full">
-                          <MathTex tex={sym.exampleTex} className="text-[11px] text-[#46D6E8]" />
-                          <p className="text-[10px] text-[#727D94] leading-snug">
+                          <MathTex tex={sym.exampleTex} className="text-micro text-viz-given" />
+                          <p className="text-micro text-ink-3 leading-snug">
                             {sym.exampleNote}
                           </p>
                         </div>
@@ -582,7 +582,7 @@ export function CourseJourneySidebar({
                 )}
 
                 <div className="space-y-2">
-                  <span className="font-mono-data text-[10px] uppercase tracking-wider text-[#A8B2C6] block">
+                  <span className="font-mono-data text-micro uppercase tracking-wider text-ink-2 block">
                     {selectedCourse.title} Symbol Decoder
                   </span>
                   {courseSymbols.map((sym) => (
@@ -591,19 +591,19 @@ export function CourseJourneySidebar({
                       className="instrument-panel p-2.5 space-y-1.5 border-[#F4C46C]/18"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="px-2 py-1 rounded-lg bg-[#060609] border border-[#F4C46C]/25 text-[#FFE29E] text-xs shrink-0 max-w-[140px] overflow-x-auto no-scrollbar">
+                        <span className="px-2 py-1 rounded-lg bg-[#060609] border border-[#F4C46C]/25 text-[var(--gold-starlight)] text-xs shrink-0 max-w-[140px] overflow-x-auto no-scrollbar">
                           <MathTex tex={sym.symbolTex} />
                         </span>
-                        <span className="text-xs font-semibold text-[#F7F4EC] leading-tight">
+                        <span className="text-xs font-semibold text-ink-1 leading-tight">
                           {sym.name}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#A8B2C6] leading-relaxed">
+                      <p className="text-micro text-ink-2 leading-relaxed">
                         {sym.meaning}
                       </p>
                       <div className="rounded-md bg-[#060609]/85 border border-[#F4C46C]/12 px-2 py-1.5 space-y-0.5 overflow-x-auto no-scrollbar max-w-full">
-                        <MathTex tex={sym.exampleTex} className="text-[11px] text-[#46D6E8]" />
-                        <p className="text-[10px] text-[#727D94] leading-snug">
+                        <MathTex tex={sym.exampleTex} className="text-micro text-viz-given" />
+                        <p className="text-micro text-ink-3 leading-snug">
                           {sym.exampleNote}
                         </p>
                       </div>

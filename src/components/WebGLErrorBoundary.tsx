@@ -40,11 +40,11 @@ export class WebGLErrorBoundary extends Component<
           <p className="font-serif-editorial text-lg text-[#EDEBE4] mb-1">
             {this.props.fallbackTitle ?? '3D Instrument Unavailable'}
           </p>
-          <p className="text-xs text-[#9CA6B8] max-w-md mb-3">
+          <p className="text-xs text-ink-2 max-w-md mb-3">
             {this.props.fallbackDescription ??
               'Hardware-accelerated WebGL could not start in this viewport. Mathematical telemetry remains live below.'}
           </p>
-          <span className="font-mono-data text-[11px] text-[#6C7689]">
+          <span className="font-mono-data text-micro text-ink-3">
             {this.state.message}
           </span>
         </div>
