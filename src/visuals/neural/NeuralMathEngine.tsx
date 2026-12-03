@@ -274,6 +274,7 @@ function createSeededPretrainedNetwork(actKind: ActivationKind): {
   loss: number;
   epoch: number;
   lossHistory: number[];
+  deltaW: number[][][];
 } {
   const params = createDeterministicWeights(1);
   let lastRes: TrainStepResult = { loss: 0.5, deltaW: createZeroDeltaW() };
@@ -289,6 +290,7 @@ function createSeededPretrainedNetwork(actKind: ActivationKind): {
     loss: lastRes.loss,
     epoch: 30,
     lossHistory: history.slice(-40),
+    deltaW: lastRes.deltaW,
   };
 }
 
@@ -466,6 +468,7 @@ export function NeuralMathEngine({
   const [hoveredNode, setHoveredNode] = useState<NodeId | null>(null);
   const [matrixLayerTab, setMatrixLayerTab] = useState<0 | 1 | 2>(0);
   const [waveMode, setWaveMode] = useState<'fwd' | 'bwd'>('fwd');
+  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
 
   const initNet = useMemo(() => createSeededPretrainedNetwork('sigmoid'), []);
   const netRef = useRef<NetworkParams>(initNet.params);
@@ -475,6 +478,9 @@ export function NeuralMathEngine({
   const [lossHistory, setLossHistory] = useState<number[]>(initNet.lossHistory);
 
   const pulseBoostRef = useRef(0);
+  const speedRef = useRef<0.5 | 1 | 2>(1);
+  speedRef.current = speed;
+  const lastDeltaWRef = useRef<number[][][]>(initNet.deltaW);
   const activePresetRef = useRef<PatternKey>(activePreset);
   activePresetRef.current = activePreset;
   const mseLossRef = useRef<number>(mseLoss);
@@ -616,6 +622,7 @@ export function NeuralMathEngine({
       setMseLoss(lastRes.loss);
       setLossHistory((prev) => [...prev, ...batchLosses].slice(-40));
       setNetRevision((r) => r + 1);
+      lastDeltaWRef.current = lastRes.deltaW;
       pulseBoostRef.current = 1.0;
       triggerBackpropWave(lastRes.deltaW);
     }, 2800);
@@ -633,8 +640,38 @@ export function NeuralMathEngine({
     setMseLoss(lastRes.loss);
     setLossHistory((prev) => [...prev, ...newLosses].slice(-40));
     setNetRevision((r) => r + 1);
+    lastDeltaWRef.current = lastRes.deltaW;
     pulseBoostRef.current = 1.0;
     triggerBackpropWave(lastRes.deltaW);
+  };
+
+  const handleReplayBackpropWave = () => {
+    if (reducedMotion) return;
+    if (!playing) setPlaying(true);
+    pulseBoostRef.current = 1.0;
+    const { topThresholds, maxDeltas } = computeLayerThresholds(lastDeltaWRef.current);
+    if (waveTimerRef.current !== null) {
+      window.clearTimeout(waveTimerRef.current);
+      waveTimerRef.current = null;
+    }
+    backpropRef.current = {
+      active: true,
+      startMs: performance.now(),
+      durationMs: 1450,
+      deltaW: lastDeltaWRef.current,
+      topThresholds,
+      maxDeltas,
+    };
+    setWaveMode('bwd');
+    waveTimerRef.current = window.setTimeout(() => {
+      backpropRef.current.active = false;
+      setWaveMode('fwd');
+      waveTimerRef.current = null;
+    }, 1460);
+  };
+
+  const handleCycleSpeed = () => {
+    setSpeed((prev) => (prev === 1 ? 2 : prev === 2 ? 0.5 : 1));
   };
 
   const handleResetWeights = () => {
@@ -660,7 +697,7 @@ export function NeuralMathEngine({
       if (width < 60 || height < 60) return;
 
       if (advancePulse) {
-        animPhaseRef.current = (animPhaseRef.current + 0.022) % 3;
+        animPhaseRef.current = (animPhaseRef.current + 0.022 * speedRef.current) % 3;
         pulseBoostRef.current = Math.max(0, pulseBoostRef.current - 0.012);
       }
 
@@ -730,7 +767,7 @@ export function NeuralMathEngine({
         padX + usableW,
       ];
 
-      const topMargin = compact ? 64 : 72;
+      const topMargin = compact ? 70 : 80;
       const bottomMargin = compact ? 54 : 60;
       const span = Math.max(120, height - topMargin - bottomMargin);
       const fanScale = isNarrow ? 1.8 : compact ? 2.5 : 3.2;
@@ -758,7 +795,7 @@ export function NeuralMathEngine({
         ? Math.max(0, Math.min(3, 3 - Math.floor(bpPhase + 0.32)))
         : Math.max(0, Math.min(3, Math.floor(phase + 0.18)));
 
-      // Column headers (positioned cleanly below the top-left telemetry HUD pill)
+      // Column headers & Matrix Stage Gate Badges (clear of top-left HUD pill)
       ctx.font = isNarrow
         ? '600 10px "JetBrains Mono", monospace'
         : '600 11px "JetBrains Mono", monospace';
@@ -767,11 +804,11 @@ export function NeuralMathEngine({
       const colTitles = isNarrow
         ? ['IN (6)', 'H1 (8)', 'H2 (8)', 'OUT (4)']
         : ['INPUT (6)', 'HIDDEN 1 (8)', 'HIDDEN 2 (8)', 'OUTPUT (4)'];
+      const headerY = compact ? 50 : 54;
 
       for (let l = 0; l < 4; l++) {
         const isColFocused = focusNode.layer === l;
         const isWaveLit = !reducedMotion && playing && activeWaveLayer === l;
-        const headerY = compact ? 45 : 50;
 
         ctx.strokeStyle =
           isWaveLit || isColFocused
@@ -810,8 +847,103 @@ export function NeuralMathEngine({
         ctx.fillText(title, layerXs[l], headerY);
       }
 
-      // 1. Curved Organic Cubic Bezier Synapses + Volumetric Glow Sheaths + Forward & Backprop Comets
+      if (!isNarrow && !compact) {
+        const fwdGateLabels = ['W¹ 8×6', 'W² 8×8', 'W³ 4×8'];
+        const bwdGateLabels = ['∇W¹', '∇W²', '∇W³'];
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        for (let l = 0; l < 3; l++) {
+          const midX = (layerXs[l] + layerXs[l + 1]) * 0.5;
+          const gateLabel = bp.active ? bwdGateLabels[l] : fwdGateLabels[l];
+          const bpGapLit = bp.active && bpPhase >= 2 - l && bpPhase <= 3 - l;
+          const fwdGapLit = !bp.active && !reducedMotion && playing && phase >= l && phase <= l + 1;
+          const lit = bpGapLit || fwdGapLit;
+          const gw = ctx.measureText(gateLabel).width + 14;
+          drawRoundedRectPath(ctx, midX - gw * 0.5, headerY - 9, gw, 18, 9);
+          ctx.fillStyle = lit ? 'rgba(18, 18, 29, 0.94)' : 'rgba(11, 11, 18, 0.72)';
+          ctx.fill();
+          ctx.strokeStyle = bpGapLit
+            ? 'rgba(255, 133, 99, 0.68)'
+            : fwdGapLit
+              ? 'rgba(70, 214, 232, 0.58)'
+              : 'rgba(244, 196, 108, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = bpGapLit ? '#FF8563' : fwdGapLit ? '#46D6E8' : '#7B869E';
+          ctx.fillText(gateLabel, midX, headerY);
+        }
+      }
+
+      // Compute full end-to-end dominant signal chain (IN -> H1 -> H2 -> OUT) for output focus
+      const chainEdges = new Set<string>();
+      const chainNodes = new Set<string>();
+      if (!isBundleIsolate && focusNode.layer === 3) {
+        const outIdx = focusNode.index;
+        chainNodes.add(`3-${outIdx}`);
+
+        const topH2 = positionsByLayer[2]
+          .map((_, i) => ({
+            i,
+            score: Math.abs(params.weights[2][outIdx][i] * cache.activations[2][i]),
+          }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 4);
+
+        const activeH1 = new Set<number>();
+        for (const h2 of topH2) {
+          chainEdges.add(`2-${h2.i}-${outIdx}`);
+          chainNodes.add(`2-${h2.i}`);
+
+          const topH1ForH2 = positionsByLayer[1]
+            .map((_, i) => ({
+              i,
+              score: Math.abs(params.weights[1][h2.i][i] * cache.activations[1][i]),
+            }))
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 2);
+
+          for (const h1 of topH1ForH2) {
+            chainEdges.add(`1-${h1.i}-${h2.i}`);
+            chainNodes.add(`1-${h1.i}`);
+            activeH1.add(h1.i);
+          }
+        }
+
+        for (const h1Idx of activeH1) {
+          const topInForH1 = positionsByLayer[0]
+            .map((_, i) => ({
+              i,
+              score: Math.abs(params.weights[0][h1Idx][i] * cache.activations[0][i]),
+            }))
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 2);
+
+          for (const inp of topInForH1) {
+            chainEdges.add(`0-${inp.i}-${h1Idx}`);
+            chainNodes.add(`0-${inp.i}`);
+          }
+        }
+      }
+
+      // Subtle vertical Wavefront Light Curtain scanning across matrix layers
       ctx.globalCompositeOperation = 'lighter';
+      if (!reducedMotion && playing) {
+        const sweepT = bp.active
+          ? Math.max(0, Math.min(1, 1 - bpPhase / 3))
+          : Math.max(0, Math.min(1, phase / 3));
+        const beamX = layerXs[0] + sweepT * (layerXs[3] - layerXs[0]);
+        const beamHalfW = isNarrow ? 26 : 36;
+        const beamGrad = ctx.createLinearGradient(beamX - beamHalfW, 0, beamX + beamHalfW, 0);
+        beamGrad.addColorStop(0, 'transparent');
+        beamGrad.addColorStop(
+          0.5,
+          bp.active ? 'rgba(255, 133, 99, 0.085)' : 'rgba(70, 214, 232, 0.08)'
+        );
+        beamGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(beamX - beamHalfW, headerY + 14, beamHalfW * 2, height - headerY - 34);
+      }
+
+      // 1. Curved Organic Cubic Bezier Synapses + Volumetric Glow Sheaths + Forward & Backprop Comets
 
       interface CalloutCandidate {
         x: number;
@@ -839,6 +971,8 @@ export function NeuralMathEngine({
             const signal = Math.min(1.4, absW * Math.abs(srcActs[i]));
             const isSrcFocused = focusNode.layer === l && focusNode.index === i;
             const highlighted = isDstFocused || isSrcFocused;
+            const isChainEdge = chainEdges.has(`${l}-${i}-${j}`);
+            const isSynapseLit = highlighted || isChainEdge;
 
             const dw = bp.active ? (bp.deltaW[l]?.[j]?.[i] ?? 0) : 0;
             const isTopBpEdge = bp.active && dw >= bp.topThresholds[l] && dw > 1e-4;
@@ -852,7 +986,9 @@ export function NeuralMathEngine({
 
             let baseAlpha = highlighted
               ? Math.min(0.92, 0.34 + signal * 0.55)
-              : Math.min(0.46, 0.07 + signal * 0.28);
+              : isChainEdge
+                ? Math.min(0.84, 0.28 + signal * 0.52)
+                : Math.min(0.46, 0.07 + signal * 0.28) * (chainEdges.size > 0 ? 0.65 : 1);
 
             if (isBundleIsolate && !highlighted) {
               baseAlpha *= 0.12;
@@ -861,7 +997,7 @@ export function NeuralMathEngine({
               baseAlpha = Math.max(baseAlpha, 0.25 + bpEdgeGlow * 0.65);
             }
 
-            if (baseAlpha < 0.025 && !highlighted) continue;
+            if (baseAlpha < 0.025 && !isSynapseLit) continue;
 
             const curve = getSynapseBezier(
               src,
@@ -881,14 +1017,16 @@ export function NeuralMathEngine({
                   : '255, 133, 99';
 
             // Pass 1: Soft volumetric outer glow sheath
-            if (highlighted || bpEdgeGlow > 0.18 || (signal > 0.28 && !isBundleIsolate)) {
+            if (isSynapseLit || bpEdgeGlow > 0.18 || (signal > 0.28 && !isBundleIsolate)) {
               const sheathAlpha = highlighted
-                ? Math.min(0.32, baseAlpha * 0.34)
-                : Math.min(0.22, baseAlpha * 0.28);
+                ? Math.min(0.34, baseAlpha * 0.36)
+                : isChainEdge
+                  ? Math.min(0.28, baseAlpha * 0.32)
+                  : Math.min(0.2, baseAlpha * 0.26);
               ctx.strokeStyle = `rgba(${coreRgb}, ${sheathAlpha.toFixed(3)})`;
-              ctx.lineWidth = highlighted
-                ? 4.8 + Math.min(2.6, absW * 1.1)
-                : 2.5 + Math.min(1.6, absW * 0.6);
+              ctx.lineWidth = isSynapseLit
+                ? 4.6 + Math.min(2.6, absW * 1.1)
+                : 2.4 + Math.min(1.5, absW * 0.6);
               ctx.beginPath();
               ctx.moveTo(curve.p0x, curve.p0y);
               ctx.bezierCurveTo(
@@ -904,9 +1042,9 @@ export function NeuralMathEngine({
 
             // Pass 2: Crisp weight-modulated core axon
             ctx.strokeStyle = `rgba(${coreRgb}, ${baseAlpha.toFixed(3)})`;
-            ctx.lineWidth = highlighted
-              ? 1.35 + Math.min(2.3, absW * 1.05)
-              : 0.65 + Math.min(1.4, absW * 0.5);
+            ctx.lineWidth = isSynapseLit
+              ? 1.3 + Math.min(2.2, absW * 1.0)
+              : 0.65 + Math.min(1.35, absW * 0.48);
             ctx.beginPath();
             ctx.moveTo(curve.p0x, curve.p0y);
             ctx.bezierCurveTo(
@@ -919,11 +1057,11 @@ export function NeuralMathEngine({
             );
             ctx.stroke();
 
-            // Forward pass: Staggered multi-packet tapered luminous comets
+            // Forward pass: Staggered multi-packet tapered luminous comets across entire active chain
             if (!reducedMotion && playing && (!isBundleIsolate || highlighted)) {
               const localT = phase - l;
               const stagger = ((i * 3 + j * 5) % 4) * 0.032;
-              const activeForComet = signal > 0.2 || highlighted;
+              const activeForComet = signal > 0.2 || isSynapseLit;
 
               if (activeForComet) {
                 const packetOffsets = [0, -0.27];
@@ -931,14 +1069,14 @@ export function NeuralMathEngine({
                   const tRaw = localT - stagger + packetOffsets[pIdx];
                   if (tRaw > 0.02 && tRaw < 1.04) {
                     const tHead = Math.min(1, tRaw);
-                    const tailSpan = highlighted ? 0.22 : 0.16;
+                    const tailSpan = isSynapseLit ? 0.22 : 0.16;
                     const tTail = Math.max(0, tHead - tailSpan);
                     const packetFade = Math.sin(Math.min(1, tRaw) * Math.PI);
                     const strengthBoost = Math.min(1, 0.35 + signal * 0.55 + pulseBoostRef.current * 0.3);
                     const intensityAlpha =
                       packetFade *
                       (pIdx === 0 ? 1 : 0.68) *
-                      (highlighted ? 0.98 : strengthBoost * 0.82);
+                      (highlighted ? 0.98 : isChainEdge ? 0.92 : strengthBoost * 0.78);
 
                     if (intensityAlpha > 0.08) {
                       const cometRgb = w >= 0 ? '70, 214, 232' : '255, 133, 99';
@@ -950,14 +1088,14 @@ export function NeuralMathEngine({
                         tTail,
                         cometRgb,
                         haloRgb,
-                        highlighted ? 3.4 : 2.35,
+                        highlighted ? 3.4 : isChainEdge ? 3.1 : 2.3,
                         intensityAlpha
                       );
                     }
                   }
                 }
               }
-            } else if (reducedMotion && highlighted && signal > 0.18) {
+            } else if (reducedMotion && isSynapseLit && signal > 0.18) {
               // Static directional indicator bead for reduced-motion accessibility
               const [sx, sy] = evalBezier(curve, 0.64);
               ctx.fillStyle = w >= 0 ? 'rgba(70, 214, 232, 0.9)' : 'rgba(255, 133, 99, 0.9)';
@@ -1079,6 +1217,7 @@ export function NeuralMathEngine({
           const pt = nodes[i];
           const a = Math.max(0, Math.min(1, acts[i]));
           const isFocused = focusNode.layer === l && focusNode.index === i;
+          const isInChain = chainNodes.has(`${l}-${i}`);
 
           const accentHex =
             l === 3 ? PATTERN_PRESETS[PATTERN_KEYS[i]].color : l === 0 ? '#F4C46C' : '#45E6A6';
@@ -1123,13 +1262,13 @@ export function NeuralMathEngine({
             }
           }
 
-          // Ambient radial glow behind energized / focused neurons
-          if (a > 0.22 || isFocused || (bwdArrivalProg >= 0 && bpNodeEnergy > 0.3)) {
+          // Ambient radial glow behind energized / focused / chain neurons
+          if (a > 0.22 || isFocused || isInChain || (bwdArrivalProg >= 0 && bpNodeEnergy > 0.3)) {
             const halo = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, nodeR * 2.2);
             if (bwdArrivalProg >= 0 && bpNodeEnergy > 0.35) {
               halo.addColorStop(0, 'rgba(255, 133, 99, 0.44)');
             } else {
-              halo.addColorStop(0, `${accentHex}${isFocused ? '6B' : '38'}`);
+              halo.addColorStop(0, `${accentHex}${isFocused ? '6B' : isInChain ? '52' : '38'}`);
             }
             halo.addColorStop(1, 'transparent');
             ctx.fillStyle = halo;
@@ -1204,8 +1343,10 @@ export function NeuralMathEngine({
             ? '#FFFFFF'
             : bwdArrivalProg >= 0 && bpNodeEnergy > 0.35
               ? '#FF8563'
-              : `${accentHex}${a > 0.4 ? 'EE' : '88'}`;
-          ctx.lineWidth = isFocused ? 2.2 : 1.25;
+              : isInChain
+                ? '#FFE29E'
+                : `${accentHex}${a > 0.4 ? 'EE' : '88'}`;
+          ctx.lineWidth = isFocused ? 2.2 : isInChain ? 1.7 : 1.25;
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, nodeR, 0, Math.PI * 2);
           ctx.stroke();
@@ -1556,6 +1697,27 @@ export function NeuralMathEngine({
           >
             <Zap className="w-3 h-3" />
             Train 25 Epochs
+          </button>
+          <button
+            type="button"
+            onClick={handleReplayBackpropWave}
+            disabled={reducedMotion}
+            aria-label="Trigger reverse backpropagation gradient wave"
+            className={`px-2.5 py-1 rounded text-micro font-mono-data border transition-colors ${
+              waveMode === 'bwd'
+                ? 'border-[var(--viz-error)] text-viz-error bg-[var(--viz-error)]/15'
+                : 'border-[var(--viz-error)]/45 text-viz-error bg-[var(--viz-error)]/10 hover:bg-[var(--viz-error)]/20'
+            } disabled:opacity-40`}
+          >
+            ← ∇L
+          </button>
+          <button
+            type="button"
+            onClick={handleCycleSpeed}
+            aria-label="Cycle signal flow animation speed"
+            className="px-2 py-1 rounded text-micro font-mono-data border border-[var(--border-hairline)] text-ink-2 hover:text-ink-1 hover:border-[var(--border-strong)] transition-colors tabular-nums"
+          >
+            {speed}×
           </button>
           <button
             type="button"

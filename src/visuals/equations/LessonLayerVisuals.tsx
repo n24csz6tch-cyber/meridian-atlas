@@ -1166,7 +1166,7 @@ function InscribedProofPanel({ variant, reducedMotion }: { variant: 'error' | 'c
         }}
       >
         <span className="font-semibold truncate">
-          {isErr ? '✕ False: ∠APB = 110°' : '✓ True: ∠APB = 55° = ½(110°)'}
+          {isErr ? '✕ False: ∠APB = 110°' : '✓ True: ∠APB = 55°'}
         </span>
         <span className="shrink-0 uppercase tracking-wider text-micro">{isErr ? 'Error' : 'Correct'}</span>
       </div>

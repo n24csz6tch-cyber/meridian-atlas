@@ -610,8 +610,8 @@ export function GoldenHarmonicSpine({
       ? Math.max(110, width * 0.29)
       : Math.max(182, Math.min(248, width * 0.22));
     const rightX = width - leftX;
-    const railTop = isNarrow ? 54 : 62;
-    const railBottom = height - (isNarrow ? 46 : 56);
+    const railTop = isNarrow ? 44 : 74;
+    const railBottom = height - (isNarrow ? 44 : 50);
     const step = (railBottom - railTop) / (HARMONIC_CHANNELS.length - 1);
     return { isNarrow, cx, cy, leftX, rightX, railTop, railBottom, step };
   }, []);
@@ -1210,7 +1210,7 @@ export function GoldenHarmonicSpine({
   };
 
   const resolvedHeight =
-    heightClass ?? (compact ? 'h-[400px] sm:h-[440px]' : 'h-[490px] sm:h-[560px]');
+    heightClass ?? (compact ? 'h-[400px] sm:h-[440px]' : 'h-[500px] sm:h-[590px]');
 
   const activeCount = matchingIndices.size;
   const activeFilamentCount = activeCount * 2;
@@ -1286,31 +1286,31 @@ export function GoldenHarmonicSpine({
           className={`block w-full h-full touch-none ${hoveredIdx !== null ? 'cursor-pointer' : 'cursor-crosshair'}`}
         />
 
-        {/* Sleek Floating HUD Callout Cards (Zero Watermarks) */}
+        {/* Sleek Compact Corner Telemetry Pills (Clear of Row 0 Labels) */}
         {!compact && (
           <>
             <div
-              className="pointer-events-none hidden md:block absolute top-4 left-4 rounded-lg px-3 py-2 bg-[#0B0C12]/85 backdrop-blur-md border"
+              className="pointer-events-none hidden md:inline-flex items-center gap-2 absolute top-2.5 left-4 rounded-md px-3 py-1 bg-[#0B0C12]/88 backdrop-blur-md border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.22)' }}
             >
-              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-champagne)]">
                 INPUTS
-              </div>
-              <div className="font-mono-data text-micro text-ink-2">
-                {activeCount} Core Foundations · Hover or click
-              </div>
+              </span>
+              <span className="font-mono-data text-micro text-ink-2">
+                · {activeCount} Core Foundations
+              </span>
             </div>
 
             <div
-              className="pointer-events-none hidden md:block absolute top-4 right-4 rounded-lg px-3 py-2 bg-[#0B0C12]/85 backdrop-blur-md border text-right"
+              className="pointer-events-none hidden md:inline-flex items-center gap-2 absolute top-2.5 right-4 rounded-md px-3 py-1 bg-[#0B0C12]/88 backdrop-blur-md border"
               style={{ borderColor: 'rgba(244, 196, 108, 0.22)' }}
             >
-              <div className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
+              <span className="font-mono-data text-micro uppercase tracking-[0.14em] text-[var(--gold-starlight)]">
                 SYNTHESIS
-              </div>
-              <div className="font-mono-data text-micro text-ink-2">
-                {activeCount} Theorems &amp; Frontiers
-              </div>
+              </span>
+              <span className="font-mono-data text-micro text-ink-2">
+                · {activeCount} Theorems &amp; Frontiers
+              </span>
             </div>
           </>
         )}

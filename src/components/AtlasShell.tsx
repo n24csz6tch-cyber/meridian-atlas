@@ -90,11 +90,13 @@ function isNavItemActive(
   pathname: string,
   resolvedCourseId?: CourseId,
 ): boolean {
-  return item.courseId
-    ? resolvedCourseId === item.courseId
-    : item.to === '/'
-      ? pathname === '/'
-      : pathname.startsWith(item.to);
+  const hasDirectNonCourseMatch = NAV_ITEMS.some(
+    (n) => !n.courseId && (n.to === '/' ? pathname === '/' : pathname.startsWith(n.to)),
+  );
+  if (item.courseId) {
+    return !hasDirectNonCourseMatch && resolvedCourseId === item.courseId;
+  }
+  return item.to === '/' ? pathname === '/' : pathname.startsWith(item.to);
 }
 
 export function AtlasShell({ children, activeCourse }: AtlasShellProps): JSX.Element {

@@ -231,6 +231,17 @@ export function NeuralAtlasMap({
     return list;
   }, [nodeMap]);
 
+  const intraCourseLinks = useMemo(() => {
+    const links: { from: CurriculumNode; to: CurriculumNode }[] = [];
+    for (const cid of COURSE_ORDER) {
+      const nodes = CURRICULUM_NODES.filter((n) => n.courseId === cid);
+      for (let i = 0; i < nodes.length - 1; i++) {
+        links.push({ from: nodes[i], to: nodes[i + 1] });
+      }
+    }
+    return links;
+  }, []);
+
   const unlockCountMap = useMemo(() => {
     const counts = new Map<string, number>();
     for (const node of CURRICULUM_NODES) {
@@ -283,9 +294,9 @@ export function NeuralAtlasMap({
 
   const toBaseScreen = useCallback((nx: number, ny: number): [number, number] => {
     const { width, height } = sizeRef.current;
-    const padX = Math.max(28, width * 0.036);
-    const padTop = 52;
-    const padBottom = 44;
+    const padX = width < 480 ? 22 : Math.max(32, width * 0.038);
+    const padTop = 56;
+    const padBottom = width < 640 ? 64 : 76;
     return [
       padX + (nx / 1180) * (width - padX * 2),
       padTop + (ny / 570) * (height - padTop - padBottom),
@@ -416,15 +427,40 @@ export function NeuralAtlasMap({
         }
       }
 
-      const bands: { cid: CourseId; nxCenter: number; label: string; shortLabel: string }[] = [
-        { cid: 'algebra-1', nxCenter: 175, label: 'ALGEBRA 1 · 9 UNITS', shortLabel: 'ALG I · 9' },
-        { cid: 'geometry', nxCenter: 475, label: 'GEOMETRY · 9 UNITS', shortLabel: 'GEOM · 9' },
-        { cid: 'algebra-2', nxCenter: 775, label: 'ALGEBRA 2 · 9 UNITS', shortLabel: 'ALG II · 9' },
+      const bands: {
+        cid: CourseId;
+        nxCenter: number;
+        label: string;
+        shortLabel: string;
+        microLabel: string;
+      }[] = [
+        {
+          cid: 'algebra-1',
+          nxCenter: 175,
+          label: 'ALGEBRA 1 · 9 UNITS',
+          shortLabel: 'ALG I · 9',
+          microLabel: 'ALG I',
+        },
+        {
+          cid: 'geometry',
+          nxCenter: 475,
+          label: 'GEOMETRY · 9 UNITS',
+          shortLabel: 'GEOM · 9',
+          microLabel: 'GEOM',
+        },
+        {
+          cid: 'algebra-2',
+          nxCenter: 775,
+          label: 'ALGEBRA 2 · 9 UNITS',
+          shortLabel: 'ALG II · 9',
+          microLabel: 'ALG II',
+        },
         {
           cid: 'precalculus',
           nxCenter: 1050,
           label: 'PRECALCULUS · 9 UNITS',
           shortLabel: 'PRECALC · 9',
+          microLabel: 'PRECALC',
         },
       ];
 
@@ -550,6 +586,28 @@ export function NeuralAtlasMap({
           ctx.stroke();
         }
       }
+
+      // Subtle Intra-Course Constellation Spine Filaments (01 -> 02 -> ... -> 09)
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.setLineDash([3, 6]);
+      ctx.lineWidth = 0.85;
+      for (const link of intraCourseLinks) {
+        const bothMatched = matchSet.has(link.from.id) && matchSet.has(link.to.id);
+        const accent = AUREA_COURSE_ACCENT[link.from.courseId];
+        const [x0, y0] = toScreen(link.from.nx, link.from.ny);
+        const [x1, y1] = toScreen(link.to.nx, link.to.ny);
+        const mx = (x0 + x1) * 0.5 + (y1 - y0) * 0.08;
+        const my = (y0 + y1) * 0.5 - (x1 - x0) * 0.06;
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = bothMatched ? 0.16 : 0.04;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(mx, my, x1, y1);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
 
       // 2. Luminous Synaptic Axon Filaments & Multi-Packet Comet Streams
       for (const edge of edges) {
@@ -737,12 +795,14 @@ export function NeuralAtlasMap({
         ctx.fillStyle = `${accent}D8`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(isNarrow ? b.shortLabel : b.label, bx, 20);
+        const headerLabel = width < 480 ? b.microLabel : isNarrow ? b.shortLabel : b.label;
+        ctx.fillText(headerLabel, bx, 20);
       }
 
       // 4. Glowing Celestial Symbol Orbs, Mastery Rings & Obsidian Title Pills
       const zoomScale = Math.min(1.28, Math.max(0.85, zoom));
-      const baseR = (isNarrow ? 13.5 : width < 960 ? 18 : 21) * zoomScale;
+      const baseR =
+        (width < 480 ? 10.8 : isNarrow ? 13 : width < 960 ? 17.5 : 20.5) * zoomScale;
 
       // Sort drawing order so dim nodes sit below related nodes, and focused/hovered node sits on top
       const sortedNodes = CURRICULUM_NODES.map((node, index) => {
@@ -942,9 +1002,12 @@ export function NeuralAtlasMap({
 
         // Mathematical symbol inside pearl (>= 11px on desktop)
         ctx.fillStyle = isFocus ? '#FFFFFF' : '#F7F4EC';
-        ctx.font = isNarrow
-          ? '600 10px "JetBrains Mono", monospace'
-          : '600 11px "JetBrains Mono", monospace';
+        ctx.font =
+          width < 480
+            ? node.symbol.length > 4
+              ? '600 9px "JetBrains Mono", monospace'
+              : '600 10px "JetBrains Mono", monospace'
+            : '600 11px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(node.symbol, sx, sy);
@@ -1016,7 +1079,7 @@ export function NeuralAtlasMap({
 
       ctx.restore();
     },
-    [edges, toScreen]
+    [edges, intraCourseLinks, toScreen]
   );
 
   const drawAtlasRef = useRef(drawAtlas);
@@ -1451,10 +1514,10 @@ export function NeuralAtlasMap({
           </div>
         )}
 
-        {/* Sleek Top-Right Zoom, Fit & Play/Pause HUD Pill */}
+        {/* Sleek Bottom-Left Zoom, Fit & Play/Pause HUD Pill */}
         {!compact && (
           <div
-            className="absolute top-3 right-3 rounded-full px-1.5 py-1 bg-[#0B0C12]/90 backdrop-blur-md border flex items-center gap-1"
+            className="absolute bottom-3 left-3 rounded-full px-1.5 py-1 bg-[#0B0C12]/90 backdrop-blur-md border flex items-center gap-1"
             style={{ borderColor: 'var(--border-hairline)' }}
           >
             <button
